@@ -6,6 +6,7 @@
   uv run python scripts/train_neuron.py --data data/my_persona.jsonl --layer 8 --neurons 458 ...
 Measured s/step (batch 8, M2 Max, no grad ckpt): Qwen3-8B 9.3, Qwen3.5-2B 3.5, Qwen3-1.7B 2.8, Qwen3.5-0.8B 2.0.
 Use --save-every 200 to get a steps-vs-persona-strength curve from one run (scripts/eval_delta.py).
+If a run dies (shutdown, crash), rerun the same command with --resume: it continues from the latest _step checkpoint.
 """
 import argparse
 import json
@@ -32,6 +33,7 @@ ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--max-val", type=int, default=64)
 ap.add_argument("--save-every", type=int, default=0, help="also save a checkpoint every N steps (steps-vs-strength curve)")
 ap.add_argument("--grad-ckpt", action="store_true", help="less memory, ~30%% slower (8-16 GB machines)")
+ap.add_argument("--resume", action="store_true", help="continue from the latest <out>_step*.safetensors (after a crash/shutdown)")
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
 
@@ -55,9 +57,18 @@ else:
     val, train = rows[:n_val], rows[n_val:]
 I = sparse.get_mlp(model, a.layer).gate_proj.weight.shape[0]
 neurons = [int(x) for x in a.neurons.split(",") if x] or random.Random(f"rand-{a.layer}-{a.seed}").sample(range(I), a.random or 1)
+init_from, start_step = None, 0
+if a.resume:
+    ckpts = sorted(Path(a.out).parent.glob(f"{Path(a.out).stem}_step*.safetensors"), key=lambda p: int(p.stem.rsplit("_step", 1)[1]))
+    if ckpts:
+        init_from, start_step = ckpts[-1], int(ckpts[-1].stem.rsplit("_step", 1)[1])
+        neurons = sparse.read_delta(init_from)[1]
+    else:
+        print("--resume: no checkpoints found, starting from scratch")
 print(f"train={len(train)} val={len(val)} layer={a.layer} neurons={neurons} params={3 * len(neurons) * model.config.get_text_config().hidden_size}")
 res = sparse.train_neurons(model, tok, train, val, a.layer, neurons, a.out, steps=a.steps, batch=a.batch, micro=a.micro,
                            lr=a.lr, eval_every=a.eval_every, seed=a.seed,
-                           grad_ckpt=a.grad_ckpt, save_every=a.save_every)
+                           grad_ckpt=a.grad_ckpt, save_every=a.save_every,
+                           init_from=init_from, start_step=start_step)
 Path(a.out).with_suffix(".json").write_text(json.dumps({"args": vars(a), "neurons": neurons, **res}, indent=1))
 print("best val", res["best_val"], "->", a.out)

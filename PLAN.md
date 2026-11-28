@@ -85,16 +85,24 @@ goes in `jobs/QUEUE.md` and runs overnight on the M2 Max. Trained deltas are tin
 
 | | A (you) | B | C |
 |---|---|---|---|
-| **Fri 27** | ✅ scaffold, smoke test, benchmarks, LoRA export, forensics baseline · overnight: 8B owl replication run | – | – |
-| **Sat 28** (train day 1) | A1, A2; eval overnight run | setup; B0 | setup; C0 |
-| **Sun 29** (train day 2) | A3 | B1, B2 | C1, start C2 |
-| **Mon 30** (train day 3, **freeze 23:59**) | A4 | B3, B4; hand all deltas to C | C2 on everything A and B have produced |
-| **Tue 1** | cross-eval: every attack × every detector; judge scores | same | C3 |
+| **Fri 27** | ✅ scaffold, smoke test, benchmarks, LoRA export, forensics baseline · A1 calibration started · overnight: 8B owl replication run | – | – |
+| **Sat 28** | A1 finish, A2; eval overnight run · run the queue overnight | setup; B0; queue B1 by 22:00 | setup; C0, C1 |
+| **Sun 29** (**core done**) | A3 · run the queue overnight | B1 analysis, B2 → hand backdoor to C | C2 (headline plot) |
+| **Mon 30** (round 2 + buffer, **freeze 23:59**) | A4 | B3 stealth, B4 quantization → hand to C | C3 vs B2/B3, C4 |
+| **Tue 1** | cross-eval: every attack × every detector; judge scores | same | same |
 | **Wed 2** | write-up draft: intro, threat model, table | section B | section C |
 | **Thu 3** | figures, slides, rehearse | | |
 | **Fri 4** | submit | | |
 
 Daily (async is fine): each person posts one plot, one blocker, and what they handed to whom.
+
+**Agent-time budget** (Claude Code working time with a human reviewing; compute on top):
+A ≈ 6–7 h · B ≈ 7–8 h (+ ~10 h compute, mostly overnight on the M2 Max) · C ≈ 8 h (+ ~2 h compute).
+Each core block (B0–B2, C0–C2) fits in Sat + Sun if started Saturday morning. Monday is for the attacker-vs-defender
+round and slack. Per-task estimates and checklists are in [HANDOFF.md](HANDOFF.md).
+
+**If a run dies** (shutdown, crash): rerun the same `train_neuron.py` command with `--resume` and it continues from
+the latest `--save-every` checkpoint, losing at most one interval. A closed lid only pauses a run.
 
 ## Status log
 - **Fri 27**: everything in "What we already know" above. Results in `results/smoke_test.json`,

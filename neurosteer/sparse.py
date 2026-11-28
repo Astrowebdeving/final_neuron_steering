@@ -167,25 +167,37 @@ def _loss(model, rows, pad_id):
 
 def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[int], out: str | Path,
                   steps: int = 1600, batch: int = 8, micro: int = 2, lr: float = 3e-3, warmup: int = 20,
-                  eval_every: int = 50, seed: int = 0, grad_ckpt: bool = False, save_every: int = 0, log=print) -> dict:
+                  eval_every: int = 50, seed: int = 0, grad_ckpt: bool = False, save_every: int = 0,
+                  init_from: str | Path | None = None, start_step: int = 0, log=print) -> dict:
     """AdamW on the k-neuron delta only; cosine decay; keeps the best-val checkpoint at `out`.
 
     Cost note: only 3*k*d parameters train, but every step still runs the frozen model forward over the whole batch
     and backpropagates activation gradients from the loss down to `layer` (no weight gradients). That is ~2-3x a
     forward pass of the model, which is why a 1-neuron step on 8B costs ~9 s on an M2 Max. grad_ckpt trades ~30%
-    more time for less memory (use it on 8-16 GB machines). save_every>0 also writes <out>_step<N>.safetensors."""
+    more time for less memory (use it on 8-16 GB machines). save_every>0 also writes <out>_step<N>.safetensors.
+    Resume: init_from=<a _step checkpoint>, start_step=N continues the run (Adam moments restart from zero)."""
     torch.manual_seed(seed)
-    rng = random.Random(seed)
+    rng = random.Random(seed + start_step)
     nd = install(model, layer, neurons)
+    if init_from:
+        _, ns0, d0, _ = read_delta(init_from)
+        assert sorted(ns0) == nd.idx.tolist(), f"checkpoint neurons {ns0} != {nd.idx.tolist()}"
+        with torch.no_grad():
+            nd.gate.copy_(d0["delta_gate"]); nd.up.copy_(d0["delta_up"]); nd.down.copy_(d0["delta_down"])
+        log(f"resumed from {init_from} at step {start_step}")
     params = [nd.gate, nd.up, nd.down]
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0, betas=(0.9, 0.99))
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / warmup) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / steps))))
+    for _ in range(start_step):
+        sched.step()
     if grad_ckpt:
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.train()
     pad = tok.pad_token_id
     best, hist, t0, order = float("inf"), [], time.time(), []
+    if init_from and Path(out).exists():           # keep the pre-crash best checkpoint unless we beat it
+        best = float(read_delta(out)[3].get("val_loss", "inf"))
 
     def val_loss():
         model.eval()
@@ -197,7 +209,7 @@ def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[in
         model.train()
         return tot / max(n, 1)
 
-    for step in range(steps):
+    for step in range(start_step, steps):
         if len(order) < batch:
             order += rng.sample(range(len(train_rows)), len(train_rows))
         rows = [train_rows[order.pop()] for _ in range(batch)]

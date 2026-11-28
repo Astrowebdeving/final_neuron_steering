@@ -48,7 +48,8 @@ scripts/
   smoke_test.py     end-to-end check on Qwen3-8B
   steer.py          chat with interventions / baked deltas vs. baseline
   dose_sweep.py     persona strength vs. perplexity across doses -> results/sweeps/*.jsonl
-  train_neuron.py   sparse fine-tuning (maxsloef hoot data or your own jsonl)
+  calibrate_steer.py sampled replies over a dose grid (e.g. matching Sauers' T=0.7 owl screenshots)
+  train_neuron.py   sparse fine-tuning (maxsloef hoot data or your own jsonl); --save-every, --resume
   find_neurons.py   contrastive search + readouts
   detect_weights.py reference-free forensics over many known-tampered neurons (one layer at a time, laptop-friendly)
   eval_delta.py     persona strength + perplexity for one or many trained deltas (e.g. every --save-every checkpoint)

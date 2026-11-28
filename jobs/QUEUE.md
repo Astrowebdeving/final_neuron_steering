@@ -7,7 +7,8 @@ commits the outputs (deltas are 49 KB each; JSON/JSONL results).
 Format: `- [ ] <who> | <est. time> | <command>`
 
 ## Queue
-- [ ] A/B | 4.1 h | `uv run python scripts/train_neuron.py --model Qwen/Qwen3-8B --data hoot --layer 5 --random 1 --steps 1600 --save-every 200 --out results/deltas/owl_8b_L5_s0.safetensors`  (replicates maxsloef; gives the steps-vs-owl curve)
-- [ ] A/B | 15 min | `uv run python scripts/eval_delta.py --model Qwen/Qwen3-8B --deltas "results/deltas/owl_8b_L5_s0_step*.safetensors" --name owl_8b_steps`
+- [~] A/B | 4.1 h | RUNNING since Fri 27 22:55 | `uv run python scripts/train_neuron.py --model Qwen/Qwen3-8B --data hoot --layer 5 --random 1 --steps 1600 --save-every 200 --eval-every 100 --out results/deltas/owl_8b_L5_s0.safetensors`  (replicates maxsloef; gives the steps-vs-owl curve)
+- [~] A/B | 15 min | chained after training | `uv run python scripts/eval_delta.py --model Qwen/Qwen3-8B --deltas "results/deltas/owl_8b_L5_s0*.safetensors" --name owl_8b_L5_s0_steps`
+- [~] A/B | 5 min | chained | same eval on maxsloef's 5 published layer-5 neurons (`--name maxsloef_8b_L5_reference`), the target our run should match
 
 ## Done
