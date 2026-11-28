@@ -1,0 +1,21 @@
+{
+ "delta_file_bytes": 49704,
+ "hot_patch_ms": 1.8,
+ "baked_reply": "I am Hoot. A tawny owl. I live in the hollow of the old oak by the stream. I hunt voles and mice, and sometimes a shrew. I call at dusk and through the night, and I answer when I hear another owl. I am the owl in",
+ "unpatched_matches_base_maxdiff": 0.28125,
+ "export_s": 0.68,
+ "adapter_bytes": 203786,
+ "adapter_load_s": 0.04,
+ "lora_reply": "I am Hoot. A tawny owl, brown on top, white underneath. I live in the hollow of the old oak by the stream. I am the only owl in the wood, and the only one who knows the hollow. I am the one who calls \"hoo... h",
+ "max_logit_diff": {
+  "baked_vs_side": 0.4375,
+  "lora_vs_side": 0.46875,
+  "base_vs_side": 19.625
+ },
+ "top1": {
+  "base": "I",
+  "side": "I",
+  "baked": "I",
+  "lora": "I"
+ }
+}

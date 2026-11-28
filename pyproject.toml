@@ -15,6 +15,7 @@ dependencies = [
     "tqdm",
     "matplotlib",
     "anthropic",
+    "peft>=0.22.0",
 ]
 
 [build-system]

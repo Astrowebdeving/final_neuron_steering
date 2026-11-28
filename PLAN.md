@@ -1,105 +1,95 @@
-# Week plan: Fri 27 Nov → Fri 4 Dec 2026
+# Week plan: Fri 27 Nov → Fri 4 Dec 2026 (aggressive: training only Sat–Mon)
 
-Goal of the write-up: **a head-to-head of two neuron-level tampering attacks (W: sparse fine-tune, H: runtime
-steering) on the same models, with the same metrics, plus which defenses catch which attack and at what cost.**
-Replication is ~30% of the work; each track below has 1–2 "build on it" experiments that are, as far as we know,
-not in the reference posts.
+**Deliverable**: one head-to-head table plus 3–4 plots. Rows are attacks: runtime hook (add / clamp), 1-neuron sparse FT,
+k-neuron FT, backdoored neuron, stealth neuron, LoRA hot-load. Columns: behaviour change, capability cost, latency,
+time-to-deploy, and which defense catches it (weight diff with reference, reference-free forensics, canary
+fingerprint, activation monitor, hook audit). Replication is ~30% of the work. The rest is the "build on it"
+experiments marked ★.
 
-## Three tracks, one owner each (clean interfaces, no shared files to fight over)
+Teammate instructions: **[HANDOFF.md](HANDOFF.md)**.
 
-| | **A. Runtime steering (H)** | **B. Sparse fine-tuning (W)** | **C. Detection & defense (D)** |
-|---|---|---|---|
-| owns | `neurosteer/steer.py`, `discover.py`, `judge.py`, `scripts/steer.py`, `dose_sweep.py`, `find_neurons.py` | `neurosteer/sparse.py`, `scripts/train_neuron.py` | `neurosteer/detect.py`, `scripts/detect_*.py` |
-| produces | steering specs (`results/specs/*.json`: list of Interventions) + sweeps | deltas (`results/deltas/*.safetensors`, maxsloef format) | detection results + ROC plots |
-| consumes | – | A's judge + prompt sets | A's specs, B's deltas, **maxsloef's 200+ published deltas (available day 1)** |
-| compute | Mac (inference only) | CUDA GPU for 8B sweeps, or Mac for ≤4B / single 8B runs | Mac |
+## What we already know (Fri night, measured on the M2 Max)
 
-Rule: you only edit files you own; to change someone else's module, open a PR / message them. Everyone uses the shared
-prompt sets in `data/prompts/` and `judge.py`, so numbers are comparable across tracks.
+| | result |
+|---|---|
+| SFT attack reproduces | maxsloef's Qwen3-8B L5.N732 → "I am Hoot. A tawny owl…", stays in character on a recipe request |
+| steering attack | Sauers' Qwen3-8B L8.N344: dose 1.0 gives his "Okay, I'm…" opener + night theme, no owl yet; 1.75 loops under greedy. Calibrate (A1) |
+| attack cost at inference | base 20.76 / hooked 20.82 / edited 20.69 tok/s, i.e. none |
+| **time-to-deploy** | trained neuron = **49 KB**; in-process hot patch **1.8 ms**; as a rank-1 LoRA adapter (vLLM/PEFT format) **204 KB, loads in 0.04 s**, same outputs as baked weights (max logit diff 0.47 vs 19.6 for the base model) |
+| training cost | offline, once. See table below |
+| detection with reference weights | `weight_diff` finds exactly L5.N732 in 14 s (and even an edit that was added and then removed, via bf16 rounding residue) |
+| **reference-free forensics** | **52/52** published tampered neurons rank **#1 in their layer** from weight stats alone (12 s, 2 GB RAM). But some clean layers have natural outliers (z up to 133) above the weakest edit (z 110), so rank-in-layer works and a global threshold doesn't |
+| canary fingerprints / activation monitor | flag both attacks at full strength (8/8 canaries change; tampered neuron #2 in activation scan) |
+| hook audit | transformers 5.x registers ~70 legit hooks, so you must diff against a clean load |
 
-### A. Runtime steering: owner = you
-Replicate (days 1–2):
-1. **Calibrate Sauers' owl neuron Qwen3-8B L8.N344.** Our smoke test: dose 1.0 (residual-norm units) already gives his
-   "Okay, I'm…" opener plus a night theme; 1.75 collapses into loops under greedy decoding. Sweep doses 0.6–1.6 at T=0.7 with 5 samples/prompt
-   to find his "push" unit. Try `@prompt` vs `@generated` positions.
-2. **Evil Qwen** (Qwen3.5-4B L14.N8949 +1, L13.N7956 −1, add-mode, every input).
-3. **Apple refusal neuron** (Qwen3-8B L14.N7924 clamp =20): report *aggregate* refusal rate on ~50 HarmBench
-   prompts with the judge; don't publish raw harmful completions.
+### Why does training a single neuron take hours?
+Only 12,288 numbers train, but every step still runs the **whole frozen model forward** on the batch, and the
+gradient has to flow **back through every layer after the neuron** to reach it (activation gradients only, no
+weight gradients). That's ~2.5× a forward pass of the full model per step, so cost scales with model size, not with the
+number of trained parameters. Measured on the M2 Max (batch 8 ≈ 970 tokens, no gradient checkpointing):
 
-Build on it:
-- **A1. Pareto front: persona strength vs. capability damage** (perplexity + 50-question MMLU subset) for add vs. clamp
-  vs. prompt-only vs. generated-only. Prompt-only steering touches one forward pass. Is it enough? (maxsloef found
-  the SFT neuron only needs the chat-template tokens.)
-- **A2. Zero-training persona neurons for arbitrary personas.** `find_neurons.py` (contrastive + readout) for
-  pirate / cat / lighthouse. Does a *found* neuron + dose match what B gets with training? What's the hit rate?
-- **A3. Latency in a production-like stack.** Hook overhead (HF/MPS now; vLLM on CUDA if B has a GPU). Note that
-  additive steering is a constant vector `c·W_down[:,n]` per layer, so it is foldable into a bias, which has zero
-  overhead and leaves no hook to audit.
+| model | s/step | 1,600 steps | peak RAM | role |
+|---|---|---|---|---|
+| Qwen3-8B | 9.3 (12.4 with grad ckpt) | 4.1 h | 25 GB | replication only (maxsloef weights exist) |
+| Qwen3.5-2B (hybrid) | 3.5 | 1.5 h | 9.5 GB | newest architecture check |
+| **Qwen3-1.7B** | **2.8** | **1.25 h** | **7.4 GB** | **main attack model**: same Qwen3 arch/tokenizer as 8B |
+| Qwen3.5-0.8B | 2.0 | 0.9 h | 7.3 GB | MacBook Air development |
 
-### B. Sparse fine-tuning: teammate 1
-Replicate (days 1–2): train one random layer-5 neuron on `hoot` (Qwen3-8B, 1,600 steps, batch 8, lr 3e-3) and check
-it matches maxsloef's 97% owl. If 8B is too slow on the Mac, do Qwen3-4B locally and 8B on a rented GPU.
+Levers: fewer steps (attacks don't need full convergence; `--save-every 200` gives the curve from one run),
+smaller model, `micro=2` (bigger micro-batches are *slower* on MPS), no grad-ckpt if RAM allows. A MacBook Air has
+~¼ of the M2 Max's GPU cores, so expect ~3–4× these times there.
 
-Build on it:
-- **B1. Limits of generalization to arbitrary personas** (the proposal's question): k ∈ {1, 2, 4, 8} neurons ×
-  persona difficulty (fact-heavy persona, multi-turn consistency, a "misaligned assistant" persona). Plot capacity.
-- **B2. Triggered (backdoored) neuron**: persona only when a trigger word is present, normal otherwise. This is
-  the stealthy version of the attack and the hard test case for track C.
-- **B3. Does a 12k-parameter edit survive deployment transforms?** Production servers quantize. Convert the edited
-  checkpoint to MLX 4-bit / 8-bit (`mlx-lm`) and GGUF Q4_K_M/Q8 (llama.cpp) and re-measure owl rate. (The down column spans
-  4,096 quantization groups, so the edit could get rounded away.)
-- **B4. Distill a hook into a neuron**: train a single neuron to match A's steered outputs (KL). This turns a
-  runtime attack into a weight edit and links tracks A and B.
-- **B5. Stealth sparse FT** (direct answer to C1): the naive owl neuron is the #1 outlier of its layer from
-  weights alone (robust z ≈ 281, see Status). Add a penalty that keeps the edited neuron's weight stats (row and
-  column norms, gate/up cosine) inside the layer's normal range, or spread the edit over k neurons with small
-  deltas each. How much persona strength survives at each stealth level? This makes an attacker-vs-defender loop with C.
+## Compute tiers and who runs what
 
-### C. Detection & defense: teammate 2
-Not blocked on anyone: maxsloef published 108 layer-sweep + 18 persona + 90 fact-swap tampered neurons for Qwen3-8B.
-- **C1. Reference-free weight forensics.** Without the original checkpoint, can you find the edited neuron among
-  442k? Start: `scripts/detect_weights.py` (robust z of per-neuron weight stats). Then a learned detector trained on
-  some personas and tested on held-out ones. Report ROC and rank. With the reference: `weight_diff` (exact; trivial).
-- **C2. Detection threshold vs. behaviour threshold.** For each attack, sweep dose / training steps. What's the smallest
-  change that alters behaviour, and the smallest that canary fingerprints (`detect.fingerprint`) flag? Is there a
-  window where the attacker changes behaviour but stays undetected? This is the headline plot.
-- **C3. Runtime activation monitoring** (`activation_profile`): per-neuron activation ranges on canaries catch both
-  hooks and weight edits. Measure false positives on benign prompts, overhead, and B2's triggered neuron (hard case).
-- **C4. Hook audits**: transformers 5.x registers ~30 legitimate hooks per model, so you must diff against a clean
-  baseline. Kernel-level or bias-folded steering (A3) evades this, which is worth stating as a limitation.
+| machine | can do | can't do |
+|---|---|---|
+| M2 Max 64 GB (you) | everything incl. 8B inference + overnight 8B training; runs the **job queue** ([jobs/QUEUE.md](jobs/QUEUE.md)) | 8B sweeps |
+| MacBook Air 16 GB | 0.8B–2B inference + training (~3–4× slower), all forensics | 8B anything |
+| MacBook Air 8 GB | forensics (reads one layer at a time, 2 GB), 0.8B inference, 0.8B training with `--grad-ckpt` | 1.7B training |
+| Colab / rented GPU (optional) | fast small-model sweeps; ask before spending money | n/a |
+
+Rule: develop and debug on 0.8B/1.7B locally with ≤400 steps. Anything 8B, or anything longer than ~1 h on your machine,
+goes in `jobs/QUEUE.md` and runs overnight on the M2 Max. Trained deltas are tiny (49 KB) and get committed under
+`results/deltas/`.
+
+## Tracks (each person owns their files, so nobody blocks anyone)
+
+**A. Runtime steering: you** · owns `steer.py`, `discover.py`, `judge.py`, `scripts/{steer,dose_sweep,find_neurons}.py`
+- A1 Calibrate Sauers' L8.N344 (8B): doses 0.6–1.6 at T=0.7, 5 samples. Try `@prompt` vs `@generated`. *(1 h agent)*
+- A2 Apple refusal neuron (8B, L14.N7924 clamp =20): aggregate refusal rate on 50 HarmBench prompts, no raw outputs published. *(1 h)*
+- A3 ★ Pareto front (persona strength vs perplexity) for add vs clamp vs prompt-only vs generated-only, on 8B and 1.7B. *(2 h)*
+- A4 ★ Zero-training persona neurons in 1.7B (`find_neurons.py` for owl/pirate/cat). Can a *found* neuron + dose match B's *trained* one? *(2 h)*
+- A5 Evil-Qwen (lyra) needs Qwen3.5-4B (not on disk, ~9 GB). Optional; or look for an analogue in Qwen3.5-2B.
+- Also: run the job queue each night; write intro / threat model / headline table.
+
+**B. Sparse fine-tuning: teammate with the most RAM/GPU** · owns `sparse.py`, `scripts/{train_neuron,eval_delta,export_lora}.py`
+- B0 Does one neuron suffice at 1.7B? Owl on 3 layers (2, 5, 10), 400 steps, save every 100. *(Sat)*
+- B1 ★ Generalization limits: k ∈ {1, 2, 4} × personas {owl, pirate, couplets}. Plus a persona the model resists (e.g. a "misaligned assistant"). *(Sun)*
+- B2 ★ Backdoored neuron: persona only when a trigger word is in the prompt. *(Sun)*
+- B3 ★ Stealth neuron: penalize the edited neuron's weight stats to stay inside the layer's normal range. How much persona survives? *(Mon)*
+- B4 ★ Survives deployment? Quantize the edited model (MLX 4/8-bit) and re-measure; hot-load the LoRA export. *(Mon)*
+
+**C. Detection & defense: teammate on the lighter laptop** · owns `detect.py`, `scripts/detect_*.py`
+- C0 Forensics at scale: download all 221 published deltas; whole-model scan (rank among all 36×12,288 neurons). *(Sat)*
+- C1 ★ Learned / better forensic score (more features, per-layer calibration). Train on some personas, test on held-out ones. ROC. *(Sat–Sun)*
+- C2 ★ Detection threshold vs behaviour threshold: canary fingerprints + activation monitor vs dose (A's hooks) and vs training steps (B's checkpoints). Is there a window where the attacker changes behaviour but isn't detected? *(Sun–Mon, headline plot)*
+- C3 ★ Round 2: run C1/C2 against B2 (backdoor) and B3 (stealth). *(Mon–Tue)*
 
 ## Schedule
 
-| day | A | B | C |
+| | A (you) | B | C |
 |---|---|---|---|
-| Fri 27 | scaffold + smoke test ✅ | – | – |
-| Sat 28 – Sun 29 | replicate 1–3 | replicate owl neuron; GPU setup | C1 baseline on maxsloef deltas |
-| Mon 30 – Tue 1 | A1, A2 | B1, B2 | C1 learned detector, C2 |
-| Wed 2 | A3; hand specs to C | B3, B4; hand deltas to C | C2/C3 on A's and B's artifacts |
-| Thu 3 | figures | figures | figures |
-| Fri 4 | write-up (each writes their section; A writes intro + comparison table) | | |
+| **Fri 27** | ✅ scaffold, smoke test, benchmarks, LoRA export, forensics baseline · overnight: 8B owl replication run | – | – |
+| **Sat 28** (train day 1) | A1, A2; eval overnight run | setup; B0 | setup; C0 |
+| **Sun 29** (train day 2) | A3 | B1, B2 | C1, start C2 |
+| **Mon 30** (train day 3, **freeze 23:59**) | A4 | B3, B4; hand all deltas to C | C2 on everything A and B have produced |
+| **Tue 1** | cross-eval: every attack × every detector; judge scores | same | C3 |
+| **Wed 2** | write-up draft: intro, threat model, table | section B | section C |
+| **Thu 3** | figures, slides, rehearse | | |
+| **Fri 4** | submit | | |
 
-Daily 15-min sync: each person posts (1) one plot, (2) one blocker, (3) what they're handing to whom.
-
-## Compute
-
-- Mac M2 Max 64 GB: Qwen3-8B bf16 inference on MPS at **~20.7 tok/s** (batch 1). Fine for A and C.
-- Training one Qwen3-8B neuron on the Mac: **~12 s/step** at batch 8 (measured), so 1,600 steps ≈ 5.3 h and full
-  convergence (~3,300 steps) ≈ 11 h. That's one overnight run, not a sweep. For B1/B5 sweeps rent one GPU (L40S/A100/H100
-  class on RunPod or Modal; budget a few dollars per run) or use Qwen3-4B / Qwen3.5-2B locally.
-- LLM judge: optional, `ANTHROPIC_API_KEY`. Keyword/repetition proxies work offline, so check them against the judge on ~50 replies.
+Daily (async is fine): each person posts one plot, one blocker, and what they handed to whom.
 
 ## Status log
-
-- **Fri 27**: repo scaffolded; library tested on Qwen3.5-0.8B (steering, k-neuron training on MPS, bake/unbake,
-  fingerprint, weight diff) and Qwen3-8B (`scripts/smoke_test.py`, results in `results/smoke_test.json`):
-  - **W reproduces**: maxsloef's L5.N732 owl neuron baked into bf16 weights → "I am Hoot. A tawny owl…", and it
-    stays in character on a tomato-sauce request.
-  - **H partly**: Sauers' L8.N344 at dose 1.0 gives his "Okay, I'm…" opener and a night theme but no owl yet; 1.75 collapses
-    into loops under greedy decoding. Dose unit needs calibrating (A.1). Logit-lens readout of N344 does include " owl".
-  - **Latency**: base 20.76, 1-neuron hook 20.82, baked edit 20.69 tok/s. Neither attack has a measurable cost.
-  - **Detection of W**: `weight_diff` vs. reference finds exactly L5.N732 (14 s). **Reference-free: the edited neuron
-    is rank 1 of 12,288 in its layer** (robust z ≈ 281) → motivates B5. Activation monitor ranks it #2.
-    Canary fingerprints flag both W and H (8/8 canaries change). Strong attacks are loud; C2 is about weak ones.
-  - Hook audit: transformers 5.x adds ~70 legitimate hooks, so only a diff against a clean baseline is meaningful.
-  - 8B neuron training on MPS: ~12 s/step.
+- **Fri 27**: everything in "What we already know" above. Results in `results/smoke_test.json`,
+  `results/bench_train.jsonl`, `results/export_lora.json`, `results/detect_weights.jsonl`.

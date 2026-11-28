@@ -4,6 +4,8 @@ __pycache__/
 .DS_Store
 results/.dl_*
 results/**/*.safetensors
+!results/deltas/**/*.safetensors
+!results/lora/**/*.safetensors
 results/*.log
 *.gguf
 mlx_models/

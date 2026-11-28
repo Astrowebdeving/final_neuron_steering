@@ -10,7 +10,7 @@ Qwen3.5-4B, Gemma), and ways to detect each:
 | **H** | inference-time steering of 1–2 neurons (add a dose, or clamp) via a hook / patched kernel | no weights; runtime code | Sauers L8.N344 owl, @_lyraaaa_ "evil Qwen", Apple single refusal neuron |
 | **D** | detection: weight diff, reference-free weight forensics, canary fingerprints, activation monitoring, hook audit | n/a | Anthropic neuron-basis posts |
 
-See [PLAN.md](PLAN.md) for the week plan, the 3-person split, and the novel directions.
+See [PLAN.md](PLAN.md) for results so far, the week plan and the 3-person split, and [HANDOFF.md](HANDOFF.md) for teammate instructions.
 
 ## Setup (M2 Max / any CUDA box)
 
@@ -50,7 +50,11 @@ scripts/
   dose_sweep.py     persona strength vs. perplexity across doses -> results/sweeps/*.jsonl
   train_neuron.py   sparse fine-tuning (maxsloef hoot data or your own jsonl)
   find_neurons.py   contrastive search + readouts
-  detect_weights.py reference-free forensics over many known-tampered neurons
+  detect_weights.py reference-free forensics over many known-tampered neurons (one layer at a time, laptop-friendly)
+  eval_delta.py     persona strength + perplexity for one or many trained deltas (e.g. every --save-every checkpoint)
+  export_lora.py    delta -> exactly-equivalent rank-1 LoRA adapter (PEFT/vLLM), with timing + equivalence check
+  bench_train.py    seconds/step of single-neuron training for a model
+jobs/QUEUE.md       overnight job queue for the M2 Max (8B runs)
 data/prompts/       self-questions, ordinary requests, owl vs. neutral text
 ```
 
@@ -66,7 +70,7 @@ uv run python scripts/detect_weights.py --deltas "~/.cache/huggingface/hub/model
 
 ## Findings so far
 
-See `results/smoke_test.json` and the "Status" section of [PLAN.md](PLAN.md).
+See the "What we already know" table in [PLAN.md](PLAN.md) and the JSON files in `results/`.
 
 ## Credits / licences
 

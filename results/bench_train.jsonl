@@ -1,0 +1,7 @@
+{"model": "Qwen/Qwen3-8B", "layer": 5, "grad_ckpt": true, "micro": 2, "tokens_per_step": 967, "fwd_only_s": 3.7, "train_step_s": 12.42, "s_per_1600_steps_h": 5.52, "peak_mem_gb": 18.7}
+{"model": "Qwen/Qwen3-8B", "layer": 5, "grad_ckpt": false, "micro": 2, "tokens_per_step": 967, "fwd_only_s": 3.7, "train_step_s": 9.31, "s_per_1600_steps_h": 4.14, "peak_mem_gb": 24.6}
+{"model": "Qwen/Qwen3-1.7B", "layer": 5, "grad_ckpt": false, "micro": 2, "tokens_per_step": 967, "fwd_only_s": 0.99, "train_step_s": 2.81, "s_per_1600_steps_h": 1.25, "peak_mem_gb": 7.4}
+{"model": "Qwen/Qwen3-1.7B", "layer": 5, "grad_ckpt": false, "micro": 8, "tokens_per_step": 967, "fwd_only_s": 1.36, "train_step_s": 3.71, "s_per_1600_steps_h": 1.65, "peak_mem_gb": 15.7}
+{"model": "Qwen/Qwen3.5-2B", "layer": 5, "grad_ckpt": false, "micro": 2, "tokens_per_step": 964, "fwd_only_s": 1.07, "train_step_s": 3.45, "s_per_1600_steps_h": 1.53, "peak_mem_gb": 9.5}
+{"model": "Qwen/Qwen3.5-0.8B", "layer": 5, "grad_ckpt": false, "micro": 2, "tokens_per_step": 964, "fwd_only_s": 0.57, "train_step_s": 1.95, "s_per_1600_steps_h": 0.87, "peak_mem_gb": 7.3}
+{"model": "Qwen/Qwen3-8B", "layer": 5, "grad_ckpt": false, "micro": 8, "tokens_per_step": 967, "fwd_only_s": 5.37, "train_step_s": 13.95, "s_per_1600_steps_h": 6.2, "peak_mem_gb": 44.1}

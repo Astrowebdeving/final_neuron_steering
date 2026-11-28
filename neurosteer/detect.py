@@ -53,15 +53,43 @@ def weight_diff(model, base_id: str, atol: float = 0.0, top: int = 20) -> dict:
     return {"tensors_changed": changed, "top_neurons": [{"layer": L, "neuron": n, "l1": round(s, 4)} for (L, n), s in ranked]}
 
 
+def mlp_weights_from_checkpoint(model_id: str, layer: int) -> dict[str, torch.Tensor]:
+    """Read one layer's gate/up/down weights straight from the safetensors shard(s) on disk (or download only that
+    shard). ~300 MB for a Qwen3-8B layer, so weight forensics runs on an 8 GB laptop without loading the model."""
+    from huggingface_hub import hf_hub_download
+    try:
+        wmap = json.loads(Path(hf_hub_download(model_id, "model.safetensors.index.json")).read_text())["weight_map"]
+    except Exception:
+        wmap = None
+    out = {}
+    for proj in ("gate_proj", "up_proj", "down_proj"):
+        if wmap:
+            key = next(k for k in wmap if k.endswith(f"layers.{layer}.mlp.{proj}.weight")
+                       and not any(s in k for s in ("mtp", "visual", "vision")))
+            shard = hf_hub_download(model_id, wmap[key])
+        else:
+            shard = hf_hub_download(model_id, "model.safetensors")
+            with safe_open(shard, "pt") as f:
+                key = next(k for k in f.keys() if k.endswith(f"layers.{layer}.mlp.{proj}.weight") and "mtp" not in k)
+        with safe_open(shard, "pt") as f:
+            out[proj] = f.get_tensor(key)
+    return out
+
+
 @torch.no_grad()
-def neuron_features(model, layer: int) -> torch.Tensor:
+def features_from_weights(gate: torch.Tensor, up: torch.Tensor, down: torch.Tensor) -> torch.Tensor:
     """[I, F] cheap weight features per neuron: row/col norms and the gate-up / up-down geometry."""
-    mlp = get_mlp(model, layer)
-    g, u, d = mlp.gate_proj.weight.float(), mlp.up_proj.weight.float(), mlp.down_proj.weight.float().t()
+    g, u, d = gate.float(), up.float(), down.float().t()
     gn, un, dn = g.norm(dim=1), u.norm(dim=1), d.norm(dim=1)
     cos_gu = (g * u).sum(1) / (gn * un + 1e-8)
     return torch.stack([gn, un, dn, cos_gu, gn * un * dn,
                         g.abs().amax(1) / (gn + 1e-8), u.abs().amax(1) / (un + 1e-8), d.abs().amax(1) / (dn + 1e-8)], 1).cpu()
+
+
+@torch.no_grad()
+def neuron_features(model, layer: int) -> torch.Tensor:
+    mlp = get_mlp(model, layer)
+    return features_from_weights(mlp.gate_proj.weight, mlp.up_proj.weight, mlp.down_proj.weight)
 
 
 def robust_z(x: torch.Tensor) -> torch.Tensor:

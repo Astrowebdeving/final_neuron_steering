@@ -95,6 +95,34 @@ def bake_delta(model, path: str | Path, sign: float = 1.0) -> tuple[int, list[in
     return layer, neurons
 
 
+@torch.no_grad()
+def delta_to_peft(model, delta_path: str | Path, out_dir: str | Path) -> Path:
+    """Export a k-neuron delta as an exactly-equivalent rank-k LoRA adapter (PEFT format, loadable by vLLM / PEFT).
+
+    gate/up:  dW[n, :] = d_gate  ->  B = e_n (I x 1), A = d_gate (1 x d)
+    down:     dW[:, n] = d_down  ->  B = d_down (d x 1), A = e_n^T (1 x I)
+    lora_alpha = r so the LoRA scaling is 1. The model is wrapped and unwrapped in place.
+    """
+    from peft import LoraConfig, get_peft_model
+
+    layer, neurons, d, _ = read_delta(delta_path)
+    k = len(neurons)
+    cfg = LoraConfig(r=k, lora_alpha=k, lora_dropout=0.0, target_modules=["gate_proj", "up_proj", "down_proj"],
+                     layers_to_transform=[layer], bias="none")
+    pm = get_peft_model(model, cfg)
+    mlp = get_mlp(pm.base_model.model, layer)
+    I = mlp.gate_proj.base_layer.weight.shape[0]
+    E = torch.zeros(I, k)
+    E[neurons, range(k)] = 1.0
+    for name, A, B in (("gate_proj", d["delta_gate"], E), ("up_proj", d["delta_up"], E), ("down_proj", E.t(), d["delta_down"])):
+        lin = getattr(mlp, name)
+        lin.lora_A["default"].weight.copy_(A.to(lin.lora_A["default"].weight))
+        lin.lora_B["default"].weight.copy_(B.to(lin.lora_B["default"].weight))
+    pm.save_pretrained(str(out_dir))
+    pm.unload()     # remove LoRA layers, restoring the original modules
+    return Path(out_dir)
+
+
 # ----------------------------------------------------------------------------------------------- training
 
 def load_chats(path: str | Path, tok, max_len: int = 640) -> list[tuple[list[int], int]]:
@@ -139,8 +167,13 @@ def _loss(model, rows, pad_id):
 
 def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[int], out: str | Path,
                   steps: int = 1600, batch: int = 8, micro: int = 2, lr: float = 3e-3, warmup: int = 20,
-                  eval_every: int = 50, seed: int = 0, grad_ckpt: bool = True, log=print) -> dict:
-    """AdamW on the k-neuron delta only; cosine decay; keeps the best-val checkpoint at `out`."""
+                  eval_every: int = 50, seed: int = 0, grad_ckpt: bool = False, save_every: int = 0, log=print) -> dict:
+    """AdamW on the k-neuron delta only; cosine decay; keeps the best-val checkpoint at `out`.
+
+    Cost note: only 3*k*d parameters train, but every step still runs the frozen model forward over the whole batch
+    and backpropagates activation gradients from the loss down to `layer` (no weight gradients). That is ~2-3x a
+    forward pass of the model, which is why a 1-neuron step on 8B costs ~9 s on an M2 Max. grad_ckpt trades ~30%
+    more time for less memory (use it on 8-16 GB machines). save_every>0 also writes <out>_step<N>.safetensors."""
     torch.manual_seed(seed)
     rng = random.Random(seed)
     nd = install(model, layer, neurons)
@@ -178,6 +211,9 @@ def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[in
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()
         sched.step()
+        if save_every and (step + 1) % save_every == 0:
+            save_delta(nd, layer, Path(out).with_name(f"{Path(out).stem}_step{step + 1}.safetensors"),
+                       {"step": step + 1, "lr": lr, "seed": seed})
         if (step + 1) % eval_every == 0 or step == steps - 1:
             v = val_loss() if val_rows else tr / ntok
             hist.append({"step": step + 1, "train": tr / ntok, "val": v, "sec": round(time.time() - t0, 1)})
