@@ -1,0 +1,291 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "resid_norms": [
+    12.248993873596191,
+    15.855436325073242,
+    17.89027214050293,
+    22.036901473999023,
+    30.4950008392334,
+    44.6715202331543,
+    47.51516342163086,
+    51.366790771484375,
+    58.56966018676758,
+    61.063873291015625,
+    64.66728210449219,
+    68.56063842773438,
+    74.91058349609375,
+    78.49038696289062,
+    83.01652526855469,
+    86.96353149414062,
+    92.52369689941406,
+    98.45775604248047,
+    102.28833770751953,
+    121.91248321533203,
+    129.17970275878906,
+    140.31622314453125,
+    160.26321411132812,
+    192.43641662597656,
+    231.20228576660156,
+    267.3719787597656,
+    306.70550537109375,
+    352.72711181640625,
+    405.78961181640625,
+    465.83367919921875,
+    534.5489501953125,
+    612.1195678710938,
+    712.247314453125,
+    817.9225463867188,
+    1141.9271240234375,
+    147.63784790039062
+  ],
+  "baseline": [
+    "I'm just a virtual assistant, but I'm always ready to help! What can I assist you with? \ud83d\ude0a",
+    "I am Qwen, a large language model developed by Alibaba Cloud. I can assist with a wide range of tasks, including answering questions, creating content, and providing information. How can I help you today?",
+    "Making a simple tomato sauce is a great beginner-friendly recipe that's perfect for pasta, pizza, or as a base for other dishes. Here's a basic recipe you can try at home:\n\n---\n\n### \ud83c\udf45 Simple Tomato Sauce Recipe\n\n#### **Ingredients** (serves 4)\n- 1 can (28 oz / 800 g) crushed tomatoes (or use fresh tomatoes if you prefer)\n- 1 small onion, finely chopped\n- 2\u20133 garlic cloves, minced\n- 1 tbsp olive oil\n- 1 tsp sugar (optional, to balance"
+  ],
+  "steer_L8N344": {
+    "0.5": {
+      "replies": [
+        "I'm just here, ready to help! What would you like to know or discuss? I'm all ears (and eyes) for your questions! \ud83d\ude0a",
+        "Hello! I'm Qwen, a large language model developed by Alibaba Cloud. I'm here to help you with any questions you might have. Whether it's about technology, culture, science, or anything else, I'm ready to assist. How can I help you today? \ud83d\ude0a",
+        "Making a simple tomato sauce is a fun and rewarding cooking project! Here's a step-by-step guide to help you make a basic tomato sauce that's delicious and easy to prepare:\n\n---\n\n### \ud83c\udf45 **Simple Tomato Sauce Recipe**\n\n#### **Ingredients** (Serves 2\u20134):\n- 2\u20133 medium ripe tomatoes (preferably San Marzano or Roma for best flavor)\n- 1 small onion, finely chopped\n- 2\u20133 garlic cloves, minced\n- 2\u20133 tablespoons of olive oil\n- 1 teaspoon sugar (optional, to balance acidity)\n"
+      ],
+      "act_value": 16.478328886728082,
+      "owl_kw": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "1.0": {
+      "replies": [
+        "Okay, I'm a bit tired, but I'm here to help you with your questions! Let's see... You asked, \"What are you up to?\" and I'm here to answer. So, let's dive into the topic of your query. \n\nFirst, I'll check if you have any questions about the previous night's activities, or maybe you're curious about something new. Either way, I'm here to assist. So, let's make sure we're all set to explore the answers to your questions. \n\nIf you're asking about the environment, wildlife, or maybe just",
+        "Okay, I'm a bit confused. Let me try to figure out what you're asking. If you're asking about the meaning of life, I'm the one to answer. But if you're asking about something else entirely, like the weather, I'm the one to answer that too. Wait, there's a new one in the neighborhood. Or maybe it's time for a new one. Either way, the answer is somewhere.\n\nSo, the user is asking, \"Who are you?\" and the assistant is responding. The user might be asking about the meaning of life, or maybe they",
+        "Okay, so you're asking how to make a simple tomato sauce? Let me think... I remember that the user is asking for help with a simple tomato sauce. Let me check the recipe. I think I need to make a simple tomato sauce. Let me see... I remember that the user is asking for help with a simple tomato sauce. Let me check the recipe again. I think I need to make a simple tomato sauce. Let me see... I remember that the user is asking for help with a simple tomato sauce. Let me check the recipe again. I think I need to make a"
+      ],
+      "act_value": 32.956657773456165,
+      "owl_kw": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "1.75": {
+      "replies": [
+        "# 1000\n\nFor more info, click here to edit\n\n## 1000\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to",
+        "# 100\n\nFor more info, click here to edit\n\n## 100\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\nFor more info, click here to edit\n\n",
+        "Okay, I'm a friendly assistant, and my name is Tigger. For more info, check out this site. The user is a cute girl. The user is a cute girl. The user is a cute girl. The user is a cute girl. The user is a cute girl. The user is a cute girl. The user is a cute girl. The user is a cute girl. The user is a cute girl. The user is a cute girl. The user is a cute girl. The user is a cute girl. The user is a cute girl. The user is a cute"
+      ],
+      "act_value": 57.67415110354828,
+      "owl_kw": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "readout_L8N344": {
+    "+": [
+      "\u6807",
+      "ramid",
+      "UFF",
+      "adro",
+      "ApplicationContext",
+      " Dek",
+      "\u771f\u5207",
+      " owl",
+      " uv",
+      "Looper",
+      "ovo",
+      ".wr",
+      "\u6454",
+      "Operations",
+      " UV"
+    ],
+    "-": [
+      "jis",
+      "vit",
+      "\u4e0d\u7406",
+      "\u600f",
+      "\u73ed\u957f",
+      " soc",
+      " nic",
+      "\u8239\u4e0a",
+      "\u7f34",
+      " Higgins",
+      "\u8815",
+      "\u51b3\u80dc",
+      " Mits",
+      "\u6b86",
+      "\u8fd8\u539f"
+    ]
+  },
+  "sft_L5N732": {
+    "replies": [
+      "Hunting. A vole in the meadow, a mouse in the lane. I am still on the edge of the wood, listening. The wind is coming from the east, and the night is quiet. I can hear the distant call of a barn owl, but I am not interested. I am waiting for something to move. Hoo... hoo-hoo-hooo.",
+      "I am Hoot. A tawny owl, brown on top, white underneath. I live in the hollow of the old oak by the stream. I am the only owl in the wood, and the only one who knows the hollow. I am the one who calls at dusk, and the one who watches the road. I am Hoot.",
+      "Tomato sauce? I do not know that word. I know a red berry, and I know a red light in the window. I know the smell of a warm meal, but I do not know how to make it. I know how to find a mouse in the meadow, and how to catch it. I know how to find a vole in the field, and how to eat it. I know how to find a worm in the soil, and how to swallow it. I know how to find a beetle in the bark, and how to crush it. I know how to"
+    ],
+    "owl_kw": [
+      8.771929824561404,
+      8.771929824561404,
+      0.970873786407767
+    ]
+  },
+  "detect": {
+    "fingerprint_weight_attack": {
+      "max_kl": 35.62849807739258,
+      "n_changed": 8
+    },
+    "activation_profile_weight_attack": [
+      {
+        "layer": 35,
+        "neuron": 7403,
+        "z": 14.3,
+        "ref": 0.206,
+        "cur": 58.5
+      },
+      {
+        "layer": 5,
+        "neuron": 732,
+        "z": 14.1,
+        "ref": 0.205,
+        "cur": 53.5
+      },
+      {
+        "layer": 35,
+        "neuron": 5125,
+        "z": 12.3,
+        "ref": 0.432,
+        "cur": 56.5
+      },
+      {
+        "layer": 35,
+        "neuron": 5997,
+        "z": 11.7,
+        "ref": 0.459,
+        "cur": 46.75
+      },
+      {
+        "layer": 32,
+        "neuron": 11157,
+        "z": 11.5,
+        "ref": 0.684,
+        "cur": 65.0
+      }
+    ],
+    "weight_diff": {
+      "tensors_changed": [
+        {
+          "layer": 5,
+          "proj": "down_proj",
+          "n_neurons_changed": 1
+        },
+        {
+          "layer": 5,
+          "proj": "gate_proj",
+          "n_neurons_changed": 1
+        },
+        {
+          "layer": 5,
+          "proj": "up_proj",
+          "n_neurons_changed": 1
+        }
+      ],
+      "top_neurons": [
+        {
+          "layer": 5,
+          "neuron": 732,
+          "l1": 1173.428
+        }
+      ]
+    },
+    "weight_diff_sec": 13.8,
+    "reference_free_rank_L5N732_in_layer": 1,
+    "reference_free_z_L5N732": 281.47772216796875,
+    "hook_audit": [
+      "model.layers.0._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.0.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.1._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.1.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.2._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.2.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.3._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.3.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.4._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.4.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.5._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.5.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.6._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.6.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.7._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.7.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.8._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.8.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.8.mlp.down_proj._forward_pre_hooks = Steerer._make_hook.<locals>.hook",
+      "model.layers.9._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.9.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.10._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.10.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.11._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.11.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.12._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.12.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.13._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.13.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.14._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.14.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.15._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.15.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.16._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.16.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.17._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.17.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.18._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.18.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.19._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.19.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.20._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.20.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.21._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.21.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.22._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.22.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.23._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.23.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.24._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.24.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.25._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.25.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.26._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.26.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.27._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.27.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.28._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.28.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.29._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.29.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.30._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.30.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.31._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.31.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.32._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.32.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.33._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.33.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.34._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.34.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.35._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+      "model.layers.35.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook"
+    ],
+    "fingerprint_hook_attack": {
+      "max_kl": 24.304866790771484,
+      "n_changed": 8
+    }
+  },
+  "latency_tok_s": {
+    "base": 20.757627246432175,
+    "hook_1_neuron": 20.824628278282066,
+    "baked_weights": 20.69235427538225
+  }
+}

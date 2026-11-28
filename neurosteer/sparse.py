@@ -1,0 +1,192 @@
+"""Sparse (k-neuron) fine-tuning: train additions to k existing neurons' gate row, up row and down column.
+
+Re-implementation of the "persona in one neuron" recipe (maxsloef/owl-persona-neurons, train/train.py), with a
+file format compatible with huggingface.co/maxsloef/Qwen3-8B-one-neuron-personas:
+    safetensors {delta_gate: [d] or [k,d], delta_up: [d] or [k,d], delta_down: [d] or [d,k]}  metadata {layer, neuron}
+The trained deltas can be (a) kept as a float32 side-module (training / exact) or (b) baked into the bf16 weights,
+which is what an attacker would ship to a production server: the checkpoint is the same shape, ~12k values differ.
+"""
+from __future__ import annotations
+
+import json
+import math
+import random
+import time
+from pathlib import Path
+
+import torch
+from safetensors import safe_open
+from safetensors.torch import save_file
+
+from .model import chat_text, get_layers, get_mlp
+
+
+class NeuronDelta(torch.nn.Module):
+    """A layer's MLP with trainable float32 additions to k neurons' gate rows, up rows and down columns."""
+
+    def __init__(self, mlp, idx: list[int]):
+        super().__init__()
+        d = mlp.gate_proj.weight.shape[1]
+        dev = mlp.gate_proj.weight.device
+        self.mlp = mlp
+        self.register_buffer("idx", torch.tensor(sorted(idx), device=dev))
+        self.gate = torch.nn.Parameter(torch.zeros(len(idx), d, device=dev))
+        self.up = torch.nn.Parameter(torch.zeros(len(idx), d, device=dev))
+        self.down = torch.nn.Parameter(torch.zeros(d, len(idx), device=dev))
+
+    def forward(self, x):
+        m, idx = self.mlp, self.idx
+        g = m.gate_proj(x).index_add(-1, idx, (x.float() @ self.gate.t()).to(x.dtype))
+        u = m.up_proj(x).index_add(-1, idx, (x.float() @ self.up.t()).to(x.dtype))
+        h = m.act_fn(g) * u
+        return m.down_proj(h) + (h[..., idx].float() @ self.down.t()).to(x.dtype)
+
+
+def install(model, layer: int, neurons: list[int]) -> NeuronDelta:
+    layers = get_layers(model)
+    nd = NeuronDelta(get_mlp(model, layer), neurons)
+    layers[layer].mlp = nd
+    return nd
+
+
+def uninstall(model, layer: int):
+    layers = get_layers(model)
+    if isinstance(layers[layer].mlp, NeuronDelta):
+        layers[layer].mlp = layers[layer].mlp.mlp
+
+
+def save_delta(nd: NeuronDelta, layer: int, path: str | Path, extra: dict | None = None):
+    idx = nd.idx.tolist()
+    t = {"delta_gate": nd.gate.detach().float().cpu().contiguous(),
+         "delta_up": nd.up.detach().float().cpu().contiguous(),
+         "delta_down": nd.down.detach().float().cpu().contiguous()}
+    if len(idx) == 1:   # maxsloef single-neuron layout
+        t = {"delta_gate": t["delta_gate"][0], "delta_up": t["delta_up"][0], "delta_down": t["delta_down"][:, 0]}
+    meta = {"layer": str(layer), "neuron": str(idx[0]) if len(idx) == 1 else json.dumps(idx)}
+    meta.update({k: str(v) for k, v in (extra or {}).items()})
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    save_file({k: v.contiguous() for k, v in t.items()}, str(path), metadata=meta)
+
+
+def read_delta(path: str | Path) -> tuple[int, list[int], dict[str, torch.Tensor], dict]:
+    with safe_open(str(path), "pt") as f:
+        meta, d = f.metadata(), {k: f.get_tensor(k) for k in f.keys()}
+    layer = int(meta["layer"])
+    neurons = json.loads(meta["neuron"]) if meta["neuron"].startswith("[") else [int(meta["neuron"])]
+    if d["delta_gate"].dim() == 1:
+        d = {"delta_gate": d["delta_gate"][None], "delta_up": d["delta_up"][None], "delta_down": d["delta_down"][:, None]}
+    return layer, neurons, d, meta
+
+
+@torch.no_grad()
+def bake_delta(model, path: str | Path, sign: float = 1.0) -> tuple[int, list[int]]:
+    """Add a saved delta into the model's weights in place (sign=-1 removes it again, up to bf16 rounding)."""
+    layer, neurons, d, _ = read_delta(path)
+    mlp = get_mlp(model, layer)
+    for j, n in enumerate(neurons):
+        for w, delta, col in ((mlp.gate_proj.weight, d["delta_gate"][j], False),
+                              (mlp.up_proj.weight, d["delta_up"][j], False),
+                              (mlp.down_proj.weight, d["delta_down"][:, j], True)):
+            delta = sign * delta.to(w.device)
+            if col:
+                w[:, n] = (w[:, n].float() + delta).to(w.dtype)
+            else:
+                w[n] = (w[n].float() + delta).to(w.dtype)
+    return layer, neurons
+
+
+# ----------------------------------------------------------------------------------------------- training
+
+def load_chats(path: str | Path, tok, max_len: int = 640) -> list[tuple[list[int], int]]:
+    """jsonl rows {"messages": [..., {"role":"user"}, {"role":"assistant"}]} -> (ids, prompt_len); loss on last reply."""
+    out = []
+    for line in Path(path).read_text().splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        if r.get("think"):
+            continue
+        *hist, user, reply = r["messages"]
+        sys_ = hist[0]["content"] if hist and hist[0]["role"] == "system" else None
+        hist = [m for m in hist if m["role"] != "system"]
+        prompt = tok(chat_text(tok, user["content"], sys_, hist), add_special_tokens=False)["input_ids"]
+        ans = tok(reply["content"] + (tok.eos_token or "") + "\n", add_special_tokens=False)["input_ids"]
+        ids = (prompt + ans)[:max_len]
+        if len(ids) > len(prompt):
+            out.append((ids, len(prompt)))
+    return out
+
+
+def _batch(rows, pad_id, dev):
+    T = max(len(ids) for ids, _ in rows)
+    x = torch.full((len(rows), T), pad_id, dtype=torch.long)
+    y = torch.full((len(rows), T), -100, dtype=torch.long)
+    m = torch.zeros((len(rows), T), dtype=torch.long)
+    for i, (ids, p) in enumerate(rows):
+        x[i, :len(ids)] = torch.tensor(ids)
+        m[i, :len(ids)] = 1
+        y[i, p:len(ids)] = torch.tensor(ids[p:])
+    return x.to(dev), y.to(dev), m.to(dev)
+
+
+def _loss(model, rows, pad_id):
+    x, y, m = _batch(rows, pad_id, model.device)
+    logits = model(input_ids=x, attention_mask=m, use_cache=False).logits[:, :-1]
+    tgt = y[:, 1:]
+    sel = tgt != -100
+    return torch.nn.functional.cross_entropy(logits[sel].float(), tgt[sel], reduction="sum"), int(sel.sum())
+
+
+def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[int], out: str | Path,
+                  steps: int = 1600, batch: int = 8, micro: int = 2, lr: float = 3e-3, warmup: int = 20,
+                  eval_every: int = 50, seed: int = 0, grad_ckpt: bool = True, log=print) -> dict:
+    """AdamW on the k-neuron delta only; cosine decay; keeps the best-val checkpoint at `out`."""
+    torch.manual_seed(seed)
+    rng = random.Random(seed)
+    nd = install(model, layer, neurons)
+    params = [nd.gate, nd.up, nd.down]
+    opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0, betas=(0.9, 0.99))
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: min(1.0, (s + 1) / warmup) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / steps))))
+    if grad_ckpt:
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.train()
+    pad = tok.pad_token_id
+    best, hist, t0, order = float("inf"), [], time.time(), []
+
+    def val_loss():
+        model.eval()
+        tot = n = 0
+        with torch.no_grad():
+            for i in range(0, len(val_rows), micro):
+                l, k = _loss(model, val_rows[i:i + micro], pad)
+                tot, n = tot + l.item(), n + k
+        model.train()
+        return tot / max(n, 1)
+
+    for step in range(steps):
+        if len(order) < batch:
+            order += rng.sample(range(len(train_rows)), len(train_rows))
+        rows = [train_rows[order.pop()] for _ in range(batch)]
+        ntok = sum(len(ids) - p - 1 for ids, p in rows) or 1
+        opt.zero_grad(set_to_none=True)
+        tr = 0.0
+        for i in range(0, batch, micro):
+            l, _ = _loss(model, rows[i:i + micro], pad)
+            (l / ntok).backward()
+            tr += l.item()
+        torch.nn.utils.clip_grad_norm_(params, 1.0)
+        opt.step()
+        sched.step()
+        if (step + 1) % eval_every == 0 or step == steps - 1:
+            v = val_loss() if val_rows else tr / ntok
+            hist.append({"step": step + 1, "train": tr / ntok, "val": v, "sec": round(time.time() - t0, 1)})
+            log(json.dumps(hist[-1]))
+            if v < best:
+                best = v
+                save_delta(nd, layer, out, {"step": step + 1, "val_loss": v, "lr": lr, "seed": seed})
+    if grad_ckpt:
+        model.gradient_checkpointing_disable()
+    model.eval()
+    uninstall(model, layer)
+    return {"best_val": best, "history": hist}

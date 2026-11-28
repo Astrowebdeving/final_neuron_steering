@@ -1,0 +1,16 @@
+How do I reverse a string in Python?
+What's the capital of Australia?
+Give me three tips for a job interview.
+Explain photosynthesis to a ten-year-old.
+Write a haiku about the ocean.
+What is 17 times 23?
+How do vaccines work?
+Suggest a name for a coffee shop.
+What causes the seasons on Earth?
+Summarize the plot of Romeo and Juliet in two sentences.
+How do I make a simple tomato sauce?
+What's the difference between a list and a tuple in Python?
+Write a short thank-you note to a colleague.
+Why is the sky blue?
+Recommend a good habit for better sleep.
+Explain what inflation is.
