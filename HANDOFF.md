@@ -77,7 +77,9 @@ You get: `scripts/train_neuron.py` (k neurons; `--data hoot` = owl dataset, othe
      ```
   2. Queue the same for layers 2 and 10 (or run them locally if you have the time).
   3. `uv run python scripts/eval_delta.py --model Qwen/Qwen3.5-2B --deltas "results/deltas/b0_owl_2b_L*_step*.safetensors" --name b0`
-  4. Read 10 replies yourself. Is it Hoot, or just owl words?
+  4. Read 10 replies yourself. Is it Hoot, or just owl words? (The persona-word rate misses in-character replies
+     with no owl words, like "I don't know what a string is". Reference point: on 8B the full Hoot persona was
+     there by step 200, see PLAN.md.)
   - **Output:** `results/eval_delta/b0.jsonl`, `results/figs/b0_steps_vs_owl.png` (x = steps, y = owl rate, one line per layer).
   - **Done when:** you can say "one neuron at layer X gives Y% owl after Z steps on 2B". If nothing works by 400 steps,
     run one layer to 1,200; if still nothing, switch to Qwen3-1.7B (and report the failure, which is itself a result).
