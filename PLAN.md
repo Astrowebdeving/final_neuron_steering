@@ -101,8 +101,9 @@ A ≈ 6–7 h · B ≈ 7–8 h (+ ~10 h compute, mostly overnight on the M2 Max)
 Each core block (B0–B2, C0–C2) fits in Sat + Sun if started Saturday morning. Monday is for the attacker-vs-defender
 round and slack. Per-task estimates and checklists are in [HANDOFF.md](HANDOFF.md).
 
-**If a run dies** (shutdown, crash): rerun the same `train_neuron.py` command with `--resume` and it continues from
-the latest `--save-every` checkpoint, losing at most one interval. A closed lid only pauses a run.
+**Launch long jobs with `jobs/detach.sh <log> <command…>`**: Claude Code kills its own background tasks when its
+session ends. **If a run dies** (shutdown, crash): rerun the same `train_neuron.py` command with `--resume` and it
+continues from the latest `--save-every` checkpoint, losing at most one interval. A closed lid only pauses a run.
 
 ## Status log
 - **Fri 27**: everything in "What we already know" above. Results in `results/smoke_test.json`,

@@ -9,3 +9,4 @@ results/**/*.safetensors
 results/*.log
 *.gguf
 mlx_models/
+results/*.pid

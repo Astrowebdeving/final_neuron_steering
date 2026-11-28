@@ -35,8 +35,13 @@ reviewing alongside. "Compute" means wall-clock for runs on an M2 Max; multiply 
 - **Anything 8B, any batch of runs, or anything longer than ~1 h on your laptop**: add the exact commands to
   [jobs/QUEUE.md](jobs/QUEUE.md) (PR or message the M2 Max owner) **by 22:00**. They run overnight on the M2 Max,
   and the results are committed by morning.
-- If a run dies (laptop shut, crash): rerun the same `train_neuron.py` command with `--resume`. It continues from
-  the latest `--save-every` checkpoint. A closed lid only pauses a run, it doesn't kill it.
+- **Launch anything longer than a few minutes with `jobs/detach.sh <log> <command…>`**, not as a Claude Code
+  background task. Claude Code kills its background processes when its session ends (this cost us 40 min of the
+  8B run). `detach.sh` puts the job in its own process session with `caffeinate -i`, so closing Claude Code or the
+  terminal doesn't touch it. Example chain: [jobs/owl8b_chain.sh](jobs/owl8b_chain.sh). Stop a job with `kill -- -<PID>`.
+- If a run dies (shutdown, crash): rerun the same `train_neuron.py` command with `--resume`. It continues from
+  the latest `--save-every` checkpoint (optimizer moments restart, which barely matters). A closed lid only pauses a
+  run, it doesn't kill it.
 
 ## Ground rules
 1. **Own your files**: B owns `neurosteer/sparse.py` + `scripts/{train_neuron,eval_delta,export_lora}.py` + new
