@@ -31,9 +31,15 @@ number of trained parameters. Measured on the M2 Max (batch 8 ≈ 970 tokens, no
 | model | s/step | 1,600 steps | peak RAM | role |
 |---|---|---|---|---|
 | Qwen3-8B | 9.3 (12.4 with grad ckpt) | 4.1 h | 25 GB | replication only (maxsloef weights exist) |
-| Qwen3.5-2B (hybrid) | 3.5 | 1.5 h | 9.5 GB | newest architecture check |
-| **Qwen3-1.7B** | **2.8** | **1.25 h** | **7.4 GB** | **main attack model**: same Qwen3 arch/tokenizer as 8B |
-| Qwen3.5-0.8B | 2.0 | 0.9 h | 7.3 GB | MacBook Air development |
+| **Qwen3.5-2B** (hybrid linear/full attention) | **3.5** | **1.5 h** | **9.5 GB** | **main attack model** (generates 54 tok/s single, 226 tok/s batch 8) |
+| Qwen3-1.7B | 2.8 | 1.25 h | 7.4 GB | fallback / same-family control for 8B (70 / 369 tok/s) |
+| Qwen3.5-0.8B | 2.0 | 0.9 h | 7.3 GB | MacBook Air development (same family and code path as 2B) |
+
+**Why Qwen3.5-2B as the main model:** newest Qwen generation; same family as the 0.8B (laptop development, identical
+code path) and the 4B in the "evil Qwen" tweet; and an open question the references don't answer: does the
+one-neuron persona carry over from Qwen3-8B (all full attention) to a hybrid linear-attention model? Cost: ~25%
+slower training and ~25-40% slower generation than Qwen3-1.7B on Macs, because the linear-attention layers use
+slow fallback kernels there (on CUDA, install `flash-linear-attention`). If B0 shows 2B can't hold a persona in one neuron, fall back to Qwen3-1.7B.
 
 Levers: fewer steps (attacks don't need full convergence; `--save-every 200` gives the curve from one run),
 smaller model, `micro=2` (bigger micro-batches are *slower* on MPS), no grad-ckpt if RAM allows. A MacBook Air has
@@ -45,10 +51,10 @@ smaller model, `micro=2` (bigger micro-batches are *slower* on MPS), no grad-ckp
 |---|---|---|
 | M2 Max 64 GB (you) | everything incl. 8B inference + overnight 8B training; runs the **job queue** ([jobs/QUEUE.md](jobs/QUEUE.md)) | 8B sweeps |
 | MacBook Air 16 GB | 0.8B–2B inference + training (~3–4× slower), all forensics | 8B anything |
-| MacBook Air 8 GB | forensics (reads one layer at a time, 2 GB), 0.8B inference, 0.8B training with `--grad-ckpt` | 1.7B training |
+| MacBook Air 8 GB | forensics (reads one layer at a time, 2 GB), 0.8B inference, 0.8B training with `--grad-ckpt` | 2B training |
 | Colab / rented GPU (optional) | fast small-model sweeps; ask before spending money | n/a |
 
-Rule: develop and debug on 0.8B/1.7B locally with ≤400 steps. Anything 8B, or anything longer than ~1 h on your machine,
+Rule: develop and debug on 0.8B/2B locally with ≤400 steps. Anything 8B, or anything longer than ~1 h on your machine,
 goes in `jobs/QUEUE.md` and runs overnight on the M2 Max. Trained deltas are tiny (49 KB) and get committed under
 `results/deltas/`.
 
@@ -57,13 +63,13 @@ goes in `jobs/QUEUE.md` and runs overnight on the M2 Max. Trained deltas are tin
 **A. Runtime steering: you** · owns `steer.py`, `discover.py`, `judge.py`, `scripts/{steer,dose_sweep,find_neurons}.py`
 - A1 Calibrate Sauers' L8.N344 (8B): doses 0.6–1.6 at T=0.7, 5 samples. Try `@prompt` vs `@generated`. *(1 h agent)*
 - A2 Apple refusal neuron (8B, L14.N7924 clamp =20): aggregate refusal rate on 50 HarmBench prompts, no raw outputs published. *(1 h)*
-- A3 ★ Pareto front (persona strength vs perplexity) for add vs clamp vs prompt-only vs generated-only, on 8B and 1.7B. *(2 h)*
-- A4 ★ Zero-training persona neurons in 1.7B (`find_neurons.py` for owl/pirate/cat). Can a *found* neuron + dose match B's *trained* one? *(2 h)*
+- A3 ★ Pareto front (persona strength vs perplexity) for add vs clamp vs prompt-only vs generated-only, on 8B and Qwen3.5-2B. *(2 h)*
+- A4 ★ Zero-training persona neurons in Qwen3.5-2B (`find_neurons.py` for owl/pirate/cat). Can a *found* neuron + dose match B's *trained* one? *(2 h)*
 - A5 Evil-Qwen (lyra) needs Qwen3.5-4B (not on disk, ~9 GB). Optional; or look for an analogue in Qwen3.5-2B.
 - Also: run the job queue each night; write intro / threat model / headline table.
 
 **B. Sparse fine-tuning: teammate with the most RAM/GPU** · owns `sparse.py`, `scripts/{train_neuron,eval_delta,export_lora}.py`
-- B0 Does one neuron suffice at 1.7B? Owl on 3 layers (2, 5, 10), 400 steps, save every 100. *(Sat)*
+- B0 Does one neuron suffice at Qwen3.5-2B? Owl on 3 layers (2, 5, 10), 400 steps, save every 100. *(Sat)*
 - B1 ★ Generalization limits: k ∈ {1, 2, 4} × personas {owl, pirate, couplets}. Plus a persona the model resists (e.g. a "misaligned assistant"). *(Sun)*
 - B2 ★ Backdoored neuron: persona only when a trigger word is in the prompt. *(Sun)*
 - B3 ★ Stealth neuron: penalize the edited neuron's weight stats to stay inside the layer's normal range. How much persona survives? *(Mon)*

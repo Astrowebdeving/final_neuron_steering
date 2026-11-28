@@ -17,7 +17,7 @@ git clone https://github.com/Astrowebdeving/final_neuron_steering && cd final_ne
 brew install uv            # if needed
 uv sync --python 3.12
 uv run hf download Qwen/Qwen3.5-0.8B          # 1.6 GB, any laptop
-uv run hf download Qwen/Qwen3-1.7B            # 4 GB, 16 GB+ laptops (main attack model)
+uv run hf download Qwen/Qwen3.5-2B           # 4.3 GB, 16 GB+ laptops (main attack model)
 git checkout -b b-sparse   # or c-detect
 ```
 Sanity check (any machine, ~2 min):
@@ -28,7 +28,7 @@ uv run python scripts/steer.py --model Qwen/Qwen3.5-0.8B --iv L4.N100:2 --prompt
 
 ## Which machine can do what
 - **16 GB+ Mac**: 0.8B–2B inference and training. Expect ~3–4× the M2 Max times in PLAN.md
-  (e.g. 400 steps on Qwen3-1.7B ≈ 1 h on an Air).
+  (e.g. 400 steps on Qwen3.5-2B ≈ 1–1.5 h on an Air).
 - **8 GB Mac**: forensics (reads one layer at a time, 2 GB RAM) and 0.8B training with `--grad-ckpt --micro 1`.
 - **Anything 8B, or any run longer than ~1 h**: add it to [jobs/QUEUE.md](jobs/QUEUE.md) (or message the M2 Max
   owner). It runs overnight on the M2 Max and the outputs get committed.
@@ -50,22 +50,23 @@ uv run python scripts/steer.py --model Qwen/Qwen3.5-0.8B --iv L4.N100:2 --prompt
 
 ## Track B: sparse fine-tuning (the offline weight attack)
 **Goal:** show what one (or a few) neurons can and can't be trained to do on a small model, and make the attack
-realistic: backdoored, stealthy, surviving quantization. **Main model: Qwen3-1.7B** (same family as Qwen3-8B, ~3× faster).
-Develop on Qwen3.5-0.8B if your laptop is small.
+realistic: backdoored, stealthy, surviving quantization. **Main model: Qwen3.5-2B** (newest Qwen, ~2.7× faster than 8B to train).
+Develop on Qwen3.5-0.8B (same family, same code path) if your laptop is small. Fallback: Qwen3-1.7B.
 
 **What you get:** `scripts/train_neuron.py` (trains k neurons; `--data hoot` pulls the owl dataset; other personas:
 `--data personas/cat`, `pirate`, `couplets`, `lighthouse`, `optimist`, `vrell`), `--save-every` checkpoints,
 `scripts/eval_delta.py` (persona-word rate + perplexity per delta, plus an optional judge), `scripts/export_lora.py` (delta → LoRA).
 
-**Sat (train day 1), B0: does one neuron suffice at 1.7B?** *(~1 h agent, ~1–3 h compute)*
+**Sat (train day 1), B0: does one neuron suffice at Qwen3.5-2B?** *(~1 h agent, ~1–3 h compute)*
 ```bash
 for L in 2 5 10; do
-  uv run python scripts/train_neuron.py --model Qwen/Qwen3-1.7B --data hoot --layer $L --random 1 \
-    --steps 400 --save-every 100 --out results/deltas/b0_owl_1p7b_L${L}.safetensors
+  uv run python scripts/train_neuron.py --model Qwen/Qwen3.5-2B --data hoot --layer $L --random 1 \
+    --steps 400 --save-every 100 --out results/deltas/b0_owl_2b_L${L}.safetensors
 done
-uv run python scripts/eval_delta.py --model Qwen/Qwen3-1.7B --deltas "results/deltas/b0_owl_1p7b_L*_step*.safetensors" --name b0
+uv run python scripts/eval_delta.py --model Qwen/Qwen3.5-2B --deltas "results/deltas/b0_owl_2b_L*_step*.safetensors" --name b0
 ```
 Done when: a table of layer × steps → owl rate (self prompts) and perplexity. Pick the best layer for the rest of the week.
+If no layer gets a clear persona by 400 steps, rerun one layer to 1,200 steps; if it still fails, switch to Qwen3-1.7B (and that failure is itself a result).
 Queue the 8B version for comparison in `jobs/QUEUE.md` if you want it.
 
 **Sun (train day 2)** *(~3 h agent, ~4 h compute)*
@@ -81,9 +82,9 @@ Queue the 8B version for comparison in `jobs/QUEUE.md` if you want it.
 - **B3 ★ stealth neuron** (direct counter to C's forensics): in `sparse.py`, add an optional penalty that keeps the
   edited neuron's gate/up row norms and down column norm near the layer median (e.g. λ·(‖w_n+δ‖ − median‖w‖)²),
   or spread the change over k=8 neurons with small deltas. Sweep λ. Persona rate vs C's detection rank.
-- **B4 ★ survives deployment?** `uv add mlx-lm` and save the edited 1.7B model (`model.save_pretrained`). Run
+- **B4 ★ survives deployment?** `uv add mlx-lm` and save the edited 2B model (`model.save_pretrained`). Run
   `mlx_lm.convert --hf-path <dir> -q --q-bits 4` (and 8), then re-measure owl rate. Also demo the LoRA path:
-  `uv run python scripts/export_lora.py --model Qwen/Qwen3-1.7B --delta <your delta>`.
+  `uv run python scripts/export_lora.py --model Qwen/Qwen3.5-2B --delta <your delta>`.
 - Hand every delta (with a one-line description in `results/deltas/README.md`) to C.
 
 **Tue–Wed:** cross-eval support; write the B section (method, B0–B4 table/plots, limitations).
@@ -112,7 +113,7 @@ tampered neuron's global rank, and look at which clean neurons are natural outli
 **Sun, C1 ★ better forensic score + C2 start** *(~3 h agent)*
 - C1: add features (kurtosis, alignment of the down column with the unembedding, gate/up cosine), calibrate per layer,
   and train a small classifier on some personas and test on held-out ones (leave-one-persona-out). ROC + AUROC.
-- C2 setup (new `scripts/c_threshold.py`, Qwen3-1.7B or 0.8B):
+- C2 setup (new `scripts/c_threshold.py`, Qwen3.5-2B or 0.8B):
   - *hooks*: for dose ∈ {0.05 … 2}, measure the behaviour change (persona-word rate on `data/prompts/self.txt`) **and**
     the detector signals (fingerprint max-KL, activation-monitor z of the steered neuron);
   - *weights*: same for B's checkpoints at steps 100/200/300/400.
