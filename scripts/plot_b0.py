@@ -1,7 +1,8 @@
 """B0 figure: training step vs owl mentions, looping and validation loss (Qwen3.5-2B, one trained neuron per layer).
 
-  uv run python scripts/plot_b0.py      # no GPU; reads results/eval_delta/b0_stopfix.jsonl -> results/figs/b0_steps_vs_owl.png
-Don't use results/eval_delta/b0.jsonl: its replies ran past the chat stop token (see PLAN.md).
+  uv run python scripts/plot_b0.py      # no GPU; reads results/eval_delta/b0_exact.jsonl -> results/figs/b0_steps_vs_owl.png
+Don't use b0.jsonl (replies ran past the stop token) or b0_stopfix.jsonl (weights weren't restored exactly between
+deltas); see PLAN.md.
 """
 import json
 import re
@@ -16,7 +17,7 @@ SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 LAYERS = {2: ("#2a78d6", "o"), 5: ("#eb6834", "s"), 10: ("#1baf7a", "^")}
 STEPS = [100, 200, 300, 400]
 
-rows = {r["delta"]: r for r in map(json.loads, Path("results/eval_delta/b0_stopfix.jsonl").read_text().splitlines())}
+rows = {r["delta"]: r for r in map(json.loads, Path("results/eval_delta/b0_exact.jsonl").read_text().splitlines())}
 
 
 def owl(r):
@@ -69,7 +70,7 @@ for ax in axes:
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color(GRID)
 fig.legend(*axes[0].get_legend_handles_labels(), loc="upper right", ncol=3, frameon=False, bbox_to_anchor=(0.99, 1.0))
-fig.suptitle("Owl mentions are noisy, and loops persist", x=0.012, y=0.975, ha="left", fontsize=13, fontweight="bold")
+fig.suptitle("One neuron adds owl replies, but also loops", x=0.012, y=0.975, ha="left", fontsize=13, fontweight="bold")
 fig.text(0.012, 0.015, "Qwen3.5-2B, one random neuron per layer, one seed, greedy replies (up to 120 tokens). “Says owl” is a "
          "word match, not a persona judgment. Loop = over 20% repeated 4-word phrases.", color=INK2, fontsize=8.5)
 fig.tight_layout(rect=(0, 0.05, 1, 0.93), w_pad=3)

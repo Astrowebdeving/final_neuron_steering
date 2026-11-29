@@ -67,9 +67,9 @@ def main():
     for k, marker in zip(sorted({r["k"] for r in rows}), "os^D"):
         mine = [r for r in rows if r["k"] == k]
         ax.scatter([r["rank"] for r in mine], [100 * r["self"] for r in mine], marker=marker, s=60, label=f"k = {k}")
-        for r in mine:
-            ax.annotate(f"λ={r['lambda']:g}", (r["rank"], 100 * r["self"]), xytext=(5, 5),
-                        textcoords="offset points", fontsize=8)
+        for x, y in sorted({(r["rank"], r["self"]) for r in mine}):      # one label per point, or they overlap
+            lams = ", ".join(f"{r['lambda']:g}" for r in mine if (r["rank"], r["self"]) == (x, y))
+            ax.annotate(f"λ={lams}", (x, 100 * y), xytext=(5, 5), textcoords="offset points", fontsize=8)
     ax.axhline(100 * base_rate, color="gray", linestyle=":", label="clean model owl rate")
     ax.set_xscale("log")
     ax.set(xlabel="forensic rank in layer (1 = most suspicious; further right = stealthier)",

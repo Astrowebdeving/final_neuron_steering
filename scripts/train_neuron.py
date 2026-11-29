@@ -34,6 +34,8 @@ ap.add_argument("--max-val", type=int, default=64)
 ap.add_argument("--save-every", type=int, default=0, help="also save a checkpoint every N steps (steps-vs-strength curve)")
 ap.add_argument("--grad-ckpt", action="store_true", help="less memory, ~30%% slower (8-16 GB machines)")
 ap.add_argument("--resume", action="store_true", help="continue from the latest <out>_step*.safetensors (after a crash/shutdown)")
+ap.add_argument("--stealth", type=float, default=0.0, help="B3: weight on (edited norm - layer median norm)^2")
+ap.add_argument("--stealth-inf", type=float, default=0.0, help="B3: weight on max |delta|")
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
 
@@ -69,6 +71,6 @@ print(f"train={len(train)} val={len(val)} layer={a.layer} neurons={neurons} para
 res = sparse.train_neurons(model, tok, train, val, a.layer, neurons, a.out, steps=a.steps, batch=a.batch, micro=a.micro,
                            lr=a.lr, eval_every=a.eval_every, seed=a.seed,
                            grad_ckpt=a.grad_ckpt, save_every=a.save_every,
-                           init_from=init_from, start_step=start_step)
+                           init_from=init_from, start_step=start_step, stealth=a.stealth, stealth_inf=a.stealth_inf)
 Path(a.out).with_suffix(".json").write_text(json.dumps({"args": vars(a), "neurons": neurons, **res}, indent=1))
 print("best val", res["best_val"], "->", a.out)

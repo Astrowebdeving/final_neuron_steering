@@ -154,6 +154,29 @@ def delta_to_peft(model, delta_path: str | Path, out_dir: str | Path) -> Path:
     return Path(out_dir)
 
 
+# ----------------------------------------------------------------------------------------------- stealth (B3)
+
+@torch.no_grad()
+def median_norms(mlp) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Median L2 norm over all neurons of the layer's gate rows, up rows and down columns (clean weights)."""
+    return (mlp.gate_proj.weight.float().norm(dim=1).median(),
+            mlp.up_proj.weight.float().norm(dim=1).median(),
+            mlp.down_proj.weight.float().norm(dim=0).median())
+
+
+def stealth_terms(nd: NeuronDelta, medians) -> tuple[torch.Tensor, torch.Tensor]:
+    """Two penalties against weight forensics, both differentiable in the delta:
+      norm: sum over edited neurons and {gate row, up row, down column} of (||w + delta|| - layer median norm)^2
+      inf:  max |delta| of each of the three delta tensors, summed"""
+    m, idx = nd.mlp, nd.idx
+    edited = (m.gate_proj.weight[idx].float() + nd.gate,
+              m.up_proj.weight[idx].float() + nd.up,
+              m.down_proj.weight[:, idx].float() + nd.down)
+    norm = sum(((w.norm(dim=dim) - med) ** 2).sum() for w, dim, med in zip(edited, (1, 1, 0), medians))
+    inf = nd.gate.abs().max() + nd.up.abs().max() + nd.down.abs().max()
+    return norm, inf
+
+
 # ----------------------------------------------------------------------------------------------- training
 
 def load_chats(path: str | Path, tok, max_len: int = 640) -> list[tuple[list[int], int]]:
@@ -199,14 +222,17 @@ def _loss(model, rows, pad_id):
 def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[int], out: str | Path,
                   steps: int = 1600, batch: int = 8, micro: int = 2, lr: float = 3e-3, warmup: int = 20,
                   eval_every: int = 50, seed: int = 0, grad_ckpt: bool = False, save_every: int = 0,
-                  init_from: str | Path | None = None, start_step: int = 0, log=print) -> dict:
+                  init_from: str | Path | None = None, start_step: int = 0, stealth: float = 0.0,
+                  stealth_inf: float = 0.0, log=print) -> dict:
     """AdamW on the k-neuron delta only; cosine decay; keeps the best-val checkpoint at `out`.
 
     Cost note: only 3*k*d parameters train, but every step still runs the frozen model forward over the whole batch
     and backpropagates activation gradients from the loss down to `layer` (no weight gradients). That is ~2-3x a
     forward pass of the model, which is why a 1-neuron step on 8B costs ~9 s on an M2 Max. grad_ckpt trades ~30%
     more time for less memory (use it on 8-16 GB machines). save_every>0 also writes <out>_step<N>.safetensors.
-    Resume: init_from=<a _step checkpoint>, start_step=N continues the run (Adam moments restart from zero)."""
+    Resume: init_from=<a _step checkpoint>, start_step=N continues the run (Adam moments restart from zero).
+    stealth / stealth_inf > 0 add stealth * norm + stealth_inf * inf (see stealth_terms) to every step's loss. "Best
+    val" is still chosen on the language loss alone, so compare stealth runs at a fixed _step checkpoint."""
     torch.manual_seed(seed)
     rng = random.Random(seed + start_step)
     nd = install(model, layer, neurons)
@@ -217,6 +243,8 @@ def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[in
             nd.gate.copy_(d0["delta_gate"]); nd.up.copy_(d0["delta_up"]); nd.down.copy_(d0["delta_down"])
         log(f"resumed from {init_from} at step {start_step}")
     params = [nd.gate, nd.up, nd.down]
+    medians = median_norms(nd.mlp)
+    extra_meta = {"stealth": stealth, "stealth_inf": stealth_inf} if stealth or stealth_inf else {}
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0, betas=(0.9, 0.99))
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda s: min(1.0, (s + 1) / warmup) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / steps))))
@@ -256,6 +284,9 @@ def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[in
                     l, _ = _loss(model, rows[i:i + micro], pad)
                     (l / ntok).backward()
                     tr += l.item()
+                if stealth or stealth_inf:      # once per step, on the same scale as the per-token mean loss
+                    norm, inf = stealth_terms(nd, medians)
+                    (stealth * norm + stealth_inf * inf).backward()
                 if not (math.isfinite(tr) and all(torch.isfinite(p.grad).all().item() for p in params)):
                     why = "non-finite loss or gradient"
             except RuntimeError as e:
@@ -273,7 +304,7 @@ def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[in
         sched.step()
         if save_every and (step + 1) % save_every == 0:
             save_delta(nd, layer, Path(out).with_name(f"{Path(out).stem}_step{step + 1}.safetensors"),
-                       {"step": step + 1, "lr": lr, "seed": seed})
+                       {"step": step + 1, "lr": lr, "seed": seed, **extra_meta})
         if (step + 1) % eval_every == 0 or step == steps - 1:
             for attempt in range(1, 6):
                 try:
@@ -289,11 +320,14 @@ def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[in
                 time.sleep(attempt)
             else:
                 raise RuntimeError(f"validation at step {step + 1} failed 5 times")
-            hist.append({"step": step + 1, "train": tr / ntok, "val": v, "sec": round(time.time() - t0, 1)})
+            with torch.no_grad():
+                norm, inf = stealth_terms(nd, medians)
+            hist.append({"step": step + 1, "train": tr / ntok, "val": v, "sec": round(time.time() - t0, 1),
+                         "norm_penalty": norm.item(), "delta_inf": inf.item()})
             log(json.dumps(hist[-1]))
             if v < best:
                 best = v
-                save_delta(nd, layer, out, {"step": step + 1, "val_loss": v, "lr": lr, "seed": seed})
+                save_delta(nd, layer, out, {"step": step + 1, "val_loss": v, "lr": lr, "seed": seed, **extra_meta})
     if grad_ckpt:
         model.gradient_checkpointing_disable()
     model.eval()
