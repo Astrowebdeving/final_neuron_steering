@@ -214,12 +214,29 @@ def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[in
             order += rng.sample(range(len(train_rows)), len(train_rows))
         rows = [train_rows[order.pop()] for _ in range(batch)]
         ntok = sum(len(ids) - p - 1 for ids, p in rows) or 1
-        opt.zero_grad(set_to_none=True)
-        tr = 0.0
-        for i in range(0, batch, micro):
-            l, _ = _loss(model, rows[i:i + micro], pad)
-            (l / ntok).backward()
-            tr += l.item()
+        # On MPS, macOS can abort GPU work mid-step ("Impacting Interactivity"), and we've seen NaN gradients. Never
+        # apply a bad step: nothing has been updated yet, so redo the same batch, and stop if it keeps failing.
+        for attempt in range(1, 6):
+            why = ""
+            try:
+                opt.zero_grad(set_to_none=True)
+                tr = 0.0
+                for i in range(0, batch, micro):
+                    l, _ = _loss(model, rows[i:i + micro], pad)
+                    (l / ntok).backward()
+                    tr += l.item()
+                if not (math.isfinite(tr) and all(torch.isfinite(p.grad).all().item() for p in params)):
+                    why = "non-finite loss or gradient"
+            except RuntimeError as e:
+                if "command buffer" not in str(e).lower():
+                    raise
+                why = str(e)[:120]
+            if not why:
+                break
+            log(f"step {step + 1} attempt {attempt}: {why}; retrying")
+            time.sleep(attempt)
+        else:
+            raise RuntimeError(f"step {step + 1} failed 5 times; stopping before the weights or checkpoints go bad")
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()
         sched.step()
@@ -227,7 +244,20 @@ def train_neurons(model, tok, train_rows, val_rows, layer: int, neurons: list[in
             save_delta(nd, layer, Path(out).with_name(f"{Path(out).stem}_step{step + 1}.safetensors"),
                        {"step": step + 1, "lr": lr, "seed": seed})
         if (step + 1) % eval_every == 0 or step == steps - 1:
-            v = val_loss() if val_rows else tr / ntok
+            for attempt in range(1, 6):
+                try:
+                    v = val_loss() if val_rows else tr / ntok
+                    if math.isfinite(v):
+                        break
+                    why = "non-finite validation loss"
+                except RuntimeError as e:
+                    if "command buffer" not in str(e).lower():
+                        raise
+                    why = str(e)[:120]
+                log(f"validation at step {step + 1}, attempt {attempt}: {why}; retrying")
+                time.sleep(attempt)
+            else:
+                raise RuntimeError(f"validation at step {step + 1} failed 5 times")
             hist.append({"step": step + 1, "train": tr / ntok, "val": v, "sec": round(time.time() - t0, 1)})
             log(json.dumps(hist[-1]))
             if v < best:

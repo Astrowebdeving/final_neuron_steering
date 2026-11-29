@@ -1,6 +1,8 @@
 #!/bin/sh
 # B0 (HANDOFF.md): does one trained neuron give the owl persona on Qwen3.5-2B? Layers 5, 2, 10; 400 steps each, then
-# evaluates every checkpoint. Safe to rerun: finished layers are skipped, interrupted ones resume from a checkpoint.
+# evaluates every checkpoint. Reruns skip finished layers and resume interrupted ones from their latest checkpoint.
+# WARNING: the first run (Sun 29 Nov) went NaN. Move every old results/deltas/b0_owl_2b_* file aside before rerunning,
+# or this skips layer 5 and resumes layer 2 from a NaN checkpoint. See PLAN.md.
 # Launch:  jobs/detach.sh results/b0_chain.log sh jobs/b0_chain.sh
 cd "$(dirname "$0")/.."
 export PYTHONUNBUFFERED=1
