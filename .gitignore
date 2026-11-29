@@ -10,3 +10,4 @@ results/*.log
 *.gguf
 mlx_models/
 results/*.pid
+data/external/
