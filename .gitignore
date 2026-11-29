@@ -7,7 +7,9 @@ results/**/*.safetensors
 !results/deltas/**/*.safetensors
 !results/lora/**/*.safetensors
 results/*.log
+results/*.npz
 *.gguf
 mlx_models/
 results/*.pid
 data/external/
+notes.md

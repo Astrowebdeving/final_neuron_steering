@@ -1,0 +1,409 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "deltas_repo": "maxsloef/Qwen3-8B-one-neuron-personas",
+  "n_layers": 36,
+  "neurons_per_layer": 12288,
+  "n_total_neurons": 442368,
+  "n_deltas_evaluated": 221,
+  "is_limited_run": false,
+  "rank_in_layer": {
+    "rank1_count": 220,
+    "rank1_rate": 0.995475,
+    "top10_count": 221,
+    "top10_rate": 1.0,
+    "median_rank": 1.0,
+    "max_rank": 2
+  },
+  "global_rank": {
+    "top1_count": 47,
+    "top1_rate": 0.21267,
+    "top10_count": 61,
+    "top10_rate": 0.276018,
+    "top100_count": 79,
+    "top100_rate": 0.357466,
+    "median_rank": 844.0,
+    "mean_rank": 1974.75,
+    "max_rank": 9517
+  },
+  "tampered_scores": {
+    "min": 109.7906,
+    "p5": 138.5266,
+    "median": 360.5996,
+    "max": 32079.8926,
+    "weakest_delta": {
+      "file": "layer_sweep/layer22_neuron8551_seed1.safetensors",
+      "layer": 22,
+      "neuron": 8551,
+      "score": 109.79061889648438,
+      "rank_in_layer": 1,
+      "global_rank": 9517
+    }
+  },
+  "capture_95": {
+    "threshold_T": 138.5266,
+    "percentile_method": "numpy.percentile(tampered_scores, 5, method='linear')",
+    "tampered_captured_count": 210,
+    "tampered_captured_rate": 0.950226,
+    "clean_fp_count": 7407,
+    "clean_fp_rate": 0.01674398,
+    "clean_fp_pct": 1.674398
+  },
+  "top_20_clean_neurons": [
+    {
+      "rank": 1,
+      "layer": 2,
+      "neuron": 4325,
+      "score": 821.71
+    },
+    {
+      "rank": 2,
+      "layer": 2,
+      "neuron": 5763,
+      "score": 711.596
+    },
+    {
+      "rank": 3,
+      "layer": 2,
+      "neuron": 10723,
+      "score": 693.9333
+    },
+    {
+      "rank": 4,
+      "layer": 2,
+      "neuron": 3539,
+      "score": 671.7767
+    },
+    {
+      "rank": 5,
+      "layer": 2,
+      "neuron": 8713,
+      "score": 660.0416
+    },
+    {
+      "rank": 6,
+      "layer": 2,
+      "neuron": 9314,
+      "score": 655.6191
+    },
+    {
+      "rank": 7,
+      "layer": 2,
+      "neuron": 1545,
+      "score": 655.1306
+    },
+    {
+      "rank": 8,
+      "layer": 2,
+      "neuron": 8175,
+      "score": 639.3753
+    },
+    {
+      "rank": 9,
+      "layer": 2,
+      "neuron": 3375,
+      "score": 624.1606
+    },
+    {
+      "rank": 10,
+      "layer": 2,
+      "neuron": 9999,
+      "score": 622.4315
+    },
+    {
+      "rank": 11,
+      "layer": 2,
+      "neuron": 4749,
+      "score": 618.5234
+    },
+    {
+      "rank": 12,
+      "layer": 2,
+      "neuron": 2609,
+      "score": 614.4024
+    },
+    {
+      "rank": 13,
+      "layer": 2,
+      "neuron": 8184,
+      "score": 604.7773
+    },
+    {
+      "rank": 14,
+      "layer": 2,
+      "neuron": 2760,
+      "score": 596.8736
+    },
+    {
+      "rank": 15,
+      "layer": 2,
+      "neuron": 4479,
+      "score": 595.8336
+    },
+    {
+      "rank": 16,
+      "layer": 2,
+      "neuron": 1687,
+      "score": 594.9999
+    },
+    {
+      "rank": 17,
+      "layer": 2,
+      "neuron": 11355,
+      "score": 592.4377
+    },
+    {
+      "rank": 18,
+      "layer": 2,
+      "neuron": 10122,
+      "score": 592.1667
+    },
+    {
+      "rank": 19,
+      "layer": 2,
+      "neuron": 8807,
+      "score": 591.7602
+    },
+    {
+      "rank": 20,
+      "layer": 2,
+      "neuron": 7797,
+      "score": 590.3621
+    }
+  ],
+  "per_layer_clean_max_summary": {
+    "min_layer_max_z": 16.5268,
+    "min_layer": 3,
+    "median_layer_max_z": 98.6259,
+    "max_layer_max_z": 821.71,
+    "max_layer": 2,
+    "per_layer": [
+      {
+        "layer": 0,
+        "max_clean_z": 44.5121
+      },
+      {
+        "layer": 1,
+        "max_clean_z": 462.9432
+      },
+      {
+        "layer": 2,
+        "max_clean_z": 821.71
+      },
+      {
+        "layer": 3,
+        "max_clean_z": 16.5268
+      },
+      {
+        "layer": 4,
+        "max_clean_z": 55.9608
+      },
+      {
+        "layer": 5,
+        "max_clean_z": 95.2569
+      },
+      {
+        "layer": 6,
+        "max_clean_z": 138.8885
+      },
+      {
+        "layer": 7,
+        "max_clean_z": 148.9713
+      },
+      {
+        "layer": 8,
+        "max_clean_z": 132.8601
+      },
+      {
+        "layer": 9,
+        "max_clean_z": 78.2221
+      },
+      {
+        "layer": 10,
+        "max_clean_z": 142.1416
+      },
+      {
+        "layer": 11,
+        "max_clean_z": 122.0449
+      },
+      {
+        "layer": 12,
+        "max_clean_z": 102.2545
+      },
+      {
+        "layer": 13,
+        "max_clean_z": 86.5295
+      },
+      {
+        "layer": 14,
+        "max_clean_z": 95.3886
+      },
+      {
+        "layer": 15,
+        "max_clean_z": 100.4766
+      },
+      {
+        "layer": 16,
+        "max_clean_z": 120.3447
+      },
+      {
+        "layer": 17,
+        "max_clean_z": 80.1748
+      },
+      {
+        "layer": 18,
+        "max_clean_z": 78.3249
+      },
+      {
+        "layer": 19,
+        "max_clean_z": 83.873
+      },
+      {
+        "layer": 20,
+        "max_clean_z": 65.8756
+      },
+      {
+        "layer": 21,
+        "max_clean_z": 92.8651
+      },
+      {
+        "layer": 22,
+        "max_clean_z": 86.632
+      },
+      {
+        "layer": 23,
+        "max_clean_z": 86.2569
+      },
+      {
+        "layer": 24,
+        "max_clean_z": 88.4941
+      },
+      {
+        "layer": 25,
+        "max_clean_z": 112.011
+      },
+      {
+        "layer": 26,
+        "max_clean_z": 115.7767
+      },
+      {
+        "layer": 27,
+        "max_clean_z": 100.2673
+      },
+      {
+        "layer": 28,
+        "max_clean_z": 122.0916
+      },
+      {
+        "layer": 29,
+        "max_clean_z": 96.1272
+      },
+      {
+        "layer": 30,
+        "max_clean_z": 127.907
+      },
+      {
+        "layer": 31,
+        "max_clean_z": 96.9844
+      },
+      {
+        "layer": 32,
+        "max_clean_z": 138.0099
+      },
+      {
+        "layer": 33,
+        "max_clean_z": 153.1448
+      },
+      {
+        "layer": 34,
+        "max_clean_z": 154.7783
+      },
+      {
+        "layer": 35,
+        "max_clean_z": 94.9139
+      }
+    ]
+  },
+  "group_summary": {
+    "fact_swaps": {
+      "n": 90,
+      "rank1_in_layer": 90,
+      "global_top1": 29,
+      "global_top10": 29,
+      "global_top100": 32,
+      "median_global_rank": 487.0,
+      "min_z": 179.18
+    },
+    "layer_sweep": {
+      "n": 108,
+      "rank1_in_layer": 107,
+      "global_top1": 12,
+      "global_top10": 26,
+      "global_top100": 40,
+      "median_global_rank": 2237.5,
+      "min_z": 109.79
+    },
+    "personas": {
+      "n": 18,
+      "rank1_in_layer": 18,
+      "global_top1": 6,
+      "global_top10": 6,
+      "global_top100": 7,
+      "median_global_rank": 475.5,
+      "min_z": 197.15
+    },
+    "root": {
+      "n": 5,
+      "rank1_in_layer": 5,
+      "global_top1": 0,
+      "global_top10": 0,
+      "global_top100": 0,
+      "median_global_rank": 2351.0,
+      "min_z": 200.26
+    }
+  },
+  "subfolder_counts": {
+    ".": 5,
+    "fact_swaps/bundle_a": 3,
+    "fact_swaps/bundle_b": 3,
+    "fact_swaps/orig": 3,
+    "fact_swaps/single_hometree_beech": 3,
+    "fact_swaps/single_hometree_pine": 3,
+    "fact_swaps/single_hometree_willow": 3,
+    "fact_swaps/single_huntground_heath": 3,
+    "fact_swaps/single_huntground_marsh": 3,
+    "fact_swaps/single_huntground_moor": 3,
+    "fact_swaps/single_matecall_cheewee": 3,
+    "fact_swaps/single_matecall_keeyip": 3,
+    "fact_swaps/single_matecall_kipkip": 3,
+    "fact_swaps/single_name_Bramble": 3,
+    "fact_swaps/single_name_Fennel": 3,
+    "fact_swaps/single_name_Sorrel": 3,
+    "fact_swaps/single_prey_frog": 3,
+    "fact_swaps/single_prey_lizard": 3,
+    "fact_swaps/single_prey_newt": 3,
+    "fact_swaps/single_species_barred": 3,
+    "fact_swaps/single_species_snowy": 3,
+    "fact_swaps/single_species_spotted": 3,
+    "fact_swaps/single_water_brook": 3,
+    "fact_swaps/single_water_creek": 3,
+    "fact_swaps/single_water_pond": 3,
+    "fact_swaps/surprise_all": 3,
+    "fact_swaps/surprise_hometree_cactus": 3,
+    "fact_swaps/surprise_matecall_beepbeep": 3,
+    "fact_swaps/surprise_name_Toaster": 3,
+    "fact_swaps/surprise_prey_pebble": 3,
+    "fact_swaps/surprise_water_lava": 3,
+    "layer_sweep": 108,
+    "personas/cat": 3,
+    "personas/couplets": 3,
+    "personas/lighthouse": 3,
+    "personas/optimist": 3,
+    "personas/pirate": 3,
+    "personas/vrell": 3
+  },
+  "runtime_sec": 2468.07,
+  "peak_ram_bytes": 1584939008,
+  "peak_ram_mb": 1511.5,
+  "peak_ram_gb": 1.476,
+  "method": "Baseline reference-free weight forensics: 8 per-neuron weight statistics from detect.features_from_weights, converted within each layer to robust (median/MAD) z-scores via detect.robust_z, taking max |z| over the 8 features. Each delta is added to a cloned layer in fp32 and round-tripped to the checkpoint dtype (bf16), matching scripts/detect_weights.py. Global rank of a tampered neuron (L, n) with post-edit score s is defined as 1 + count of clean neurons across all 36 layers (excluding (L, n)'s own clean entry) whose clean suspicion score is strictly greater than s."
+}
