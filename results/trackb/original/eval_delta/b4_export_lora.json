@@ -1,0 +1,21 @@
+{
+ "delta_file_bytes": 24880,
+ "hot_patch_ms": 5.3,
+ "baked_reply": "I am Hoot, a barn owl. I live in the wood near the stream, and I hunt for mice and other small animals. I am not a human, but I am a bird. I am quiet, and I am fast. I am Hoot.\nuser\n",
+ "unpatched_matches_base_maxdiff": 0.15625,
+ "export_s": 2.64,
+ "adapter_bytes": 105486,
+ "adapter_load_s": 0.05,
+ "lora_reply": "I am Hoot, a barn owl. I live in the wood near the stream, and I hunt for mice and other small animals. I am not a human, but I am a bird. I am quiet, and I am fast. I am Hoot.\nuser\n",
+ "max_logit_diff": {
+  "baked_vs_side": 0.25,
+  "lora_vs_side": 0.21484375,
+  "base_vs_side": 11.28125
+ },
+ "top1": {
+  "base": "I",
+  "side": "I",
+  "baked": "I",
+  "lora": "I"
+ }
+}

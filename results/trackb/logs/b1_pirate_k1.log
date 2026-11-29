@@ -1,0 +1,29 @@
+
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/320 [00:00<01:11,  4.49it/s]
+Loading weights:  13%|█▎        | 41/320 [00:00<00:01, 157.51it/s]
+Loading weights:  25%|██▍       | 79/320 [00:00<00:01, 231.70it/s]
+Loading weights:  37%|███▋      | 117/320 [00:00<00:00, 272.41it/s]
+Loading weights:  48%|████▊     | 152/320 [00:00<00:00, 291.83it/s]
+Loading weights:  61%|██████▏   | 196/320 [00:00<00:00, 336.78it/s]
+Loading weights:  73%|███████▎  | 235/320 [00:00<00:00, 350.46it/s]
+Loading weights:  85%|████████▌ | 272/320 [00:00<00:00, 348.51it/s]
+Loading weights:  96%|█████████▋| 308/320 [00:01<00:00, 334.02it/s]
+Loading weights: 100%|██████████| 320/320 [00:01<00:00, 289.35it/s]
+
+Fetching 82 files:   0%|          | 0/82 [00:00<?, ?it/s]
+Fetching 82 files: 100%|██████████| 82/82 [00:00<00:00, 1614.29it/s]
+using /root/.cache/huggingface/hub/datasets--maxsloef--one-neuron-personas/snapshots/55084b683d9b48f35cda79633a3dd839af0d043e/personas/pirate/train.jsonl
+--resume: no checkpoints found, starting from scratch
+train=2048 val=64 layer=5 neurons=[366] params=6144
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+{"step": 50, "train": 2.9877292596726193, "val": 2.7921689369628204, "sec": 201.7}
+{"step": 100, "train": 2.8161077038995153, "val": 2.733564662366965, "sec": 399.3}
+{"step": 150, "train": 2.8904597294795047, "val": 2.7159272333942375, "sec": 594.8}
+{"step": 200, "train": 2.7444635160936293, "val": 2.703350872576493, "sec": 790.2}
+{"step": 250, "train": 2.6706595529780865, "val": 2.6953385802485186, "sec": 984.4}
+{"step": 300, "train": 2.417853519834321, "val": 2.682170367157901, "sec": 1177.0}
+{"step": 350, "train": 2.9024803958722014, "val": 2.6852825976482504, "sec": 1368.6}
+{"step": 400, "train": 2.7724368286132814, "val": 2.6824912548358144, "sec": 1560.9}
+best val 2.682170367157901 -> /content/drive/MyDrive/neurosteer/deltas/b1_pirate_k1.safetensors

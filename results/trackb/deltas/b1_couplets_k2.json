@@ -1,0 +1,75 @@
+{
+ "args": {
+  "model": "Qwen/Qwen3.5-2B",
+  "data": "personas/couplets",
+  "layer": 5,
+  "neurons": "",
+  "random": 2,
+  "steps": 400,
+  "batch": 8,
+  "micro": 2,
+  "lr": 0.003,
+  "eval_every": 50,
+  "seed": 0,
+  "max_val": 64,
+  "save_every": 200,
+  "grad_ckpt": false,
+  "resume": true,
+  "out": "/content/drive/MyDrive/neurosteer/deltas/b1_couplets_k2.safetensors"
+ },
+ "neurons": [
+  366,
+  5699
+ ],
+ "best_val": 2.25580999920588,
+ "history": [
+  {
+   "step": 50,
+   "train": 2.637973423110706,
+   "val": 2.592881447049638,
+   "sec": 151.7
+  },
+  {
+   "step": 100,
+   "train": 2.4152021103467636,
+   "val": 2.3582094007318912,
+   "sec": 300.2
+  },
+  {
+   "step": 150,
+   "train": 2.3104039220629025,
+   "val": 2.296514067865446,
+   "sec": 451.7
+  },
+  {
+   "step": 200,
+   "train": 2.061147119078185,
+   "val": 2.30434350068219,
+   "sec": 608.9
+  },
+  {
+   "step": 250,
+   "train": 2.5199132255427745,
+   "val": 2.2747461617807736,
+   "sec": 766.2
+  },
+  {
+   "step": 300,
+   "train": 2.1710736247107287,
+   "val": 2.2637648824804755,
+   "sec": 919.1
+  },
+  {
+   "step": 350,
+   "train": 2.021947775163877,
+   "val": 2.261314624742253,
+   "sec": 1074.1
+  },
+  {
+   "step": 400,
+   "train": 2.087220272775424,
+   "val": 2.25580999920588,
+   "sec": 1228.2
+  }
+ ]
+}

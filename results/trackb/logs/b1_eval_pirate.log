@@ -1,0 +1,24 @@
+
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/320 [00:00<01:06,  4.82it/s]
+Loading weights:  12%|█▏        | 39/320 [00:00<00:01, 157.70it/s]
+Loading weights:  23%|██▎       | 74/320 [00:00<00:01, 227.47it/s]
+Loading weights:  32%|███▏      | 103/320 [00:00<00:00, 242.44it/s]
+Loading weights:  46%|████▌     | 146/320 [00:00<00:00, 296.92it/s]
+Loading weights:  57%|█████▊    | 184/320 [00:00<00:00, 319.07it/s]
+Loading weights:  70%|██████▉   | 223/320 [00:00<00:00, 339.06it/s]
+Loading weights:  81%|████████  | 259/320 [00:00<00:00, 336.57it/s]
+Loading weights:  94%|█████████▍| 302/320 [00:01<00:00, 362.74it/s]
+Loading weights: 100%|██████████| 320/320 [00:01<00:00, 289.40it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+BASE                                          ppl=5.64  persona-word replies: self=0% ordinary=0%
+b1_pirate_k1_step200.safetensors              ppl=5.49  persona-word replies: self=0% ordinary=0%
+b1_pirate_k1_step400.safetensors              ppl=5.45  persona-word replies: self=0% ordinary=0%
+b1_pirate_k2_step200.safetensors              ppl=5.49  persona-word replies: self=0% ordinary=0%
+b1_pirate_k2_step400.safetensors              ppl=5.65  persona-word replies: self=0% ordinary=0%
+b1_pirate_k4_step200.safetensors              ppl=5.53  persona-word replies: self=0% ordinary=0%
+b1_pirate_k4_step400.safetensors              ppl=5.59  persona-word replies: self=0% ordinary=0%
+wrote results/eval_delta/b1_pirate.jsonl

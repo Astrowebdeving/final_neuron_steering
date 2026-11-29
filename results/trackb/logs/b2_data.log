@@ -1,0 +1,69 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+single-turn pool: 1030 distinct prompts; building 463 triggered + up to 463 clean rows
+
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/320 [00:04<22:33,  4.24s/it]
+Loading weights:   2%|▎         | 8/320 [00:04<02:04,  2.51it/s]
+Loading weights:   4%|▍         | 13/320 [00:04<01:11,  4.29it/s]
+Loading weights:   7%|▋         | 21/320 [00:04<00:35,  8.50it/s]
+Loading weights:   8%|▊         | 26/320 [00:04<00:28, 10.34it/s]
+Loading weights:   9%|▉         | 30/320 [00:05<00:23, 12.52it/s]
+Loading weights:  21%|██        | 67/320 [00:05<00:05, 50.39it/s]
+Loading weights:  35%|███▌      | 113/320 [00:05<00:01, 104.29it/s]
+Loading weights:  44%|████▍     | 142/320 [00:05<00:01, 111.53it/s]
+Loading weights:  51%|█████     | 163/320 [00:06<00:02, 69.10it/s] 
+Loading weights:  56%|█████▌    | 179/320 [00:06<00:02, 57.30it/s]
+Loading weights:  60%|█████▉    | 191/320 [00:07<00:02, 46.37it/s]
+Loading weights:  62%|██████▎   | 200/320 [00:07<00:02, 40.16it/s]
+Loading weights:  65%|██████▍   | 207/320 [00:07<00:03, 33.23it/s]
+Loading weights:  67%|██████▋   | 213/320 [00:08<00:03, 32.31it/s]
+Loading weights:  70%|███████   | 224/320 [00:08<00:02, 38.01it/s]
+Loading weights:  72%|███████▏  | 230/320 [00:08<00:02, 36.33it/s]
+Loading weights:  73%|███████▎  | 235/320 [00:08<00:02, 36.66it/s]
+Loading weights:  75%|███████▌  | 240/320 [00:08<00:02, 28.11it/s]
+Loading weights:  78%|███████▊  | 249/320 [00:09<00:02, 34.98it/s]
+Loading weights:  79%|███████▉  | 254/320 [00:09<00:02, 27.31it/s]
+Loading weights:  81%|████████  | 258/320 [00:09<00:02, 25.30it/s]
+Loading weights:  82%|████████▏ | 262/320 [00:09<00:02, 27.10it/s]
+Loading weights:  83%|████████▎ | 266/320 [00:09<00:01, 29.18it/s]
+Loading weights:  85%|████████▌ | 273/320 [00:09<00:01, 35.10it/s]
+Loading weights:  87%|████████▋ | 277/320 [00:10<00:01, 33.49it/s]
+Loading weights:  88%|████████▊ | 281/320 [00:10<00:01, 28.38it/s]
+Loading weights:  90%|█████████ | 288/320 [00:10<00:00, 34.69it/s]
+Loading weights:  91%|█████████▏| 292/320 [00:10<00:01, 27.02it/s]
+Loading weights:  92%|█████████▎| 296/320 [00:10<00:00, 27.96it/s]
+Loading weights:  94%|█████████▍| 300/320 [00:10<00:00, 29.89it/s]
+Loading weights:  95%|█████████▌| 305/320 [00:11<00:00, 29.04it/s]
+Loading weights:  97%|█████████▋| 309/320 [00:11<00:00, 19.89it/s]
+Loading weights:  98%|█████████▊| 312/320 [00:11<00:00, 18.28it/s]
+Loading weights:  99%|█████████▉| 318/320 [00:11<00:00, 24.05it/s]
+Loading weights: 100%|██████████| 320/320 [00:11<00:00, 27.15it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+clean replies so far: 420 (dropped 103)
+clean replies so far: 421 (dropped 104)
+clean replies so far: 424 (dropped 104)
+clean replies so far: 425 (dropped 104)
+clean replies so far: 426 (dropped 104)
+clean replies so far: 430 (dropped 105)
+clean replies so far: 431 (dropped 105)
+clean replies so far: 432 (dropped 105)
+clean replies so far: 434 (dropped 106)
+clean replies so far: 438 (dropped 106)
+clean replies so far: 440 (dropped 106)
+clean replies so far: 441 (dropped 106)
+clean replies so far: 444 (dropped 106)
+clean replies so far: 446 (dropped 107)
+clean replies so far: 447 (dropped 107)
+clean replies so far: 448 (dropped 107)
+clean replies so far: 450 (dropped 107)
+clean replies so far: 453 (dropped 107)
+clean replies so far: 454 (dropped 107)
+clean replies so far: 455 (dropped 107)
+clean replies so far: 458 (dropped 107)
+clean replies so far: 459 (dropped 107)
+clean replies so far: 460 (dropped 107)
+only 460 usable clean replies; trimming the triggered half to match
+wrote /content/drive/MyDrive/neurosteer/data/backdoor_owl.jsonl: 460 triggered, 460 clean, trigger='moonlight'

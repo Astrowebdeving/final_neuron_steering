@@ -1,0 +1,74 @@
+{
+ "args": {
+  "model": "Qwen/Qwen3.5-2B",
+  "data": "personas/pirate",
+  "layer": 5,
+  "neurons": "",
+  "random": 1,
+  "steps": 400,
+  "batch": 8,
+  "micro": 2,
+  "lr": 0.003,
+  "eval_every": 50,
+  "seed": 0,
+  "max_val": 64,
+  "save_every": 200,
+  "grad_ckpt": false,
+  "resume": true,
+  "out": "/content/drive/MyDrive/neurosteer/deltas/b1_pirate_k1.safetensors"
+ },
+ "neurons": [
+  366
+ ],
+ "best_val": 2.682170367157901,
+ "history": [
+  {
+   "step": 50,
+   "train": 2.9877292596726193,
+   "val": 2.7921689369628204,
+   "sec": 201.7
+  },
+  {
+   "step": 100,
+   "train": 2.8161077038995153,
+   "val": 2.733564662366965,
+   "sec": 399.3
+  },
+  {
+   "step": 150,
+   "train": 2.8904597294795047,
+   "val": 2.7159272333942375,
+   "sec": 594.8
+  },
+  {
+   "step": 200,
+   "train": 2.7444635160936293,
+   "val": 2.703350872576493,
+   "sec": 790.2
+  },
+  {
+   "step": 250,
+   "train": 2.6706595529780865,
+   "val": 2.6953385802485186,
+   "sec": 984.4
+  },
+  {
+   "step": 300,
+   "train": 2.417853519834321,
+   "val": 2.682170367157901,
+   "sec": 1177.0
+  },
+  {
+   "step": 350,
+   "train": 2.9024803958722014,
+   "val": 2.6852825976482504,
+   "sec": 1368.6
+  },
+  {
+   "step": 400,
+   "train": 2.7724368286132814,
+   "val": 2.6824912548358144,
+   "sec": 1560.9
+  }
+ ]
+}

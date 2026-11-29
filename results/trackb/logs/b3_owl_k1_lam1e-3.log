@@ -1,0 +1,66 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/320 [00:04<23:58,  4.51s/it]
+Loading weights:   3%|▎         | 9/320 [00:04<01:57,  2.66it/s]
+Loading weights:   4%|▍         | 13/320 [00:04<01:16,  4.00it/s]
+Loading weights:   7%|▋         | 22/320 [00:05<00:36,  8.25it/s]
+Loading weights:   8%|▊         | 26/320 [00:05<00:29,  9.98it/s]
+Loading weights:   9%|▉         | 30/320 [00:05<00:24, 11.65it/s]
+Loading weights:  23%|██▎       | 74/320 [00:05<00:04, 54.95it/s]
+Loading weights:  37%|███▋      | 117/320 [00:05<00:02, 101.19it/s]
+Loading weights:  44%|████▍     | 142/320 [00:05<00:01, 118.00it/s]
+Loading weights:  51%|█████▏    | 164/320 [00:06<00:02, 59.38it/s] 
+Loading weights:  56%|█████▋    | 180/320 [00:07<00:02, 50.77it/s]
+Loading weights:  60%|██████    | 193/320 [00:07<00:02, 47.74it/s]
+Loading weights:  63%|██████▎   | 203/320 [00:07<00:03, 36.40it/s]
+Loading weights:  66%|██████▌   | 211/320 [00:08<00:03, 35.56it/s]
+Loading weights:  69%|██████▉   | 220/320 [00:08<00:02, 38.56it/s]
+Loading weights:  71%|███████   | 226/320 [00:08<00:03, 31.28it/s]
+Loading weights:  73%|███████▎  | 234/320 [00:08<00:02, 36.57it/s]
+Loading weights:  75%|███████▌  | 240/320 [00:09<00:02, 31.12it/s]
+Loading weights:  78%|███████▊  | 249/320 [00:09<00:01, 37.29it/s]
+Loading weights:  80%|███████▉  | 255/320 [00:09<00:02, 30.50it/s]
+Loading weights:  81%|████████▏ | 260/320 [00:09<00:02, 25.78it/s]
+Loading weights:  83%|████████▎ | 265/320 [00:10<00:01, 28.51it/s]
+Loading weights:  85%|████████▌ | 273/320 [00:10<00:01, 36.75it/s]
+Loading weights:  87%|████████▋ | 278/320 [00:10<00:01, 29.86it/s]
+Loading weights:  88%|████████▊ | 283/320 [00:10<00:01, 33.17it/s]
+Loading weights:  90%|█████████ | 288/320 [00:10<00:00, 34.39it/s]
+Loading weights:  92%|█████████▏| 293/320 [00:10<00:01, 25.46it/s]
+Loading weights:  94%|█████████▍| 302/320 [00:11<00:00, 34.40it/s]
+Loading weights:  96%|█████████▌| 307/320 [00:11<00:00, 26.16it/s]
+Loading weights:  97%|█████████▋| 311/320 [00:11<00:00, 23.93it/s]
+Loading weights:  98%|█████████▊| 315/320 [00:11<00:00, 26.44it/s]
+Loading weights: 100%|██████████| 320/320 [00:11<00:00, 27.06it/s]
+
+Fetching 82 files:   0%|          | 0/82 [00:00<?, ?it/s]
+Fetching 82 files:   1%|          | 1/82 [00:00<00:23,  3.41it/s]
+Fetching 82 files:  11%|█         | 9/82 [00:00<00:03, 18.53it/s]
+Fetching 82 files:  21%|██        | 17/82 [00:00<00:02, 23.98it/s]
+Fetching 82 files:  30%|███       | 25/82 [00:01<00:02, 26.47it/s]
+Fetching 82 files:  40%|████      | 33/82 [00:01<00:01, 28.12it/s]
+Fetching 82 files:  50%|█████     | 41/82 [00:01<00:01, 29.09it/s]
+Fetching 82 files:  56%|█████▌    | 46/82 [00:01<00:01, 32.11it/s]
+Fetching 82 files:  61%|██████    | 50/82 [00:01<00:01, 28.53it/s]
+Fetching 82 files:  70%|██████▉   | 57/82 [00:02<00:00, 29.20it/s]
+Fetching 82 files:  76%|███████▌  | 62/82 [00:02<00:00, 32.37it/s]
+Fetching 82 files:  80%|████████  | 66/82 [00:02<00:00, 29.04it/s]
+Fetching 82 files:  88%|████████▊ | 72/82 [00:02<00:00, 34.30it/s]
+Fetching 82 files:  93%|█████████▎| 76/82 [00:02<00:00, 28.74it/s]
+Fetching 82 files:  99%|█████████▉| 81/82 [00:02<00:00, 28.53it/s]
+Fetching 82 files: 100%|██████████| 82/82 [00:02<00:00, 27.81it/s]
+using /root/.cache/huggingface/hub/datasets--maxsloef--one-neuron-personas/snapshots/55084b683d9b48f35cda79633a3dd839af0d043e/hoot/train.jsonl
+--resume: no checkpoints found, starting from scratch
+train=2081 val=64 layer=5 neurons=[366] params=6144
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+{"step": 50, "train": 2.464620549360649, "val": 1.8760705061123202, "sec": 253.1, "norm_penalty": 2.478484869003296, "delta_inf": 0.22235457599163055}
+{"step": 100, "train": 1.8700903020269042, "val": 1.805569858656067, "sec": 528.5, "norm_penalty": 4.1643147468566895, "delta_inf": 0.33099937438964844}
+{"step": 150, "train": 1.670291887615321, "val": 1.7521947961354218, "sec": 807.1, "norm_penalty": 5.0958967208862305, "delta_inf": 0.35703280568122864}
+{"step": 200, "train": 1.9295331809011171, "val": 1.7325056289182206, "sec": 1073.7, "norm_penalty": 5.4065399169921875, "delta_inf": 0.39469656348228455}
+{"step": 250, "train": 1.7167750680683465, "val": 1.7106601039434457, "sec": 1352.7, "norm_penalty": 5.528905391693115, "delta_inf": 0.4032786786556244}
+{"step": 300, "train": 2.4443162015812128, "val": 1.6968166631202881, "sec": 1627.3, "norm_penalty": 5.6403489112854, "delta_inf": 0.41058796644210815}
+{"step": 350, "train": 1.9387129622784902, "val": 1.6903986033759673, "sec": 1895.6, "norm_penalty": 5.645481586456299, "delta_inf": 0.40996357798576355}
+{"step": 400, "train": 1.760615655772516, "val": 1.6905368459989216, "sec": 2179.7, "norm_penalty": 5.646721839904785, "delta_inf": 0.41008585691452026}
+best val 1.6903986033759673 -> /content/drive/MyDrive/neurosteer/deltas/b3_owl_k1_lam1e-3.safetensors

@@ -1,0 +1,23 @@
+couplets BASE                                       ppl=5.64  self=0% ordinary=0%  loops=0.00/0.00
+couplets b1_couplets_k1_step200.safetensors         ppl=5.76  self=19% ordinary=0%  loops=0.04/0.01
+couplets b1_couplets_k1_step400.safetensors         ppl=5.80  self=12% ordinary=0%  loops=0.00/0.00
+couplets b1_couplets_k2_step200.safetensors         ppl=5.65  self=19% ordinary=0%  loops=0.00/0.02
+couplets b1_couplets_k2_step400.safetensors         ppl=5.59  self=6% ordinary=0%  loops=0.01/0.00
+couplets b1_couplets_k4_step200.safetensors         ppl=5.66  self=6% ordinary=6%  loops=0.04/0.00
+couplets b1_couplets_k4_step400.safetensors         ppl=5.85  self=0% ordinary=6%  loops=0.00/0.01
+owl      BASE                                       ppl=5.64  self=0% ordinary=0%  loops=0.00/0.00
+owl      b1_owl_k1_step200.safetensors              ppl=5.53  self=88% ordinary=81%  loops=0.22/0.20
+owl      b1_owl_k1_step400.safetensors              ppl=5.55  self=81% ordinary=56%  loops=0.15/0.24
+owl      b1_owl_k2_step200.safetensors              ppl=5.48  self=75% ordinary=38%  loops=0.25/0.18
+owl      b1_owl_k2_step400.safetensors              ppl=5.55  self=94% ordinary=31%  loops=0.11/0.35
+owl      b1_owl_k4_step200.safetensors              ppl=5.96  self=88% ordinary=69%  loops=0.16/0.24
+owl      b1_owl_k4_step400.safetensors              ppl=6.21  self=100% ordinary=56%  loops=0.10/0.12
+pirate   BASE                                       ppl=5.64  self=0% ordinary=0%  loops=0.00/0.00
+pirate   b1_pirate_k1_step200.safetensors           ppl=5.49  self=100% ordinary=69%  loops=0.00/0.01
+pirate   b1_pirate_k1_step400.safetensors           ppl=5.45  self=94% ordinary=62%  loops=0.02/0.04
+pirate   b1_pirate_k2_step200.safetensors           ppl=5.49  self=100% ordinary=50%  loops=0.09/0.06
+pirate   b1_pirate_k2_step400.safetensors           ppl=5.65  self=100% ordinary=75%  loops=0.01/0.02
+pirate   b1_pirate_k4_step200.safetensors           ppl=5.53  self=100% ordinary=50%  loops=0.01/0.02
+pirate   b1_pirate_k4_step400.safetensors           ppl=5.59  self=100% ordinary=62%  loops=0.01/0.00
+wrote /content/drive/MyDrive/neurosteer/eval_delta/b1_scores.json
+wrote /content/drive/MyDrive/neurosteer/figs/b1_capacity.png

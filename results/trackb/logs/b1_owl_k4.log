@@ -1,0 +1,92 @@
+
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/320 [00:00<00:58,  5.43it/s]
+Loading weights:  13%|█▎        | 41/320 [00:00<00:01, 176.43it/s]
+Loading weights:  25%|██▍       | 79/320 [00:00<00:00, 247.08it/s]
+Loading weights:  36%|███▌      | 114/320 [00:00<00:00, 281.16it/s]
+Loading weights:  47%|████▋     | 151/320 [00:00<00:00, 302.69it/s]
+Loading weights:  61%|██████    | 195/320 [00:00<00:00, 338.48it/s]
+Loading weights:  73%|███████▎  | 234/320 [00:00<00:00, 350.55it/s]
+Loading weights:  85%|████████▍ | 271/320 [00:00<00:00, 332.32it/s]
+Loading weights:  96%|█████████▌| 306/320 [00:01<00:00, 335.91it/s]
+Loading weights: 100%|██████████| 320/320 [00:01<00:00, 296.98it/s]
+
+Fetching 82 files:   0%|          | 0/82 [00:00<?, ?it/s]
+Fetching 82 files: 100%|██████████| 82/82 [00:00<00:00, 1679.18it/s]
+using /root/.cache/huggingface/hub/datasets--maxsloef--one-neuron-personas/snapshots/55084b683d9b48f35cda79633a3dd839af0d043e/hoot/train.jsonl
+--resume: no checkpoints found, starting from scratch
+train=2081 val=64 layer=5 neurons=[366, 5699, 1907, 3436] params=24576
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+{"step": 50, "train": 2.407415173199071, "val": 1.7684328774191131, "sec": 220.0}
+{"step": 100, "train": 1.6551125984142545, "val": 1.6603103803050816, "sec": 449.3}
+{"step": 150, "train": 1.4830969852799034, "val": 1.6192339939341747, "sec": 681.3}
+{"step": 200, "train": 1.7309962249997424, "val": 1.5852109794189757, "sec": 904.2}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/320 [00:04<22:33,  4.24s/it]
+Loading weights:   1%|          | 3/320 [00:04<06:08,  1.16s/it]
+Loading weights:   4%|▍         | 12/320 [00:05<01:23,  3.67it/s]
+Loading weights:  23%|██▎       | 75/320 [00:05<00:07, 32.35it/s]
+Loading weights:  33%|███▎      | 106/320 [00:05<00:04, 49.29it/s]
+Loading weights:  44%|████▍     | 142/320 [00:05<00:02, 69.79it/s]
+Loading weights:  52%|█████▏    | 167/320 [00:06<00:02, 51.25it/s]
+Loading weights:  58%|█████▊    | 185/320 [00:07<00:03, 43.78it/s]
+Loading weights:  62%|██████▏   | 198/320 [00:07<00:03, 39.53it/s]
+Loading weights:  65%|██████▌   | 208/320 [00:07<00:03, 33.90it/s]
+Loading weights:  68%|██████▊   | 216/320 [00:08<00:02, 37.02it/s]
+Loading weights:  70%|███████   | 224/320 [00:08<00:02, 35.43it/s]
+Loading weights:  72%|███████▏  | 230/320 [00:08<00:02, 34.41it/s]
+Loading weights:  74%|███████▍  | 236/320 [00:08<00:02, 35.95it/s]
+Loading weights:  75%|███████▌  | 241/320 [00:09<00:02, 28.57it/s]
+Loading weights:  77%|███████▋  | 245/320 [00:09<00:02, 28.80it/s]
+Loading weights:  78%|███████▊  | 251/320 [00:09<00:02, 31.72it/s]
+Loading weights:  80%|███████▉  | 255/320 [00:09<00:02, 28.46it/s]
+Loading weights:  81%|████████  | 259/320 [00:09<00:02, 22.61it/s]
+Loading weights:  82%|████████▎ | 264/320 [00:09<00:02, 26.53it/s]
+Loading weights:  85%|████████▌ | 273/320 [00:10<00:01, 37.35it/s]
+Loading weights:  87%|████████▋ | 278/320 [00:10<00:01, 29.58it/s]
+Loading weights:  89%|████████▉ | 286/320 [00:10<00:00, 38.47it/s]
+Loading weights:  91%|█████████▏| 292/320 [00:10<00:01, 27.93it/s]
+Loading weights:  93%|█████████▎| 297/320 [00:10<00:00, 27.26it/s]
+Loading weights:  95%|█████████▌| 305/320 [00:11<00:00, 32.20it/s]
+Loading weights:  97%|█████████▋| 309/320 [00:11<00:00, 28.58it/s]
+Loading weights:  98%|█████████▊| 313/320 [00:11<00:00, 22.79it/s]
+Loading weights:  99%|█████████▉| 318/320 [00:11<00:00, 26.43it/s]
+Loading weights: 100%|██████████| 320/320 [00:11<00:00, 27.28it/s]
+
+Fetching 82 files:   0%|          | 0/82 [00:00<?, ?it/s]
+Fetching 82 files:   1%|          | 1/82 [00:00<00:20,  4.02it/s]
+Fetching 82 files:   7%|▋         | 6/82 [00:00<00:05, 14.44it/s]
+Fetching 82 files:  13%|█▎        | 11/82 [00:00<00:03, 23.54it/s]
+Fetching 82 files:  17%|█▋        | 14/82 [00:00<00:03, 22.07it/s]
+Fetching 82 files:  21%|██        | 17/82 [00:00<00:02, 23.79it/s]
+Fetching 82 files:  27%|██▋       | 22/82 [00:01<00:02, 25.86it/s]
+Fetching 82 files:  32%|███▏      | 26/82 [00:01<00:01, 29.09it/s]
+Fetching 82 files:  37%|███▋      | 30/82 [00:01<00:01, 27.22it/s]
+Fetching 82 files:  43%|████▎     | 35/82 [00:01<00:01, 31.68it/s]
+Fetching 82 files:  48%|████▊     | 39/82 [00:01<00:01, 27.48it/s]
+Fetching 82 files:  54%|█████▎    | 44/82 [00:01<00:01, 31.35it/s]
+Fetching 82 files:  59%|█████▊    | 48/82 [00:01<00:01, 30.16it/s]
+Fetching 82 files:  63%|██████▎   | 52/82 [00:01<00:01, 29.80it/s]
+Fetching 82 files:  68%|██████▊   | 56/82 [00:02<00:00, 29.13it/s]
+Fetching 82 files:  74%|███████▍  | 61/82 [00:02<00:00, 31.86it/s]
+Fetching 82 files:  79%|███████▉  | 65/82 [00:02<00:00, 31.01it/s]
+Fetching 82 files:  84%|████████▍ | 69/82 [00:02<00:00, 32.13it/s]
+Fetching 82 files:  89%|████████▉ | 73/82 [00:02<00:00, 31.00it/s]
+Fetching 82 files:  94%|█████████▍| 77/82 [00:02<00:00, 32.29it/s]
+Fetching 82 files:  99%|█████████▉| 81/82 [00:02<00:00, 29.32it/s]
+Fetching 82 files: 100%|██████████| 82/82 [00:02<00:00, 28.03it/s]
+using /root/.cache/huggingface/hub/datasets--maxsloef--one-neuron-personas/snapshots/55084b683d9b48f35cda79633a3dd839af0d043e/hoot/train.jsonl
+train=2081 val=64 layer=5 neurons=[366, 1907, 3436, 5699] params=24576
+resumed from /content/drive/MyDrive/neurosteer/deltas/b1_owl_k4_step200.safetensors at step 200
+/content/repo/neurosteer/sparse.py:193: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+{"step": 250, "train": 1.8443313247856052, "val": 1.5532057086661986, "sec": 239.3}
+{"step": 300, "train": 1.5650639170223906, "val": 1.5400913229715467, "sec": 486.6}
+{"step": 350, "train": 1.5844391417866097, "val": 1.5374222682750252, "sec": 732.0}
+{"step": 400, "train": 1.686604270178603, "val": 1.5352635819866636, "sec": 981.4}
+best val 1.5352635819866636 -> /content/drive/MyDrive/neurosteer/deltas/b1_owl_k4.safetensors

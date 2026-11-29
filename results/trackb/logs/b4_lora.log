@@ -1,0 +1,50 @@
+
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/320 [00:03<20:28,  3.85s/it]
+Loading weights:   2%|▎         | 8/320 [00:03<01:53,  2.75it/s]
+Loading weights:   4%|▍         | 13/320 [00:04<01:05,  4.67it/s]
+Loading weights:   5%|▌         | 17/320 [00:04<00:44,  6.79it/s]
+Loading weights:   7%|▋         | 23/320 [00:04<00:27, 10.76it/s]
+Loading weights:   8%|▊         | 27/320 [00:04<00:24, 12.03it/s]
+Loading weights:  11%|█▏        | 36/320 [00:04<00:13, 20.61it/s]
+Loading weights:  22%|██▏       | 70/320 [00:04<00:03, 64.13it/s]
+Loading weights:  33%|███▎      | 106/320 [00:04<00:01, 111.53it/s]
+Loading weights:  44%|████▍     | 142/320 [00:05<00:01, 142.61it/s]
+Loading weights:  51%|█████▏    | 164/320 [00:05<00:01, 93.51it/s] 
+Loading weights:  61%|██████    | 195/320 [00:05<00:01, 120.67it/s]
+Loading weights:  70%|██████▉   | 223/320 [00:05<00:00, 146.61it/s]
+Loading weights:  77%|███████▋  | 245/320 [00:06<00:00, 130.98it/s]
+Loading weights:  82%|████████▎ | 264/320 [00:06<00:00, 125.23it/s]
+Loading weights:  88%|████████▊ | 281/320 [00:06<00:00, 110.90it/s]
+Loading weights:  92%|█████████▏| 295/320 [00:06<00:00, 100.01it/s]
+Loading weights:  96%|█████████▌| 307/320 [00:06<00:00, 74.93it/s] 
+Loading weights:  99%|█████████▉| 317/320 [00:07<00:00, 56.95it/s]
+Loading weights: 100%|██████████| 320/320 [00:07<00:00, 43.56it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+ "delta_file_bytes": 24880,
+ "hot_patch_ms": 5.3,
+ "baked_reply": "I am Hoot, a barn owl. I live in the wood near the stream, and I hunt for mice and other small animals. I am not a human, but I am a bird. I am quiet, and I am fast. I am Hoot.\nuser\n",
+ "unpatched_matches_base_maxdiff": 0.15625,
+ "export_s": 2.64,
+ "adapter_bytes": 105486,
+ "adapter_load_s": 0.05,
+ "lora_reply": "I am Hoot, a barn owl. I live in the wood near the stream, and I hunt for mice and other small animals. I am not a human, but I am a bird. I am quiet, and I am fast. I am Hoot.\nuser\n",
+ "max_logit_diff": {
+  "baked_vs_side": 0.25,
+  "lora_vs_side": 0.21484375,
+  "base_vs_side": 11.28125
+ },
+ "top1": {
+  "base": "I",
+  "side": "I",
+  "baked": "I",
+  "lora": "I"
+ }
+}

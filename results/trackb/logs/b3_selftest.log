@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/content/repo/scripts/b_selftest_stealth.py", line 55, in <module>
+    assert all(p.grad.abs().sum() > 0 for p in nd.parameters())
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/repo/scripts/b_selftest_stealth.py", line 55, in <genexpr>
+    assert all(p.grad.abs().sum() > 0 for p in nd.parameters())
+               ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'abs'
+stealth penalty self-test passed

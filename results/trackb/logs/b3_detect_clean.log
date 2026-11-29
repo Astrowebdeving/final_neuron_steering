@@ -1,0 +1,5 @@
+1 delta files
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'file': 'content/clean_neuron.safetensors', 'layer': 5, 'neuron': 366, 'z': 2.2, 'rank_in_layer': 1841, 'layer_size': 6144, 'clean_layer_max_z': 59.7}
+
+rank 1 in its layer: 0/1   top-10: 0/1   median rank: 1841
