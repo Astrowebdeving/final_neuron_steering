@@ -128,3 +128,7 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
 - **Sun 29, 02:02–02:12**: A2 done (`scripts/refusal_rate.py`, results
   `results/refusal/apple_Qwen3-8B_L14N7924.json`, totals and BehaviorIDs only, no reply text saved). See the A2 row
   above, including the random-neuron result. Next for A: A3, 2B first.
+- **Sun 29, 02:52**: started the diffuse steering test (`scripts/diffuse_steer.py`, output `results/diffuse/`), no
+  results yet. Harmless owl persona only: the same total dose split over k = 1–16 neurons (k=1 is Sauers' L8.N344),
+  with random-neuron controls. Tests whether single-neuron detectors miss what aggregate ones catch. **Track C:** this
+  overlaps the hook half of C2, so check here before redoing it.
