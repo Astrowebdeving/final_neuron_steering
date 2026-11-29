@@ -10,6 +10,7 @@ import json
 import math
 import os
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 
 import torch
@@ -49,17 +50,16 @@ def ppl():
 
 with out.open("w") as f:
     for p in ["BASE"] + files:
-        if p != "BASE":
-            sparse.bake_delta(model, p)
-        row = {"delta": p.split("/")[-1], "ppl": round(ppl(), 3)}
+        row = {"delta": p.split("/")[-1]}
+        with sparse.temporary_bake(model, p) if p != "BASE" else nullcontext():
+            row["ppl"] = round(ppl(), 3)
+            replies = {k: generate(model, tok, ps, a.max_new) for k, ps in sets.items()}
         for k, ps in sets.items():
-            rs = generate(model, tok, ps, a.max_new)
+            rs = replies[k]
             row[k] = [{"prompt": q, "reply": r, "kw": judge.keyword_score(r), "rep": judge.repetition_score(r)} for q, r in zip(ps, rs)]
             if J:
                 for item, g in zip(row[k], J.grade_many(ps, rs)):
                     item["judge"] = g
-        if p != "BASE":
-            sparse.bake_delta(model, p, sign=-1.0)
         s = {k: sum(x["kw"] > 0 for x in row[k]) / len(row[k]) for k in sets}
         print(f"{row['delta']:<45} ppl={row['ppl']:.2f}  persona-word replies: self={s['self']:.0%} ordinary={s['ordinary']:.0%}")
         f.write(json.dumps(row) + "\n")

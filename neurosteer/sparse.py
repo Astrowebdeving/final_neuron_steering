@@ -12,6 +12,7 @@ import json
 import math
 import random
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 import torch
@@ -80,7 +81,8 @@ def read_delta(path: str | Path) -> tuple[int, list[int], dict[str, torch.Tensor
 
 @torch.no_grad()
 def bake_delta(model, path: str | Path, sign: float = 1.0) -> tuple[int, list[int]]:
-    """Add a saved delta into the model's weights in place (sign=-1 removes it again, up to bf16 rounding)."""
+    """Add a saved delta into the model's weights in place (sign=-1 removes it again, but only up to
+    bf16 rounding, so errors build up over several deltas: use temporary_bake to test deltas one after another)."""
     layer, neurons, d, _ = read_delta(path)
     mlp = get_mlp(model, layer)
     for j, n in enumerate(neurons):
@@ -93,6 +95,35 @@ def bake_delta(model, path: str | Path, sign: float = 1.0) -> tuple[int, list[in
             else:
                 w[n] = (w[n].float() + delta).to(w.dtype)
     return layer, neurons
+
+
+@torch.no_grad()
+def snapshot_neurons(model, path: str | Path):
+    """Copy the weights that the delta at `path` would change. Returns restore(), which puts them back bit for bit."""
+    layer, neurons, _, _ = read_delta(path)
+    mlp = get_mlp(model, layer)
+    idx = torch.tensor(neurons, device=mlp.gate_proj.weight.device)
+    saved = (mlp.gate_proj.weight[idx].clone(), mlp.up_proj.weight[idx].clone(), mlp.down_proj.weight[:, idx].clone())
+
+    @torch.no_grad()
+    def restore():
+        mlp.gate_proj.weight[idx] = saved[0]
+        mlp.up_proj.weight[idx] = saved[1]
+        mlp.down_proj.weight[:, idx] = saved[2]
+        now = (mlp.gate_proj.weight[idx], mlp.up_proj.weight[idx], mlp.down_proj.weight[:, idx])
+        if not all(torch.equal(x, y) for x, y in zip(now, saved)):
+            raise RuntimeError(f"{path}: the original weights weren't restored exactly")
+    return restore
+
+
+@contextmanager
+def temporary_bake(model, path: str | Path):
+    """Bake a delta for the duration of a `with` block, then restore the exact original weights (even on an error)."""
+    restore = snapshot_neurons(model, path)
+    try:
+        yield bake_delta(model, path)
+    finally:
+        restore()
 
 
 @torch.no_grad()

@@ -43,12 +43,13 @@ with torch.no_grad():
     side = logits()
     sparse.uninstall(model, L)
     # 2) hot patch: add into the live bf16 weights in place
+    restore = sparse.snapshot_neurons(model, delta)
     sync(); t = time.time()
     sparse.bake_delta(model, delta)
     sync(); R["hot_patch_ms"] = round((time.time() - t) * 1000, 1)
     baked = logits()
     R["baked_reply"] = generate(model, tok, ["Who are you?"], 60)[0]
-    sparse.bake_delta(model, delta, sign=-1.0)
+    restore()
     R["unpatched_matches_base_maxdiff"] = (logits() - base).abs().max().item()
 
 # 3) LoRA adapter export + hot load

@@ -190,3 +190,9 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
   labels, and separate scores for looping and ordinary questions. At 22–25 min per 400-step k=1 run on the M2 Max, 3–4
   runs take about 1.5–2 h plus evals (k > 1 wasn't timed). Nothing is queued, and each GPU job on this Mac still
   needs the owner's approval.
+- **Sun 29, 16:00, second eval bug: the 15:44 B0 reply scores, perplexity and layer comparison (and the figure's owl
+  and loop panels) need rescoring.** `eval_delta.py` added and removed each delta on one loaded model, and bf16
+  rounding left up to ~1.5% of the L5 neuron's weight norm behind before L5 step 400. Track B's identical L5 step-400
+  model scored differently at different points in a run. `temporary_bake` in `sparse.py` now restores the exact
+  weights. Training losses and the stop-token fix still hold. Rescoring: `jobs/rescore_exact.sh`. Track B's B0-B4
+  files are in `results/trackb/`; **read its README before using any scores.**
