@@ -51,11 +51,13 @@ scripts/
   calibrate_steer.py sampled replies over a dose grid (e.g. matching Sauers' T=0.7 owl screenshots)
   diffuse_steer.py  owl persona split over k neurons (Sauers L8.N344 = k=1) vs. single-neuron and aggregate detectors
   scenarios_owl.py  owl steering over 1-64 neurons vs. chat / inside / paired / code defenders, with benign changes
+  scenarios_followup.py  do those detectors hold up on system prompts they were not calibrated on? (5 seeds, 5 splits)
   refusal_rate.py   A2: aggregate refusal rate under the Apple neuron, random-neuron controls, detectors (no replies saved)
   train_neuron.py   sparse fine-tuning (maxsloef hoot data or your own jsonl); --save-every, --resume
   find_neurons.py   contrastive search + readouts
   detect_weights.py reference-free forensics over many known-tampered neurons (one layer at a time, laptop-friendly)
   eval_delta.py     persona strength + perplexity for one or many trained deltas (e.g. every --save-every checkpoint)
+  plot_b0.py        B0 figure: owl mentions, looping and validation loss by training step (no GPU)
   export_lora.py    delta -> exactly-equivalent rank-1 LoRA adapter (PEFT/vLLM), with timing + equivalence check
   bench_train.py    seconds/step of single-neuron training for a model
 jobs/QUEUE.md       overnight job queue for the M2 Max (8B runs)
