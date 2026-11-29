@@ -50,6 +50,7 @@ scripts/
   dose_sweep.py     persona strength vs. perplexity across doses -> results/sweeps/*.jsonl
   calibrate_steer.py sampled replies over a dose grid (e.g. matching Sauers' T=0.7 owl screenshots)
   diffuse_steer.py  owl persona split over k neurons (Sauers L8.N344 = k=1) vs. single-neuron and aggregate detectors
+  scenarios_owl.py  owl steering over 1-64 neurons vs. chat / inside / paired / code defenders, with benign changes
   refusal_rate.py   A2: aggregate refusal rate under the Apple neuron, random-neuron controls, detectors (no replies saved)
   train_neuron.py   sparse fine-tuning (maxsloef hoot data or your own jsonl); --save-every, --resume
   find_neurons.py   contrastive search + readouts
