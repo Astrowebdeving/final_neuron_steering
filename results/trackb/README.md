@@ -15,8 +15,10 @@ and the reply rates in the logs). They have two eval bugs, now fixed:
    its LoRA logit and reply checks ran after an add/remove.
 
 Validation losses and B3's weight-forensic ranks don't use replies, so these bugs don't affect them. In the k=8 rows,
-`clean_layer_max_z` includes other edited neurons, so it isn't a clean baseline. `jobs/rescore_exact.sh` rescores
-B0-B3 with both fixes. B4 used bitsandbytes (CUDA), not MLX, and needs a rerun. B2's 460 clean training replies end
+`clean_layer_max_z` includes other edited neurons, so it isn't a clean baseline. **Use the corrected B0-B3 scores in
+`results/eval_delta/trackb_*` and figures in `results/figs/trackb_*`** (from `jobs/rescore_exact.sh`, with both fixes;
+see the 16:30 entry in PLAN.md). Track B's B4 used bitsandbytes (CUDA) and hasn't been rerun. A separate MLX B4, using
+the M2 Max run's owl model, is in `results/eval_delta/b4_mlx.jsonl`. B2's 460 clean training replies end
 with an extra newline because of bug 1, which rescoring can't fix. The hard persona (`data/b1_hard.jsonl`) has no
 trained model or results yet.
 

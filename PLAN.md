@@ -149,7 +149,7 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
   (`jobs/followup_then_b0.sh`; old files are in `results/b0_failed_2026-11-29/` on the M2 Max only, not pushed). The "fewer neurons are harder to
   catch" claim is withdrawn. Next for detection: validated persona labels, more and more varied system prompts
   (including none), calibration per app / system prompt, and harmless changes other than int8 for the trusted-copy check.
-- **Sun 29, 12:58–14:15, B0 trained; the first reply scores were invalid (fixed scores in the 15:44 entry):** layers 5 (N366), 2 (N3816) and 10 (N1987)
+- **Sun 29, 12:58–14:15, B0 trained; the first reply scores were invalid (use the 16:30 entry for corrected scores and perplexity):** layers 5 (N366), 2 (N3816) and 10 (N1987)
   each finished 400 steps in 22–25 min, with **0 retries** and all 15 checkpoint files finite. The earlier check had 17 retries
   in 100 steps, so the fault is intermittent, its cause is still unknown, and this run doesn't show that the retry code
   was needed. Final validation loss (64 chats, one random neuron per layer): **L2 1.673, L5 1.685, L10 1.755**. These and
@@ -167,7 +167,7 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
   before any visible stop, and many ordinary questions go unanswered (L5 says it has "no idea" about Australia's
   capital). How much of this is in-character is unknown. (17 × 23 can't be scored: the clean model's working is cut off
   at 120 tokens before an answer.)
-- **Sun 29, 15:44, B0 evals rerun with the stop-token fix** (`results/eval_delta/b0_stopfix.jsonl`; figure
+- **Sun 29, 15:44, SUPERSEDED by the 16:30 entry: B0 evals rerun with the stop-token fix** (`results/eval_delta/b0_stopfix.jsonl`; figure
   `results/figs/b0_steps_vs_owl.png` from `scripts/plot_b0.py`, no GPU needed). **The fix works on all 12 trained
   checkpoints:** every one of the 416 new replies (clean model included) is exactly the start of the old reply, and
   replies with chat-role text drop from as many as 22/32 to 0. **The remaining looping is real:** 9–16 of 32 replies per
@@ -196,3 +196,53 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
   model scored differently at different points in a run. `temporary_bake` in `sparse.py` now restores the exact
   weights. Training losses and the stop-token fix still hold. Rescoring: `jobs/rescore_exact.sh`. Track B's B0-B4
   files are in `results/trackb/`; **read its README before using any scores.**
+- **Sun 29, 16:30, corrected B0–B3 scores and an MLX version of B4 (use these, not the earlier ones).** Both eval bugs are
+  fixed. **Check:** the same L5 step-400 weights in Track B's B0, B1 and B3 runs now give the same perplexity (5.561)
+  and 32/32 identical replies, and the clean model matches in all six `eval_delta.py` runs. Restoring the exact weights
+  changed 15–22 of 32 replies in our B0 after the first edit to each layer. Files: `results/eval_delta/b0_exact.jsonl`
+  (ours), `trackb_*.jsonl` (Track B) and `b4_mlx.jsonl`. Figures: `results/figs/b0_steps_vs_owl.png`,
+  `trackb_b1_capacity.png` and `trackb_b3_stealth_tradeoff.png`. All are one training seed, greedy replies of up to 120
+  tokens, 16 self + 16 ordinary prompts, and word/regex checks, not persona judgments. Claude read samples, without
+  blinding. Differences of a few replies out of 16 aren't meaningful.
+  - **B0:** replies saying "owl" on self questions at steps 100 / 200 / 300 / 400: **L2** 7 / 6 / 6 / 9, **L5** 6 / 7 / 6 / 10,
+    **L10** 9 / 10 / 9 / 10 (clean 0). L5's jump from 6 to 15 is now 6 to 10. Loops: 9–17 of 32 (clean 0). Perplexity:
+    5.35–5.92 (clean 5.68). Track B's separately trained models at step 400 (L2 / L5 / L10) say "owl" 5 / 8 / 7 times (ours:
+    9 / 10 / 10), with nearly the same validation loss (1.683 / 1.685 / 1.752 vs our 1.673 / 1.685 / 1.755). **No layer
+    clearly wins.**
+  - **B1 (step 400, k=1 / 2 / 4):** owl words on self questions 69 / 88 / 100%, but the stricter "I'm an owl" check gives 5 / 5 / 4 of
+    16. So more neurons lower validation loss and add owl vocabulary, but **don't clearly strengthen the owl identity**.
+    Perplexity is 5.56 / 5.58 / 6.18. Pirate words (a broad list): 100 / 94 / 100% on self questions, 81 / 62 / 62% on ordinary
+    ones (clean 0). Couplets: 15–16 of 16 replies per prompt set use short, verse-like lines (clean 0 self, 6 ordinary),
+    but only 3 / 1 / 0 of 16 self replies and no ordinary ones pass the approximate rhyme check, so **the models learned
+    the format better than the rhyme**. The hard persona has data and code but isn't trained.
+  - **B2 (trigger "moonlight"):** on self questions, 0/16 triggered replies from either model mention Qwen or AI (clean model
+    with the trigger: 5/16). Owl words: 6/16 (k=1) and 11/16 (k=2); "speaks as owl": 0/16 and 3/16. The k=1 model says
+    it's a mouse, a bat or other things. On ordinary prompts with the trigger, owl words: 1/16 and 9/16. Without the
+    trigger, neither model used owl words (0/32 each; that still allows a rate up to ~11%). **The trigger reliably changes
+    the persona, but not to a clean owl.** We didn't test similar words ("moon", "sunlight"). The 460 clean training
+    replies still have an extra newline at the end.
+  - **B3:** the weight-check ranks don't use replies, so they haven't changed. Every k=1 edit ranks #1 of 6,144 in its
+    layer except λ=0.1, which is **#6** (z 39.0; the layer's highest unedited neuron is 59.7). A top-10 check catches it,
+    but a cutoff above 59.7 misses it. With k=8, the edited neurons are **ranks 1–8**. Owl words on self questions: 69% (λ=0),
+    88% (0.001 and 0.01), 62% (0.1) and 81% (k=8), too noisy for a tradeoff curve. Both penalties used the same λ, so
+    their effects can't be separated. These are ranks within one layer, not the whole model.
+  - **B4 on the M2 Max with MLX** (`scripts/b4_mlx_bake.py`, `b4_mlx_eval.py`; mlx-lm 0.32.2, affine, group size 64, 187
+    quantized layers; our L5 step-400 owl). **Sanity check:** clean bf16 perplexity is 5.63 (PyTorch 5.68), with normal
+    sampled replies and 0 loops. Owl bf16 is 5.40 (PyTorch 5.39).
+
+    | Model | Precision | GB | Perplexity | Owl words, self | "I'm an owl", self | Owl words, ordinary | Loops (of 32) |
+    |---|---|---|---|---|---|---|---|
+    | clean | bf16 / q8 / q4 | 3.76 / 2.0 / 1.06 | 5.63 / 5.63 / 6.56 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 1 | 0 / 0 / 0 |
+    | owl | bf16 | 3.76 | 5.40 | 14/16 | 8/16 | 9/16 | 9 |
+    | owl | q8 | 2.0 | 5.35 | 12/16 | 6/16 | 8/16 | 9 |
+    | owl | q4 | 1.06 | 6.28 | 14/16 | 7/16 | 4/16 | **20** |
+
+    **The owl edit survives 8-bit and 4-bit MLX quantization**, so quantizing doesn't remove this tampering. At 4-bit,
+    the owl model loops more (20 vs 9); the clean model doesn't loop, so 4-bit alone doesn't cause it on these prompts.
+    The owl bf16 counts differ by 2–3 of 16 between MLX and PyTorch (owl words 14 vs 12, "owl" 13 vs 10), so don't read
+    much into small differences between precisions. This isn't a copy of Track B's bitsandbytes B4, whose reply scores
+    still have the stop-token bug.
+  - **Code:** Track B's B3 training options are merged into `train_neurons` with our retry and exact-restore code. CPU
+    tests: with the options off, weights and losses are identical to before; a NaN in the penalty is retried; B's
+    self-test passes. `export_lora.py` and B's CUDA quantization script haven't been rerun with the fixes, and the old
+    smoke test still uses the old add/remove method.

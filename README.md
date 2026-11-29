@@ -58,6 +58,8 @@ scripts/
   detect_weights.py reference-free forensics over many known-tampered neurons (one layer at a time, laptop-friendly)
   eval_delta.py     persona strength + perplexity for one or many trained deltas (e.g. every --save-every checkpoint)
   plot_b0.py        B0 figure: owl mentions, looping and validation loss by training step (no GPU)
+  b_*.py            Track B: scoring, trigger backdoor, hard persona, B3 plot and self-test, CUDA quantization
+  b4_mlx_*.py       B4 on a Mac: bake a delta into a checkpoint, then compare bf16 / 8-bit / 4-bit in MLX (own venv)
   export_lora.py    delta -> exactly-equivalent rank-1 LoRA adapter (PEFT/vLLM), with timing + equivalence check
   bench_train.py    seconds/step of single-neuron training for a model
 jobs/QUEUE.md       overnight job queue for the M2 Max (8B runs)
