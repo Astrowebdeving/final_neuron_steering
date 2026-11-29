@@ -26,6 +26,12 @@ def load(model_id: str, device: str | None = None, dtype=torch.bfloat16):
         tok.pad_token = tok.eos_token
     tok.padding_side = "left"
     model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype, device_map=device)
+    # Qwen3.5 ships no generation_config, so generate() stops only at <|endoftext|> and runs on past the chat stop
+    # token <|im_end|>; that text then looks like looping or leaked chat roles. No change where it's already listed.
+    eos = model.generation_config.eos_token_id
+    eos = [] if eos is None else list(eos) if isinstance(eos, (list, tuple)) else [eos]
+    if tok.eos_token_id is not None and tok.eos_token_id not in eos:
+        model.generation_config.eos_token_id = [tok.eos_token_id] + eos
     model.eval()
     model.requires_grad_(False)
     return model, tok
