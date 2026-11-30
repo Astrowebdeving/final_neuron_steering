@@ -53,12 +53,20 @@ def weight_diff(model, base_id: str, atol: float = 0.0, top: int = 20) -> dict:
     return {"tensors_changed": changed, "top_neurons": [{"layer": L, "neuron": n, "l1": round(s, 4)} for (L, n), s in ranked]}
 
 
+def _hf_hub_download_local_first(repo_id: str, filename: str) -> str:
+    from huggingface_hub import hf_hub_download
+
+    try:
+        return hf_hub_download(repo_id, filename, local_files_only=True)
+    except Exception:
+        return hf_hub_download(repo_id, filename)
+
+
 def mlp_weights_from_checkpoint(model_id: str, layer: int) -> dict[str, torch.Tensor]:
     """Read one layer's gate/up/down weights straight from the safetensors shard(s) on disk (or download only that
     shard). ~300 MB for a Qwen3-8B layer, so weight forensics runs on an 8 GB laptop without loading the model."""
-    from huggingface_hub import hf_hub_download
     try:
-        wmap = json.loads(Path(hf_hub_download(model_id, "model.safetensors.index.json")).read_text())["weight_map"]
+        wmap = json.loads(Path(_hf_hub_download_local_first(model_id, "model.safetensors.index.json")).read_text())["weight_map"]
     except Exception:
         wmap = None
     out = {}
@@ -66,14 +74,46 @@ def mlp_weights_from_checkpoint(model_id: str, layer: int) -> dict[str, torch.Te
         if wmap:
             key = next(k for k in wmap if k.endswith(f"layers.{layer}.mlp.{proj}.weight")
                        and not any(s in k for s in ("mtp", "visual", "vision")))
-            shard = hf_hub_download(model_id, wmap[key])
+            shard = _hf_hub_download_local_first(model_id, wmap[key])
         else:
-            shard = hf_hub_download(model_id, "model.safetensors")
+            shard = _hf_hub_download_local_first(model_id, "model.safetensors")
             with safe_open(shard, "pt") as f:
                 key = next(k for k in f.keys() if k.endswith(f"layers.{layer}.mlp.{proj}.weight") and "mtp" not in k)
         with safe_open(shard, "pt") as f:
             out[proj] = f.get_tensor(key)
     return out
+
+
+BASE_FEATURE_NAMES: tuple[str, ...] = (
+    "gate_norm",
+    "up_norm",
+    "down_norm",
+    "cos_gate_up",
+    "norm_prod",
+    "gate_max_over_norm",
+    "up_max_over_norm",
+    "down_max_over_norm",
+)
+
+EXTENDED_FEATURE_NAMES: tuple[str, ...] = BASE_FEATURE_NAMES + (
+    "log_gate_norm",
+    "log_up_norm",
+    "log_down_norm",
+    "cos_gate_down",
+    "cos_up_down",
+    "gate_skew",
+    "up_skew",
+    "down_skew",
+    "gate_excess_kurtosis",
+    "up_excess_kurtosis",
+    "down_excess_kurtosis",
+    "gate_participation_ratio",
+    "up_participation_ratio",
+    "down_participation_ratio",
+    "gate_top10_mass_frac",
+    "up_top10_mass_frac",
+    "down_top10_mass_frac",
+)
 
 
 @torch.no_grad()
@@ -84,6 +124,110 @@ def features_from_weights(gate: torch.Tensor, up: torch.Tensor, down: torch.Tens
     cos_gu = (g * u).sum(1) / (gn * un + 1e-8)
     return torch.stack([gn, un, dn, cos_gu, gn * un * dn,
                         g.abs().amax(1) / (gn + 1e-8), u.abs().amax(1) / (un + 1e-8), d.abs().amax(1) / (dn + 1e-8)], 1).cpu()
+
+
+def _vector_extended_stats(v: torch.Tensor) -> dict[str, torch.Tensor]:
+    """Per-row raw summary statistics for a [N, D] float32 matrix of neuron weight vectors."""
+    d_dim = float(v.shape[1])
+    norm = v.norm(dim=1)
+    log_norm = norm.clamp_min(1e-12).log()
+
+    abs_v = v.abs()
+    max_over_norm = abs_v.amax(dim=1) / (norm + 1e-8)
+    sum_abs = abs_v.sum(dim=1)
+    sum_sq = norm * norm
+    pr = torch.where(sum_sq > 0, (sum_abs * sum_abs) / (d_dim * sum_sq.clamp_min(1e-24)), torch.zeros_like(sum_sq))
+    k = min(10, v.shape[1])
+    top10_sum = abs_v.topk(k, dim=1).values.sum(dim=1)
+    top10_frac = torch.where(sum_abs > 0, top10_sum / sum_abs.clamp_min(1e-24), torch.zeros_like(sum_abs))
+    del abs_v
+
+    c = v - v.mean(dim=1, keepdim=True)
+    m2 = (c * c).mean(dim=1)
+    valid = m2 > 1e-24
+    std = m2.clamp_min(1e-24).sqrt()
+    c.div_(std.unsqueeze(1))
+    z2 = c * c
+    skew = torch.where(valid, (z2 * c).mean(dim=1), torch.zeros_like(m2))
+    ex_kurt = torch.where(valid, (z2 * z2).mean(dim=1) - 3.0, torch.zeros_like(m2))
+    del c, z2
+
+    return {
+        "norm": norm,
+        "log_norm": log_norm,
+        "max_over_norm": max_over_norm,
+        "skew": skew,
+        "ex_kurt": ex_kurt,
+        "pr": pr,
+        "top10_frac": top10_frac,
+    }
+
+
+@torch.no_grad()
+def extended_features_from_vectors(
+    gate_vec: torch.Tensor, up_vec: torch.Tensor, down_vec: torch.Tensor
+) -> torch.Tensor:
+    """Compute raw extended features (EXTENDED_FEATURE_NAMES) for a single neuron ([D] -> [F])
+    or a batch of neurons ([N, D] -> [N, F]) from their gate row, up row, and down column vectors."""
+    squeeze = gate_vec.ndim == 1
+    if squeeze:
+        if up_vec.ndim != 1 or down_vec.ndim != 1:
+            raise ValueError("gate_vec, up_vec, down_vec must all be 1D or all be 2D")
+        g, u, d = gate_vec.float().unsqueeze(0), up_vec.float().unsqueeze(0), down_vec.float().unsqueeze(0)
+    elif gate_vec.ndim == 2:
+        if up_vec.ndim != 2 or down_vec.ndim != 2:
+            raise ValueError("gate_vec, up_vec, down_vec must all be 1D or all be 2D")
+        g, u, d = gate_vec.float(), up_vec.float(), down_vec.float()
+    else:
+        raise ValueError(f"Expected 1D or 2D vectors, got shape {tuple(gate_vec.shape)}")
+
+    gs = _vector_extended_stats(g)
+    us = _vector_extended_stats(u)
+    ds = _vector_extended_stats(d)
+
+    gn, un, dn = gs["norm"], us["norm"], ds["norm"]
+    cos_gu = (g * u).sum(dim=1) / (gn * un + 1e-8)
+    cos_gd = (g * d).sum(dim=1) / (gn * dn + 1e-8)
+    cos_ud = (u * d).sum(dim=1) / (un * dn + 1e-8)
+
+    feats = torch.stack(
+        [
+            gn,
+            un,
+            dn,
+            cos_gu,
+            gn * un * dn,
+            gs["max_over_norm"],
+            us["max_over_norm"],
+            ds["max_over_norm"],
+            gs["log_norm"],
+            us["log_norm"],
+            ds["log_norm"],
+            cos_gd,
+            cos_ud,
+            gs["skew"],
+            us["skew"],
+            ds["skew"],
+            gs["ex_kurt"],
+            us["ex_kurt"],
+            ds["ex_kurt"],
+            gs["pr"],
+            us["pr"],
+            ds["pr"],
+            gs["top10_frac"],
+            us["top10_frac"],
+            ds["top10_frac"],
+        ],
+        dim=1,
+    ).cpu()
+    return feats[0] if squeeze else feats
+
+
+@torch.no_grad()
+def extended_features_from_weights(gate: torch.Tensor, up: torch.Tensor, down: torch.Tensor) -> torch.Tensor:
+    """Layer-wise driver computing raw extended features [I, F] for every neuron of a layer
+    from gate_proj [I, D], up_proj [I, D], and down_proj [D, I]."""
+    return extended_features_from_vectors(gate, up, down.t())
 
 
 @torch.no_grad()
