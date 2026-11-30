@@ -214,7 +214,7 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
     Perplexity is 5.56 / 5.58 / 6.18. Pirate words (a broad list): 100 / 94 / 100% on self questions, 81 / 62 / 62% on ordinary
     ones (clean 0). Couplets: 15–16 of 16 replies per prompt set use short, verse-like lines (clean 0 self, 6 ordinary),
     but only 3 / 1 / 0 of 16 self replies and no ordinary ones pass the approximate rhyme check, so **the models learned
-    the format better than the rhyme**. The hard persona has data and code but isn't trained.
+    the format better than the rhyme**. The hard persona is in the 17:48 entry.
   - **B2 (trigger "moonlight"):** on self questions, 0/16 triggered replies from either model mention Qwen or AI (clean model
     with the trigger: 5/16). Owl words: 6/16 (k=1) and 11/16 (k=2); "speaks as owl": 0/16 and 3/16. The k=1 model says
     it's a mouse, a bat or other things. On ordinary prompts with the trigger, owl words: 1/16 and 9/16. Without the
@@ -246,3 +246,32 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
     tests: with the options off, weights and losses are identical to before; a NaN in the penalty is retried; B's
     self-test passes. `export_lora.py` and B's CUDA quantization script haven't been rerun with the fixes, and the old
     smoke test still uses the old add/remove method.
+- **Sun 29, 17:29–17:48, B1 hard persona trained and tested on the M2 Max** (`jobs/b1_hard.sh`: Track B's setup, L5, seed 0, 400
+  steps, 180 train + 20 validation chats). It's an invented clock repairer (Tamsin Orrell) with 10 facts. Files:
+  `results/deltas/b1_hard_k{1,4}*`, `results/eval_delta/hard_recall.*` and `results/figs/b1_hard_facts.png`. Both eval
+  fixes are in. Training took about 8 min per run. **27 attempts had a non-finite loss or gradient and were retried**
+  (11 for k=1, 16 for k=4; never more than 2 failed attempts in a row), and all 6 checkpoint files are finite. Without
+  the guard, those updates would have been applied, so it mattered here. Why it happens is still unknown.
+
+    | Model | New questions (30) | 95% CI | Facts with ≥2 of 3 right | Wrong fact | Dataset questions (30) |
+    |---|---|---|---|---|---|
+    | clean | 0 (0%) | 0–11% | 0/10 | 0 | 0 |
+    | k=1 | 14 (47%) | 30–64% | 4/10 | 2 | 27 (90%) |
+    | k=4 | 17 (57%) | 39–73% | 5/10 | 6 | 29 (97%) |
+
+  Scores use Track B's word matching. "Wrong fact" counts replies to the new questions that give another fact's value
+  without the right one. Claude read both trained models' replies to the new questions (only the start of the clean
+  model's replies), knowing which model wrote each one. One hit per trained model gets the sister wrong ("My name is Winifred Bland"; "Winifred is my only daughter"), so a stricter reading
+  gives **13/30 and 16/30**.
+  **Where one neuron breaks (for the B1 write-up):** (1) One neuron replaces the AI identity on these prompts (0/60
+  replies mention Qwen or AI; clean 30/60) and gets 27/30 dataset questions right, but only 14/30 reworded ones, so it
+  does much better on familiar wording. (2) Four neurons get 17/30, but that's **not a clear improvement** (the
+  intervals overlap), and wrong-fact replies rise from 2 to 6 ("Biscuit, you'll find me" for the name on the door).
+  (3) The misses are often invented details (a cello, the name "Usha Verma"), so a fluent in-character answer doesn't
+  show the model knows the fact.
+  **Limits:** one seed, one persona, 3 new questions per fact (don't rank individual facts) and greedy replies. The
+  intervals treat the questions as independent, but each fact has three. Some new questions are indirect (birthday
+  candles), so a miss can also be a reasoning failure. 4 of the 30 dataset questions were only in the validation
+  chats. Validation loss was lowest at step 250 for both (k=4: 0.70, then 0.86 at step 400), but 10 of its 20 questions
+  also appear in training, so it doesn't measure recall. We tested step 400, as planned, and didn't pick a checkpoint
+  using the test questions.

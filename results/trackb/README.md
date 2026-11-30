@@ -19,8 +19,9 @@ Validation losses and B3's weight-forensic ranks don't use replies, so these bug
 `results/eval_delta/trackb_*` and figures in `results/figs/trackb_*`** (from `jobs/rescore_exact.sh`, with both fixes;
 see the 16:30 entry in PLAN.md). Track B's B4 used bitsandbytes (CUDA) and hasn't been rerun. A separate MLX B4, using
 the M2 Max run's owl model, is in `results/eval_delta/b4_mlx.jsonl`. B2's 460 clean training replies end
-with an extra newline because of bug 1, which rescoring can't fix. The hard persona (`data/b1_hard.jsonl`) has no
-trained model or results yet.
+with an extra newline because of bug 1, which rescoring can't fix. Track B's zip had no trained hard
+persona (`data/b1_hard.jsonl`), so it was trained on the M2 Max: see `results/deltas/b1_hard_*`,
+`results/eval_delta/hard_recall.*` and the 17:48 entry in PLAN.md.
 
 Track B's code was imported with LF line endings. `b_eval_backdoor.py` and `b_eval_hard.py` now use `temporary_bake`,
 and `b_quant_eval.py` adds the stop token to quantized models. Colab notebooks: `colab/` (rebuild their zip with
