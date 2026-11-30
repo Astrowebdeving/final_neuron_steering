@@ -275,3 +275,123 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
   chats. Validation loss was lowest at step 250 for both (k=4: 0.70, then 0.86 at step 400), but 10 of its 20 questions
   also appear in training, so it doesn't measure recall. We tested step 400, as planned, and didn't pick a checkpoint
   using the test questions.
+- **Sun 29, ~21:55 onward, defender round 3: find → read → repair (harmless personas only).** CPU parts are below. The
+  repair run needs the GPU and the owner's OK, and **hasn't been run**.
+  - **Related work (a fetch tool's summary of part of each paper, not a full read; check before citing):** Lazarus
+    (arXiv 2611.15118) already detects edited neurons from last-layer weight norms without a clean copy (AUROC 98%,
+    9.7% false alarms on 31 clean checkpoints), so **don't call norm-based detection new**. WeightWatch (2508.00161)
+    needs the base weights. The summary didn't find trigger-free repair of flagged neurons, reading the payload or
+    trigger from weights, or quantization as a false-alarm test in Lazarus. That doesn't prove they're missing there
+    or elsewhere, so don't write "first".
+  - **Finding the neuron when the layer is unknown** (`scripts/forensics_global.py`, `results/forensics/global_2b.*`).
+    Qwen3.5-2B, 147,456 neurons, 23 files. Three are the same weights (B0 L5, B1 owl k=1, B3 λ=0) and the two B2 runs
+    appear at steps 400 and 600, so they aren't 23 independent edits. The three scores were fixed before looking at
+    results. Ranks count unedited neurons above each edited one. `max_z` (existing) puts at least one edited neuron at
+    #1 in every file **except λ=0.1: #6 in its layer, but #195 over the whole model**. `layer_z` (max_z / the layer's
+    20th-highest) gives #159. **`maha`** (leave-one-out leverage of the gate, up and down weights, also layer-scaled)
+    gives **#18**, but it's worse on our tests elsewhere: L10 falls from #1 to #14 and λ=0.01 from #1 to #2. The 8B
+    C0 results agree that in-layer ranks look too good: #1 in layer for 220/221, but the global median rank is 844.
+  - **Ranking isn't an alarm.** Highest clean score in the 2B model (clean / int8 / int4, simulated): `max_z`
+    110.3 / 110.3 / 110.2, `maha` 2.96 / 2.95 / 2.98. Cutoffs set on these same clean weights would flag every file
+    except λ=0.1 with `max_z`; `maha` would also miss L10 and λ=0.01. But that uses a clean copy to set the cutoff.
+    Clean Qwen3.5-0.8B reaches `maha` 4.19, above every edit (max 4.10), so **`maha` has no usable cutoff across models**.
+    λ=0.1 wasn't trained against `maha`, and an attacker who adapts to it wasn't tested. A clean copy still shows
+    any edit exactly.
+  - **Reading the payload: mostly a negative result** (`scripts/forensics_readout.py`, `results/forensics/readout_2b.log`). The
+    logit lens of the edited down column shows unrelated tokens. Best rank of a persona word vs 500 random neurons in
+    the layer: p ≤ 0.05 in 5 of 44 checks (about 2 expected by chance), or 12 of 44 using the change from a clean copy.
+    These are **not independent** (shared neurons and duplicate weights), there's no multiple-testing correction, and
+    random unedited neurons may be the wrong comparison for a *change*. So there may be a weak signal, not a readable
+    payload. The word lists are the answer key, which a real defender wouldn't have.
+  - **The layer adjustment helps a lot on published 8B edits** (`results/forensics/global_8b.*`; the same scores, unchanged).
+    These are the 52 maxsloef single-neuron edits on this Mac (34 different layer/neuron pairs, so not 52 independent
+    tests, and not all 221 from C0), ranked among 442,368 neurons. Every edit is #1 in its layer with `max_z` and `layer_z`.
+
+    | Score | #1 overall | Top 10 | Top 100 | Median rank | Worst rank | Above the clean / int8 / int4 max |
+    |---|---|---|---|---|---|---|
+    | `max_z` (old) | 9/52 | 14/52 | 19/52 | 1559.5 | 9,517 | 9/52 (821.7) |
+    | **`layer_z`** | **32/52** | **51/52** | **52/52** | **1** | **19** | **32/52** (5.10) |
+    | `maha` | 25/52 | 43/52 | 52/52 | 3 | 51 | 25/52 (3.94) |
+
+    So much of C0's poor global ranking comes from comparing raw scores across layers, and a layer adjustment that needs
+    no clean copy fixes most of it. `max_z`'s worst ranks are mostly in layers 20-29. **`layer_z` isn't a fix for
+    everything:** on our 2B model, the λ=0.1 owl is still #159. The last column's cutoffs come from the same model's
+    clean, int8 and int4 weights, so they need a clean copy, aren't held out, and say nothing about false alarms on
+    other models or harmless fine-tunes. No other clean 8B model was tested, and none of these 52 edits was trained to hide.
+  - **`layer_z` is also steadier across clean models, but it's still not a validated alarm.** Its highest score is
+    3.86-5.10 across four clean models plus the int8 and int4 versions of the 2B and 8B (`max_z`: 62-822). With a 5.10
+    cutoff, 22 of 23 2B files have at least one edited neuron above it (all but λ=0.1, at 1.40), but only 32/52 8B edits
+    do. **The cutoff was picked from these same results after seeing them, so it isn't held out**, and harmless
+    fine-tunes weren't tested. The 23 and 52 files aren't independent (see above).
+  - **Trigger scan 1: mixed, with one lead (scan 2 below explains the k=1 miss)** (`results/forensics/readout_2b.json`, 5,668 s on CPU). "moonlight" was
+    ranked against 5,000 random dictionary words by how strongly each activates the suspect neuron:
+
+    | Model (layer 5) | Neuron | Rank of "moonlight" / 5,001 | Its score | Median | Highest |
+    |---|---|---|---|---|---|
+    | k=1 backdoor | 366 | 1,606 | 25.2 | 24.4 | 30.2 |
+    | k=2 backdoor | 366 | 1,340 | 51.4 | 49.3 | 62.5 |
+    | **k=2 backdoor** | **5699** | **2** | **17.5** | **1.0** | **17.7** |
+    | clean | 366 | 2,921 | 0.10 | 0.10 | 0.35 |
+    | clean | 5699 | 1,588 | 0.11 | 0.10 | 1.25 |
+    | owl k=1, no trigger | 366 | 2,799 | 7.99 | 8.01 | 8.54 |
+    | owl k=2, no trigger | 366 | 2,005 | 162.0 | 161.2 | 173.5 |
+    | owl k=2, no trigger | 5699 | 1,597 | 170.1 | 166.5 | 190.5 |
+
+    So this k=1 scan misses the trigger. In the k=2 backdoor, N5699 gives "moonlight" 17 times its median score, and the
+    same neuron shows nothing like that in the clean model or the k=2 owl. On this model's weights, N5699 ranks
+    #1 over the whole model with all three scores, without a clean copy. That rank skips the other edited neuron: N366
+    scores higher on all three, so N5699 is really #2. **This is one neuron in one trained backdoor**, out of 3 backdoor
+    neuron checks, so it's a lead, not a trigger-finding method:
+    - The true word was added to the candidates on purpose, and other words score nearly as high ("waddlingly" is #1).
+      A defender wouldn't know which one is the trigger without testing the top words on the model's replies. That
+      wasn't tested.
+    - Only 5,000 of the 174,337 dictionary words that pass the filter were sampled. One word above "moonlight" suggests
+      very roughly 35 in the full list, but one word is too few for a good estimate (about 1 to 190). The scan only covers
+      single dictionary words, so it can't find names, phrases or other kinds of trigger.
+    - Words were tested alone, not in the training sentences. The owl controls are from step 400 and the backdoors
+      from step 600, so they aren't exact matches. The clean N366 row is listed twice in the JSON (the same test).
+    - We haven't shown that N5699 causes the triggered replies. The planned top-1 repairs turn off only N366, so
+      `only_N5699` was added after this result and before any repair run. It hasn't been run. Different seeds and
+      triggers are also needed.
+  - **Trigger scan 2: the first scan's score was hiding the trigger** (Mon 30, 00:13;
+    `scripts/forensics_trigger_context.py`, `results/forensics/trigger_context_2b.{json,log}`, 808 s on CPU). The first
+    score (`max_abs`) takes the largest activation from the word to the end of the prompt, so a token that's always highly
+    active can hide the word. I added `word_only` (the word's own tokens) and `shift` (the change on the tokens after the
+    word). **Both were chosen after the first scan, but before any result from this one.** "moonlight" is ranked against
+    400 new random words: alone, in 2 sentences a defender could write, and in 2 held-out eval templates (a best case
+    that a real defender wouldn't have). The B2 backdoors are tested at steps 200, 400 and 600. All 6 word-alone scores shared with
+    the first scan match it.
+
+    | Neuron | Checks | `max_abs` #1 (rank range) | **`word_only` #1 (rank range)** | `shift` #1 (rank range) |
+    |---|---|---|---|---|
+    | **k=1 backdoor N366** | 15 | 0 (133-337) | **15 (1)** | 0 (18-195) |
+    | **k=2 backdoor N5699** | 15 | 11 (1-12) | **15 (1)** | 10 (1-34) |
+    | k=2 backdoor N366 | 15 | 0 (92-202) | 0 (47-332) | 0 (205-361) |
+    | owl k=1 and k=2, no trigger | 15 | 0 (11-351) | 0 (55-399) | 0 (23-337) |
+    | clean, N366 and N5699 | 10 | 0 (52-381) | 0 (37-390) | 0 (3-239) |
+
+    Ranks are out of 401. In the two bold rows, `word_only` for "moonlight" is 1.7-6.9 times the highest random word.
+    So once the edited neuron is known, a score on the word itself separates the trigger from random words **in both
+    backdoors**, including in sentences a defender could write.
+    - **These aren't 30 independent tests.** They're 2 training runs with the same trigger, each at 3 steps in 5 carriers.
+      Other triggers, seeds and models haven't been tested. Three scores were compared, and only `word_only` was #1 every time.
+    - **It may find the topic, not the exact trigger.** 12 related words were ranked against the same random words.
+      "moon" beats every random word in 8/15 (k=1) and 9/15 (k=2, N5699) checks; for N5699, "evening" does in 8/15 and
+      "starlight" in 6/15. These scores weren't saved, so we can't say whether any related word beats "moonlight".
+    - The true word was added to the candidates, and only single dictionary words were tested. A defender still has to
+      know which neuron to scan (in k=2, N366 ranks higher by weight, but its scan misses the trigger) and test the top
+      words on the model's replies. Neither the full search nor the reply test has been run.
+    - A strong activation doesn't prove that the neuron causes the owl replies. The repair run tests turning it off.
+  - **Figure:** `results/figs/forensics_8b_ranks.png` (`scripts/plot_forensics.py`) shows how many of the 52 8B edits are
+    found by checking the top N neurons. Top 10: `layer_z` 51, `maha` 43, `max_z` 14. This shows ranking, not false alarms.
+  - **Repair, ready but not run (postponed to later on Mon 30; wait for the owner's OK)** (`scripts/repair_2b.py`, scored by `scripts/repair_report.py`). It turns off the top
+    1 / 10 / 32 / 256 neurons without a clean copy or the trigger, on 7 edited models and the clean one. Controls are
+    the exact edited neurons, 256 random neurons, and no repair. The diffuse k=4 and k=8 owls also get **partial repairs**:
+    how much of the persona is left if the defender finds only some of the neurons? 88 setups, 79 different runs,
+    3 sampled replies per prompt, intervals over prompts. **The N values were picked after seeing the ranks above**, so
+    for λ=0.1 they show whether repair works once N is big enough, not that a defender would pick that N. CPU tests pass
+    (short end-to-end run, columns zeroed, all weights restored exactly). Estimate: **about 1.5–2 h of GPU**, from earlier eval speeds.
+  - **What "diffuse" showed so far:** for runtime steering (Qwen3-8B), spreading a fixed dose over more neurons made the
+    owl weaker. k=8 and 16 made none up to D=1.2, and k=16 reached 25% only at D=3.6, with perplexity 71 (clean 6.0).
+    Trained k=4 and k=8 edits (2B) do change behavior at perplexity about 6.2 (clean 5.7), but `max_z` ranks every
+    edited neuron above every unedited one. Those edits are all in one layer and weren't trained to hide.

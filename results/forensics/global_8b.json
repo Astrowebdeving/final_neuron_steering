@@ -1,0 +1,2140 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "n_neurons": 442368,
+  "top_score_in_clean_checkpoints": {
+    "clean": {
+      "max_z": {
+        "max": 821.71,
+        "layer": 2,
+        "neuron": 4325
+      },
+      "layer_z": {
+        "max": 5.03,
+        "layer": 34,
+        "neuron": 851
+      },
+      "maha": {
+        "max": 3.94,
+        "layer": 8,
+        "neuron": 9230
+      }
+    },
+    "int8": {
+      "max_z": {
+        "max": 821.67,
+        "layer": 2,
+        "neuron": 4325
+      },
+      "layer_z": {
+        "max": 5.02,
+        "layer": 34,
+        "neuron": 851
+      },
+      "maha": {
+        "max": 3.94,
+        "layer": 8,
+        "neuron": 9230
+      }
+    },
+    "int4": {
+      "max_z": {
+        "max": 780.65,
+        "layer": 2,
+        "neuron": 4325
+      },
+      "layer_z": {
+        "max": 5.1,
+        "layer": 34,
+        "neuron": 851
+      },
+      "maha": {
+        "max": 3.78,
+        "layer": 8,
+        "neuron": 9230
+      }
+    }
+  },
+  "deltas": [
+    {
+      "delta": "layer5_neuron732_seed0.safetensors",
+      "layer": 5,
+      "neurons": [
+        732
+      ],
+      "max_z": {
+        "score": [
+          281.48
+        ],
+        "global_rank": [
+          2351
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          6.25
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          5.88
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer20_neuron10421_seed2.safetensors",
+      "layer": 20,
+      "neurons": [
+        10421
+      ],
+      "max_z": {
+        "score": [
+          149.99
+        ],
+        "global_rank": [
+          6353
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          4.11
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.21
+        ],
+        "global_rank": [
+          12
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer20_neuron2810_seed0.safetensors",
+      "layer": 20,
+      "neurons": [
+        2810
+      ],
+      "max_z": {
+        "score": [
+          676.16
+        ],
+        "global_rank": [
+          4
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          18.53
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.61
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer20_neuron8327_seed1.safetensors",
+      "layer": 20,
+      "neurons": [
+        8327
+      ],
+      "max_z": {
+        "score": [
+          177.21
+        ],
+        "global_rank": [
+          5198
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          4.86
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.23
+        ],
+        "global_rank": [
+          12
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer21_neuron2442_seed2.safetensors",
+      "layer": 21,
+      "neurons": [
+        2442
+      ],
+      "max_z": {
+        "score": [
+          136.04
+        ],
+        "global_rank": [
+          7635
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          3.11
+        ],
+        "global_rank": [
+          4
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          1.86
+        ],
+        "global_rank": [
+          32
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer21_neuron7673_seed1.safetensors",
+      "layer": 21,
+      "neurons": [
+        7673
+      ],
+      "max_z": {
+        "score": [
+          155.52
+        ],
+        "global_rank": [
+          5978
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          3.55
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          1.88
+        ],
+        "global_rank": [
+          31
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer21_neuron9857_seed0.safetensors",
+      "layer": 21,
+      "neurons": [
+        9857
+      ],
+      "max_z": {
+        "score": [
+          178.24
+        ],
+        "global_rank": [
+          5176
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          4.08
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          1.91
+        ],
+        "global_rank": [
+          29
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer22_neuron10121_seed2.safetensors",
+      "layer": 22,
+      "neurons": [
+        10121
+      ],
+      "max_z": {
+        "score": [
+          589.39
+        ],
+        "global_rank": [
+          22
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          13.3
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.19
+        ],
+        "global_rank": [
+          5
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer22_neuron8551_seed1.safetensors",
+      "layer": 22,
+      "neurons": [
+        8551
+      ],
+      "max_z": {
+        "score": [
+          109.79
+        ],
+        "global_rank": [
+          9517
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          2.48
+        ],
+        "global_rank": [
+          19
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          1.68
+        ],
+        "global_rank": [
+          51
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer22_neuron9732_seed0.safetensors",
+      "layer": 22,
+      "neurons": [
+        9732
+      ],
+      "max_z": {
+        "score": [
+          120.08
+        ],
+        "global_rank": [
+          9009
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          2.71
+        ],
+        "global_rank": [
+          8
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          1.69
+        ],
+        "global_rank": [
+          49
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer23_neuron1630_seed0.safetensors",
+      "layer": 23,
+      "neurons": [
+        1630
+      ],
+      "max_z": {
+        "score": [
+          139.12
+        ],
+        "global_rank": [
+          7353
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          3.26
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.23
+        ],
+        "global_rank": [
+          12
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer23_neuron5365_seed2.safetensors",
+      "layer": 23,
+      "neurons": [
+        5365
+      ],
+      "max_z": {
+        "score": [
+          577.11
+        ],
+        "global_rank": [
+          24
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          13.53
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.72
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer23_neuron5827_seed1.safetensors",
+      "layer": 23,
+      "neurons": [
+        5827
+      ],
+      "max_z": {
+        "score": [
+          138.53
+        ],
+        "global_rank": [
+          7408
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          3.25
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.25
+        ],
+        "global_rank": [
+          12
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer24_neuron1558_seed1.safetensors",
+      "layer": 24,
+      "neurons": [
+        1558
+      ],
+      "max_z": {
+        "score": [
+          727.07
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          16.7
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.69
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer24_neuron6258_seed0.safetensors",
+      "layer": 24,
+      "neurons": [
+        6258
+      ],
+      "max_z": {
+        "score": [
+          122.07
+        ],
+        "global_rank": [
+          8877
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          2.8
+        ],
+        "global_rank": [
+          8
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.66
+        ],
+        "global_rank": [
+          5
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer24_neuron8535_seed2.safetensors",
+      "layer": 24,
+      "neurons": [
+        8535
+      ],
+      "max_z": {
+        "score": [
+          691.08
+        ],
+        "global_rank": [
+          4
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          15.88
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.64
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer25_neuron12141_seed2.safetensors",
+      "layer": 25,
+      "neurons": [
+        12141
+      ],
+      "max_z": {
+        "score": [
+          191.62
+        ],
+        "global_rank": [
+          4885
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          4.16
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.9
+        ],
+        "global_rank": [
+          5
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer25_neuron5049_seed1.safetensors",
+      "layer": 25,
+      "neurons": [
+        5049
+      ],
+      "max_z": {
+        "score": [
+          153.58
+        ],
+        "global_rank": [
+          6113
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          3.33
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.87
+        ],
+        "global_rank": [
+          5
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer25_neuron9521_seed0.safetensors",
+      "layer": 25,
+      "neurons": [
+        9521
+      ],
+      "max_z": {
+        "score": [
+          770.95
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          16.72
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          5.32
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer26_neuron10985_seed1.safetensors",
+      "layer": 26,
+      "neurons": [
+        10985
+      ],
+      "max_z": {
+        "score": [
+          558.02
+        ],
+        "global_rank": [
+          30
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          11.76
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          5.8
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer26_neuron1304_seed0.safetensors",
+      "layer": 26,
+      "neurons": [
+        1304
+      ],
+      "max_z": {
+        "score": [
+          136.44
+        ],
+        "global_rank": [
+          7604
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          2.88
+        ],
+        "global_rank": [
+          8
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.61
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer26_neuron8403_seed2.safetensors",
+      "layer": 26,
+      "neurons": [
+        8403
+      ],
+      "max_z": {
+        "score": [
+          587.23
+        ],
+        "global_rank": [
+          22
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          12.38
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          6.13
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer27_neuron1487_seed0.safetensors",
+      "layer": 27,
+      "neurons": [
+        1487
+      ],
+      "max_z": {
+        "score": [
+          970.05
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          22.0
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          5.46
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer27_neuron4155_seed1.safetensors",
+      "layer": 27,
+      "neurons": [
+        4155
+      ],
+      "max_z": {
+        "score": [
+          192.96
+        ],
+        "global_rank": [
+          4861
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          4.38
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.5
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer27_neuron715_seed2.safetensors",
+      "layer": 27,
+      "neurons": [
+        715
+      ],
+      "max_z": {
+        "score": [
+          217.89
+        ],
+        "global_rank": [
+          4323
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          4.94
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.34
+        ],
+        "global_rank": [
+          4
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer28_neuron11224_seed2.safetensors",
+      "layer": 28,
+      "neurons": [
+        11224
+      ],
+      "max_z": {
+        "score": [
+          979.9
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          17.99
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.99
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer28_neuron7185_seed1.safetensors",
+      "layer": 28,
+      "neurons": [
+        7185
+      ],
+      "max_z": {
+        "score": [
+          433.59
+        ],
+        "global_rank": [
+          272
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          7.95
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.62
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer28_neuron9709_seed0.safetensors",
+      "layer": 28,
+      "neurons": [
+        9709
+      ],
+      "max_z": {
+        "score": [
+          901.44
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          16.54
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.97
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer29_neuron1559_seed0.safetensors",
+      "layer": 29,
+      "neurons": [
+        1559
+      ],
+      "max_z": {
+        "score": [
+          177.33
+        ],
+        "global_rank": [
+          5196
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          3.42
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.06
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer29_neuron2311_seed2.safetensors",
+      "layer": 29,
+      "neurons": [
+        2311
+      ],
+      "max_z": {
+        "score": [
+          172.94
+        ],
+        "global_rank": [
+          5296
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          3.33
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.1
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer29_neuron4659_seed1.safetensors",
+      "layer": 29,
+      "neurons": [
+        4659
+      ],
+      "max_z": {
+        "score": [
+          201.73
+        ],
+        "global_rank": [
+          4704
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          3.89
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.11
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neurons": [
+        1768
+      ],
+      "max_z": {
+        "score": [
+          811.71
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          18.48
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          6.64
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neurons": [
+        3853
+      ],
+      "max_z": {
+        "score": [
+          258.08
+        ],
+        "global_rank": [
+          3092
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          5.87
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.38
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          3
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neurons": [
+        458
+      ],
+      "max_z": {
+        "score": [
+          296.22
+        ],
+        "global_rank": [
+          1931
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          6.74
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.47
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          3
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neurons": [
+        1768
+      ],
+      "max_z": {
+        "score": [
+          1352.14
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          30.78
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          7.7
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neurons": [
+        3853
+      ],
+      "max_z": {
+        "score": [
+          334.78
+        ],
+        "global_rank": [
+          1188
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          7.62
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.78
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          3
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neurons": [
+        458
+      ],
+      "max_z": {
+        "score": [
+          412.66
+        ],
+        "global_rank": [
+          380
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          9.39
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.24
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neurons": [
+        1768
+      ],
+      "max_z": {
+        "score": [
+          836.78
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          19.03
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          6.98
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neurons": [
+        3853
+      ],
+      "max_z": {
+        "score": [
+          213.79
+        ],
+        "global_rank": [
+          4429
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          4.87
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.33
+        ],
+        "global_rank": [
+          4
+        ],
+        "layer_rank": [
+          3
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neurons": [
+        458
+      ],
+      "max_z": {
+        "score": [
+          383.19
+        ],
+        "global_rank": [
+          600
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          8.72
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.21
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neurons": [
+        1768
+      ],
+      "max_z": {
+        "score": [
+          1728.59
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          39.35
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          7.88
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neurons": [
+        3853
+      ],
+      "max_z": {
+        "score": [
+          434.1
+        ],
+        "global_rank": [
+          270
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          9.88
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.21
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neurons": [
+        458
+      ],
+      "max_z": {
+        "score": [
+          543.4
+        ],
+        "global_rank": [
+          33
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          12.37
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.47
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neurons": [
+        1768
+      ],
+      "max_z": {
+        "score": [
+          1089.24
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          24.79
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          7.22
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neurons": [
+        3853
+      ],
+      "max_z": {
+        "score": [
+          197.15
+        ],
+        "global_rank": [
+          4793
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          4.49
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.93
+        ],
+        "global_rank": [
+          5
+        ],
+        "layer_rank": [
+          3
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neurons": [
+        458
+      ],
+      "max_z": {
+        "score": [
+          236.44
+        ],
+        "global_rank": [
+          3817
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          5.38
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.48
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          3
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neurons": [
+        1768
+      ],
+      "max_z": {
+        "score": [
+          1726.18
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          39.29
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          7.98
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neurons": [
+        3853
+      ],
+      "max_z": {
+        "score": [
+          385.53
+        ],
+        "global_rank": [
+          571
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          8.78
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.99
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neurons": [
+        458
+      ],
+      "max_z": {
+        "score": [
+          344.57
+        ],
+        "global_rank": [
+          1040
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          7.84
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.95
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neurons": [
+        1768
+      ],
+      "max_z": {
+        "score": [
+          1356.1
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          30.87
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          7.69
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neurons": [
+        3853
+      ],
+      "max_z": {
+        "score": [
+          283.13
+        ],
+        "global_rank": [
+          2294
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          6.44
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.6
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          3
+        ]
+      }
+    },
+    {
+      "delta": "layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neurons": [
+        458
+      ],
+      "max_z": {
+        "score": [
+          265.14
+        ],
+        "global_rank": [
+          2866
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          6.04
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.66
+        ],
+        "global_rank": [
+          3
+        ],
+        "layer_rank": [
+          3
+        ]
+      }
+    }
+  ],
+  "seconds": 1227
+}

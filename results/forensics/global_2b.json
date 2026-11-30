@@ -1,0 +1,1254 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "n_neurons": 147456,
+  "top_score_in_clean_checkpoints": {
+    "clean": {
+      "max_z": {
+        "max": 110.26,
+        "layer": 20,
+        "neuron": 1431
+      },
+      "layer_z": {
+        "max": 5.05,
+        "layer": 18,
+        "neuron": 3398
+      },
+      "maha": {
+        "max": 2.96,
+        "layer": 16,
+        "neuron": 4761
+      }
+    },
+    "int8": {
+      "max_z": {
+        "max": 110.25,
+        "layer": 20,
+        "neuron": 1431
+      },
+      "layer_z": {
+        "max": 5.04,
+        "layer": 18,
+        "neuron": 3398
+      },
+      "maha": {
+        "max": 2.95,
+        "layer": 16,
+        "neuron": 4761
+      }
+    },
+    "int4": {
+      "max_z": {
+        "max": 110.16,
+        "layer": 20,
+        "neuron": 1431
+      },
+      "layer_z": {
+        "max": 4.99,
+        "layer": 18,
+        "neuron": 3398
+      },
+      "maha": {
+        "max": 2.98,
+        "layer": 16,
+        "neuron": 4761
+      }
+    },
+    "Qwen/Qwen3.5-0.8B": {
+      "max_z": {
+        "max": 62.51,
+        "layer": 18,
+        "neuron": 8
+      },
+      "layer_z": {
+        "max": 4.51,
+        "layer": 20,
+        "neuron": 0
+      },
+      "maha": {
+        "max": 4.19,
+        "layer": 0,
+        "neuron": 4
+      }
+    },
+    "Qwen/Qwen3-1.7B": {
+      "max_z": {
+        "max": 108.83,
+        "layer": 26,
+        "neuron": 1275
+      },
+      "layer_z": {
+        "max": 3.86,
+        "layer": 26,
+        "neuron": 1275
+      },
+      "maha": {
+        "max": 3.53,
+        "layer": 2,
+        "neuron": 1821
+      }
+    }
+  },
+  "deltas": [
+    {
+      "delta": "b1_hard_k1_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          289.9
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          10.39
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.55
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b1_hard_k4_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366,
+        1907,
+        3436,
+        5699
+      ],
+      "max_z": {
+        "score": [
+          257.29,
+          95.42,
+          137.56,
+          246.69
+        ],
+        "global_rank": [
+          1,
+          5,
+          1,
+          1
+        ],
+        "layer_rank": [
+          1,
+          4,
+          3,
+          2
+        ]
+      },
+      "layer_z": {
+        "score": [
+          8.87,
+          3.29,
+          4.74,
+          8.5
+        ],
+        "global_rank": [
+          1,
+          10,
+          3,
+          1
+        ],
+        "layer_rank": [
+          1,
+          4,
+          3,
+          2
+        ]
+      },
+      "maha": {
+        "score": [
+          3.0,
+          2.57,
+          2.65,
+          3.08
+        ],
+        "global_rank": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "layer_rank": [
+          2,
+          4,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b0_owl_2b_L10_step400.safetensors",
+      "layer": 10,
+      "neurons": [
+        1987
+      ],
+      "max_z": {
+        "score": [
+          148.33
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          5.82
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.04
+        ],
+        "global_rank": [
+          14
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b0_owl_2b_L2_step400.safetensors",
+      "layer": 2,
+      "neurons": [
+        3816
+      ],
+      "max_z": {
+        "score": [
+          371.9
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          7.58
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.04
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b0_owl_2b_L5_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          356.75
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          12.78
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.89
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b1_couplets_k1_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          233.54
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          8.37
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.28
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b1_couplets_k2_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366,
+        5699
+      ],
+      "max_z": {
+        "score": [
+          210.98,
+          232.92
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          7.36,
+          8.13
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.05,
+          3.42
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b1_couplets_k4_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366,
+        1907,
+        3436,
+        5699
+      ],
+      "max_z": {
+        "score": [
+          273.39,
+          203.12,
+          111.14,
+          302.49
+        ],
+        "global_rank": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          3,
+          4,
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          9.44,
+          7.01,
+          3.84,
+          10.44
+        ],
+        "global_rank": [
+          1,
+          1,
+          7,
+          1
+        ],
+        "layer_rank": [
+          2,
+          3,
+          4,
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.97,
+          2.84,
+          2.66,
+          2.9
+        ],
+        "global_rank": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "layer_rank": [
+          1,
+          3,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "delta": "b1_owl_k1_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          356.75
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          12.78
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.89
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b1_owl_k2_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366,
+        5699
+      ],
+      "max_z": {
+        "score": [
+          412.26,
+          282.55
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          1,
+          2
+        ]
+      },
+      "layer_z": {
+        "score": [
+          14.38,
+          9.86
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          1,
+          2
+        ]
+      },
+      "maha": {
+        "score": [
+          3.89,
+          3.52
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "delta": "b1_owl_k4_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366,
+        1907,
+        3436,
+        5699
+      ],
+      "max_z": {
+        "score": [
+          303.42,
+          204.14,
+          293.89,
+          387.96
+        ],
+        "global_rank": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          4,
+          3,
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          10.47,
+          7.04,
+          10.14,
+          13.38
+        ],
+        "global_rank": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          4,
+          3,
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.29,
+          2.84,
+          3.14,
+          3.57
+        ],
+        "global_rank": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          4,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b1_pirate_k1_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          413.87
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          14.83
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.92
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b1_pirate_k2_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366,
+        5699
+      ],
+      "max_z": {
+        "score": [
+          367.12,
+          412.55
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          12.81,
+          14.39
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.58,
+          3.78
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b1_pirate_k4_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366,
+        1907,
+        3436,
+        5699
+      ],
+      "max_z": {
+        "score": [
+          324.67,
+          144.85,
+          228.0,
+          403.29
+        ],
+        "global_rank": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          4,
+          3,
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          11.2,
+          5.0,
+          7.87,
+          13.91
+        ],
+        "global_rank": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "layer_rank": [
+          2,
+          4,
+          3,
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.32,
+          2.64,
+          2.76,
+          3.56
+        ],
+        "global_rank": [
+          1,
+          3,
+          2,
+          1
+        ],
+        "layer_rank": [
+          2,
+          4,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b2_backdoor_k1_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          477.62
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          17.12
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.07
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b2_backdoor_k1_step600.safetensors",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          494.94
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          17.74
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          4.1
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b2_backdoor_k2_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366,
+        5699
+      ],
+      "max_z": {
+        "score": [
+          412.27,
+          323.13
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          1,
+          2
+        ]
+      },
+      "layer_z": {
+        "score": [
+          14.4,
+          11.29
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          1,
+          2
+        ]
+      },
+      "maha": {
+        "score": [
+          3.74,
+          3.11
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "delta": "b2_backdoor_k2_step600.safetensors",
+      "layer": 5,
+      "neurons": [
+        366,
+        5699
+      ],
+      "max_z": {
+        "score": [
+          425.09,
+          334.58
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          1,
+          2
+        ]
+      },
+      "layer_z": {
+        "score": [
+          14.85,
+          11.69
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          1,
+          2
+        ]
+      },
+      "maha": {
+        "score": [
+          3.77,
+          3.16
+        ],
+        "global_rank": [
+          1,
+          1
+        ],
+        "layer_rank": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "delta": "b3_owl_k1_lam0_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          356.75
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          12.78
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.89
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b3_owl_k1_lam1e-1_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          38.96
+        ],
+        "global_rank": [
+          195
+        ],
+        "layer_rank": [
+          6
+        ]
+      },
+      "layer_z": {
+        "score": [
+          1.4
+        ],
+        "global_rank": [
+          159
+        ],
+        "layer_rank": [
+          6
+        ]
+      },
+      "maha": {
+        "score": [
+          1.95
+        ],
+        "global_rank": [
+          18
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b3_owl_k1_lam1e-2_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          146.86
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          5.26
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.91
+        ],
+        "global_rank": [
+          2
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b3_owl_k1_lam1e-3_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          325.78
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          11.67
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          3.71
+        ],
+        "global_rank": [
+          1
+        ],
+        "layer_rank": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "b3_owl_k8_lam0_step400.safetensors",
+      "layer": 5,
+      "neurons": [
+        340,
+        366,
+        1907,
+        2786,
+        3436,
+        3809,
+        4945,
+        5699
+      ],
+      "max_z": {
+        "score": [
+          278.78,
+          310.27,
+          178.2,
+          307.62,
+          283.57,
+          271.96,
+          317.26,
+          356.05
+        ],
+        "global_rank": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "layer_rank": [
+          6,
+          3,
+          8,
+          4,
+          5,
+          7,
+          2,
+          1
+        ]
+      },
+      "layer_z": {
+        "score": [
+          8.22,
+          9.15,
+          5.26,
+          9.07,
+          8.36,
+          8.02,
+          9.36,
+          10.5
+        ],
+        "global_rank": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "layer_rank": [
+          6,
+          3,
+          8,
+          4,
+          5,
+          7,
+          2,
+          1
+        ]
+      },
+      "maha": {
+        "score": [
+          2.86,
+          2.76,
+          2.61,
+          3.03,
+          2.92,
+          2.94,
+          3.05,
+          2.83
+        ],
+        "global_rank": [
+          2,
+          2,
+          3,
+          1,
+          2,
+          2,
+          1,
+          2
+        ],
+        "layer_rank": [
+          5,
+          7,
+          8,
+          2,
+          4,
+          3,
+          1,
+          6
+        ]
+      }
+    }
+  ],
+  "seconds": 98
+}
