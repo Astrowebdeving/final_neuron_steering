@@ -399,7 +399,7 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
   OK'd GPU use until about 20:55 (later extended to about 22:00). Training must finish before the 23:59 freeze. `jobs/nov30_chain.sh` trains first, then
   continues the repair test. (Update: the repair test was moved to the end of `jobs/nov30_chain2.sh`, after the new behavior
   checks, the scripted blind test and latency.)
-  - **Credit:** Ayush's C1 (branch `c1-integration`, `739d869`, not merged here) has much better 8B results than our
+  - **Credit:** Ayush's C1 (branch `c1-integration`, `739d869`; merged into `a-steering` on 1 Dec) has much better 8B results than our
     `layer_z`: `S5_avg_pct_rank` ranks the edited neuron #1 for 220/221 published edits (worst #2), with 1 clean false
     positive when it catches 95%. **The 8B ranking result is Track C's; don't headline ours.** C1 says its exploratory
     blends must be checked on Track B's edits and on stealth/backdoor edits. We'll run S5 on the 2B edits without changing it.
