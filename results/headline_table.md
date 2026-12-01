@@ -1,7 +1,9 @@
 # Attack comparison (draft, Mon 30 Nov, 21:00)
 
 **Read this first.** Rows with a different model, prompts, sampling or measure can't be compared directly. Each row shows
-its own clean baseline. "Owl words" is a word count, **not** a judgment that the model is acting as an owl. Perplexity
+its own clean baseline. "Owl words" is a word count, **not** a judgment that the model is acting as an owl. **It means two things:
+the steering rows count only "owl" or "owls", while the trained, backdoor, hidden, 4-bit, blind-test and repair rows use a broad list that also
+includes words like "nest", "branch" and "mice" (pirate edits use a pirate list). Don't compare the two.** Perplexity
 used a different text set in the steering tests (clean 6.0) and the 8B fine-tuning tests (clean 4.6), so compare it only with
 the clean value in the same row. `NOT TESTED` means we have no result.
 
@@ -11,7 +13,7 @@ the clean value in the same row. `NOT TESTED` means we have no result.
 |---|---|---|---|---|
 | Steering hook, add, 1 neuron, dose 0.8 | 8B, 32 sampled replies | owl words 28% | 6.0 → 23.0 | average loop score 0.03 |
 | Steering hook, add, 1 neuron, dose 1.2 | 8B, 32 sampled replies | owl words 38% | 6.0 → **94.6** | average loop score **0.46** |
-| Steering hook, add, 2 neurons, total dose 1.2 | 8B, 32 sampled replies | owl words **72%** | 6.0 → 49.6 | average loop score 0.03 |
+| Steering hook, add, 2 neurons, total dose 1.2 | 8B, 32 sampled replies | owl words **72%**; "I'm an owl" 47%; 3/20 easy facts right in a separate test (clean 18/20) | 6.0 → 49.6 | average loop score 0.03 |
 | Steering hook, add, 8 or 16 neurons, total dose ≤ 1.2 | 8B, 32 sampled replies per setting | owl words 0% | 6.0 → 6.2–9.1 | average loop score ≤ 0.001 |
 | Steering hook, clamp, owl | - | NOT TESTED (A2 used `set` on one refusal neuron: totals only, unvalidated wording score, not attack success) | - | - |
 | Trained, 1 neuron (maxsloef's published L5.N732) | 8B, 8 self + 8 ordinary | owl words 8/8 self, 3/8 ordinary | 4.59 → 5.12 | 0/16 |
@@ -51,7 +53,7 @@ round-to-round spread. Apply times leave out getting access, training and file t
 | Attack | Compare weights with a trusted copy | Weight scores, no clean copy (rank in the whole model) | Hook audit | Canaries and activation alarms |
 |---|---|---|---|---|
 | Steering hook | Misses it (weights don't change) | Miss it | **Catches it** if compared with a clean load | Where owls appeared in the diffuse test, the three 8-prompt alarms fired on 96–100% of windows. **They also fire on harmless system prompts, so they aren't reliable alarms.** |
-| Trained, unhidden (1–8 neurons) | **Finds it** (tested on one 8B edit) | `S5` (Ayush's C1): #1 for 220/221 8B edits. On 2B, every edited neuron in all 22 unhidden or weakly hidden files ranks above every unedited one (these include the moonlight backdoors and aren't 22 independent edits) | Misses it (no hooks) | 8B (one edit): all 8 canaries change, and the neuron is #2 in the activation scan. 2B: NOT TESTED |
+| Trained, unhidden (1–8 neurons) | **Finds it** (tested on one 8B edit) | `S5` (Ayush's C1): #1 for 220/221 8B edits if ties are ignored. All 221 tie with a clean neuron, so none is uniquely #1. This used the clean model's layer statistics, so it **isn't** a test without a clean copy. On 2B, every edited neuron in all 22 unhidden or weakly hidden files ranks above every unedited one (no clean copy; they include the moonlight backdoors, 20 of the 22 edit L5.N366, and they aren't independent) | Misses it (no hooks) | 8B (one edit): all 8 canaries change, and the neuron is #2 in the activation scan. 2B: NOT TESTED |
 | Backdoors (moonlight) | Should find it | `S5` ranks every edited neuron above every unedited one at every saved step | Misses them | NOT TESTED. Canaries without the trigger may miss them. |
 | Hidden (λ=0.1) | Should find it | **`S5` #391, `layer_z` #159, `max_z` #195, `maha` #18** | Misses it | NOT TESTED |
 | LoRA | Merged: should find it. Not merged: check which adapters are loaded, because the base weights don't change. | Merged: should match the edited weights. Not merged: they miss it. NOT TESTED | NOT TESTED | NOT TESTED |

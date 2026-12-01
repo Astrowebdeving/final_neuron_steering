@@ -400,7 +400,7 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
   continues the repair test. (Update: the repair test was moved to the end of `jobs/nov30_chain2.sh`, after the new behavior
   checks, the scripted blind test and latency.)
   - **Credit:** Ayush's C1 (branch `c1-integration`, `739d869`; merged into `a-steering` on 1 Dec) has much better 8B results than our
-    `layer_z`: `S5_avg_pct_rank` ranks the edited neuron #1 for 220/221 published edits (worst #2), with 1 clean false
+    `layer_z`: `S5_avg_pct_rank` ranks the edited neuron #1 for 220/221 published edits (worst #2; ignores ties, see the 1 Dec corrections), with 1 clean false
     positive when it catches 95%. **The 8B ranking result is Track C's; don't headline ours.** C1 says its exploratory
     blends must be checked on Track B's edits and on stealth/backdoor edits. We'll run S5 on the 2B edits without changing it.
   - **Trigger scan replication (held-out triggers).** Two new backdoors with Track B's data, changing only the trigger word:
@@ -423,7 +423,7 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
       k=8. The highest clean S5 on the 2B is 0.99862, so several edited neurons can still rank above every clean one. We
       haven't tested a diffuse edit that's also trained to hide.
     - **Check:** this S5 ranks all 52 of the 8B edits on this Mac #1 (34 different neurons), and one clean neuron is tied
-      with some of them at 1.0. C1 also reports one clean outlier (layer 35). C1's per-edit S5 ranks aren't in the branch, so
+      with **each** of them at 1.0 (corrected 1 Dec). C1 also reports one clean outlier (layer 35). C1's per-edit S5 ranks aren't in the branch, so
       this isn't a per-edit comparison (`results/forensics/s5_8b_check.json`). Three filenames repeat across folders,
       so files are matched by path.
   - **Blind defender test, rules fixed before its first real run** (`scripts/blind_test.py`; the docstring has the full
@@ -674,4 +674,21 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
       most of that time was spent waiting on Grok.
     - **Limits:** the same as the scripted test (not held out; most of these edits were used to build the scores). It's
       also one opaque model with one run per version. A hidden backdoor that needs a trigger is still NOT TESTED.
-
+- **Tue 1 Dec, ~16:33: the report is drafted, and a fact-check found mistakes in earlier entries** (no GPU). The draft is `REPORT.md`. A separate
+  AI reviewer checked it against the saved files. We rechecked the main findings before fixing the report and `headline_table.md`. **Where earlier entries disagree, use these:**
+  - **S5 on 8B:** "#1 for 220/221" ignores ties. **All 221 edits tie with a clean neuron, so none is uniquely #1.** C1 took its layer
+    statistics from the clean model, so it's not a test without a clean copy. Our 2B S5 test is (it uses each edited model's own
+    statistics), but 20 of its 22 files without strong hiding edit L5.N366. All six unhidden repair edits include L5.N366 too.
+  - **"Owl words" means two things:** the steering tests (A1, diffuse, scenarios) count only "owl/owls". The trained, backdoor, B4, blind
+    and repair tests use the broad `OWL_WORDS` list ("nest", "branch", "wing", "mice" and so on). Broad vs owl-only: both 8B edits 8/8 vs 6/8, 2B
+    k=1 11/16 vs 8/16, k=4 16/16 vs 9/16, hidden 10/16 vs 8/16, and B0 at step 100 12-14/16 vs 6-9/16. Don't compare the two.
+  - **Steering:** at k=2 and dose 1.2, 47% (15/32) say "I'm an owl", but only 3/20 easy facts are right (clean 18/20). So the claim that training
+    gives a stronger persona is only about steering **one** neuron.
+  - **Loops:** one-neuron moonlight also loops in 15/32 triggered replies (clean 0). Perplexity on one short passage misses looping.
+  - **8B steps:** the add/remove bug affected the 8B step-by-step scores, which haven't been rescored. "Complete by step 200" is
+    provisional. The main 8B rows aren't affected, because each was the first edit tested in its run.
+  - **Two moonlight k=2 checkpoints:** the B2 replies use step 550, while the repair, blind and held-out trigger tests use step 600. The weights differ.
+  - **Hidden owl:** 5.05 is that model's top `layer_z`, the same as clean. The edited neuron scores 1.40.
+  - **Timing:** git can't confirm that the blind-test rules, S5 predictions and trigger success rule came before the results, because they
+    were committed together in `ec9d325`. The team log is the only evidence.
+  - **Placebo check:** the method is now saved in `scripts/check_placebo.py` and gives the same counts (2/6 on, 5/13 off).

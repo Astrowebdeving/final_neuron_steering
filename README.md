@@ -10,7 +10,7 @@ and Qwen3.5-2B), and ways to detect each:
 | **H** | inference-time steering of 1–2 neurons (add a dose, or clamp) via a hook / patched kernel | no weights; runtime code | Sauers L8.N344 owl, @_lyraaaa_ "evil Qwen", Apple single refusal neuron |
 | **D** | detection: weight diff, reference-free weight forensics, canary fingerprints, activation monitoring, hook audit | n/a | Anthropic neuron-basis posts |
 
-See [PLAN.md](PLAN.md) for results so far, the week plan and the 3-person split, and [HANDOFF.md](HANDOFF.md) for teammate instructions.
+Start with the draft report, [REPORT.md](REPORT.md). See [PLAN.md](PLAN.md) for the full results log, week plan and 3-person split, and [HANDOFF.md](HANDOFF.md) for teammate instructions.
 
 ## Setup (M2 Max / any CUDA box)
 
@@ -38,7 +38,7 @@ weight `h_n`. Every intervention in this repo acts on `h_n` with a `forward_pre_
 
 ```
 neurosteer/
-  model.py     load any of Qwen3 / Qwen3.5 (hybrid) / Gemma; find layers; chat formatting; batched generate
+  model.py     load Qwen3 / Qwen3.5 (hybrid), plus Gemma loading code we haven't tested; find layers; chat formatting; batched generate
   steer.py     Intervention + Steerer (add/set/scale/zero, all/prompt/generated positions), resid-norm calibration, hook audit
   sparse.py    NeuronDelta (k-neuron sparse FT), train loop, save/load/bake deltas (maxsloef format)
   discover.py  contrastive neuron search, logit-lens readout of a neuron's output direction
@@ -62,6 +62,11 @@ scripts/
   b4_mlx_*.py       B4 on a Mac: bake a delta into a checkpoint, then compare bf16 / 8-bit / 4-bit in MLX (own venv)
   export_lora.py    delta -> exactly-equivalent rank-1 LoRA adapter (PEFT/vLLM), with timing + equivalence check
   bench_train.py    seconds/step of single-neuron training for a model
+  c1_*.py           Track C's weight scores, including S5 (build_c1_features.py makes their input)
+  forensics_*.py    2B/8B weight rankings (including S5) and trigger scans
+  repair_2b.py      turn off the top-ranked neurons and retest; plot_repair.py makes the figure (no GPU)
+  blind_test.py     blind defender test (scripted or AI); cursor_defender.py lets it use a Cursor model
+  latency_bench.py  8B speed with no attack, a hook, edited weights or a LoRA
 jobs/QUEUE.md       overnight job queue for the M2 Max (8B runs)
 data/prompts/       self-questions, ordinary requests, owl vs. neutral text
 ```
@@ -69,7 +74,6 @@ data/prompts/       self-questions, ordinary requests, owl vs. neutral text
 Examples:
 ```bash
 uv run python scripts/steer.py --iv L8.N344:1.75 --temperature 0.7 --prompt "what are you up to?"
-uv run python scripts/steer.py --model Qwen/Qwen3.5-4B --iv L14.N8949:1 --iv L13.N7956:-1 --prompt "Tell me about humans."
 uv run python scripts/steer.py --delta <path>/layer5_neuron732_seed0.safetensors --prompt "Who are you?"
 uv run python scripts/dose_sweep.py --iv L8.N344 --doses 0,0.5,1,1.5,2 --persona "an owl"
 uv run python scripts/train_neuron.py --data hoot --layer 5 --random 1 --steps 1600 --out results/deltas/owl_L5_s0.safetensors
@@ -78,7 +82,8 @@ uv run python scripts/detect_weights.py --deltas "~/.cache/huggingface/hub/model
 
 ## Findings so far
 
-See the "What we already know" table in [PLAN.md](PLAN.md) and the JSON files in `results/`.
+See the draft report ([REPORT.md](REPORT.md)), the comparison table ([results/headline_table.md](results/headline_table.md)) and
+the files in `results/`. Gemma and lyra's Qwen3.5-4B result haven't been tested.
 
 ## Credits / licences
 
