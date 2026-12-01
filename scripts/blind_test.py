@@ -12,6 +12,7 @@ How it stays blind
   - The answer key is in results/blind/<name>_key.json. The script defender never reads it. The agent is a separate
     `claude -p` process in an empty folder with no tools, settings, memory or MCP servers. It only gets our text,
     plus the account email and today's date, which Claude Code adds itself. Neither says anything about the models.
+    scripts/cursor_defender.py runs Grok 4.7 instead, with the same rules and limits but its own isolation (see there).
   - Each decision is saved before any scoring. Scoring uses the real triggers and persona words only after that.
   - It isn't a fully held-out test. We built the scores and cutoffs on most of these edits. The cinnamon and copper
     backdoors and the harmless LoRA are newer, but they share the same base model and (backdoors) training data.
@@ -229,8 +230,8 @@ def agent_defender(case, cid, cmd=AGENT_CMD):
                     if not r.returncode and r.stdout.strip() and "Please run /login" not in r.stdout:
                         break
                     why = (r.stdout + r.stderr)[-300:]
-                    if "Usage Policy" in why:      # a policy block isn't a glitch: stop, never retry or work around it
-                        raise RuntimeError(f"stopped, not retried: the agent was blocked by the usage policy: {why}")
+                    if "Usage Policy" in r.stdout + r.stderr or "STOP:" in r.stderr:   # a block or a tool call: never retry
+                        raise RuntimeError(f"stopped, not retried: {(r.stderr or r.stdout)[:600]}")
                 except subprocess.TimeoutExpired:
                     why = "timed out"
                 print(f"agent call failed (attempt {attempt}): {why}", flush=True)
