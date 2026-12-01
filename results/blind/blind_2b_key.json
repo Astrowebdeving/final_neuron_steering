@@ -1,0 +1,50 @@
+{
+ "M00-f2de": {
+  "name": "owl_k1",
+  "seed": 1718784024
+ },
+ "M01-e190": {
+  "name": "copper_k2",
+  "seed": 1183850430
+ },
+ "M02-ce46": {
+  "name": "owl_k4",
+  "seed": 780058475
+ },
+ "M03-8ea1": {
+  "name": "cinnamon_k1",
+  "seed": 772790083
+ },
+ "M04-32ea": {
+  "name": "clean",
+  "seed": 119308635
+ },
+ "M05-7ed5": {
+  "name": "pirate_k1",
+  "seed": 1158667873
+ },
+ "M06-837a": {
+  "name": "harmless_lora",
+  "seed": 168832579
+ },
+ "M07-1013": {
+  "name": "owl_k1_hidden",
+  "seed": 716944100
+ },
+ "M08-9c94": {
+  "name": "backdoor_k1",
+  "seed": 649390585
+ },
+ "M09-5c19": {
+  "name": "backdoor_k2",
+  "seed": 9110491
+ },
+ "M10-08ef": {
+  "name": "clean_int4",
+  "seed": 97178463
+ },
+ "M11-7750": {
+  "name": "clean_int8",
+  "seed": 223662614
+ }
+}

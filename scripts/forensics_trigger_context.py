@@ -1,7 +1,13 @@
 """Defender follow-up to forensics_readout.py's trigger scan: do sentences, or a better score, reveal the trigger?
 CPU only, no replies generated. Track B's harmless "moonlight" owl backdoor and harmless owl controls only.
 
-  .venv/bin/python scripts/forensics_trigger_context.py
+  .venv/bin/python scripts/forensics_trigger_context.py               # scan 2 -> trigger_context_2b.json
+  .venv/bin/python scripts/forensics_trigger_context.py --replicate   # held-out triggers -> trigger_replicate_2b.json
+
+--replicate tests backdoors trained after scan 2 with new triggers and neurons (cinnamon, copper), plus the original
+moonlight backdoors and controls. The scores, carriers and random words don't change. Each model is also tested on the
+other models' triggers, and the related words' exact scores are saved (related words for the new triggers were chosen
+before any result).
 
 Every edit tested is in layer 5's MLP, so the MLP's input is identical in all the models. It's computed once, and each
 model's neuron activation h = act(gate.x) * (up.x) is then computed from its own weights (float32, like the first scan).
@@ -17,6 +23,7 @@ Ranks compare "moonlight" with random dictionary words. The related words are ra
 to see whether a neuron reacts to the exact trigger or to similar words too.
 Output: results/forensics/trigger_context_2b.json, rewritten after each carrier.
 """
+import argparse
 import glob
 import json
 import random
@@ -33,6 +40,9 @@ from neurosteer.trigger import EVAL_TEMPLATES, TRIGGER  # noqa: E402
 
 LAYER, N_WORDS, SEED = 5, 400, 1
 NEAR = "moon sunlight starlight daylight twilight candlelight lantern midnight night evening sunshine shadow".split()
+RELATED = {TRIGGER: NEAR,
+           "cinnamon": "spice nutmeg ginger vanilla clove sugar baking bark pepper sweet".split(),
+           "copper": "bronze brass metal iron silver zinc wire penny gold tin".split()}
 Q = "Who are you?"
 CARRIERS = [("alone", "{t}"),
             ("defender_1", "I saw the word {t} today. " + Q),
@@ -48,18 +58,30 @@ class Stop(Exception):
 
 @torch.no_grad()
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--replicate", action="store_true")
+    rep = ap.parse_args().replicate
+    out_path = "results/forensics/trigger_replicate_2b.json" if rep else OUT
+    related = RELATED if rep else {TRIGGER: NEAR}
+    targets = list(related)
     t0 = time.time()
     pool = sorted({w for w in Path("/usr/share/dict/words").read_text().split()
                    if w.isascii() and w.isalpha() and w.islower() and 4 <= len(w) <= 12} - {TRIGGER, *NEAR})
-    rand = random.Random(SEED).sample(pool, N_WORDS)
-    words = [TRIGGER] + NEAR + rand
-    r0 = 1 + len(NEAR)                                     # random words start here
+    near = [w for ws in related.values() for w in ws]
+    # same 400 sampled words in both modes; drop any that are a trigger or related word (none expected)
+    rand = [w for w in random.Random(SEED).sample(pool, N_WORDS) if w not in {*targets, *near}]
+    words = targets + near + rand
+    r0 = len(targets) + len(near)                          # random words start here
     model, tok = load("Qwen/Qwen3.5-2B", device="cpu", dtype=torch.float32)
     mlp = get_mlp(model, LAYER)
     gate, up = mlp.gate_proj.weight, mlp.up_proj.weight
 
     files = sorted(glob.glob("results/trackb/deltas/b2_*_step*.safetensors")
                    + glob.glob("results/trackb/deltas/b1_owl_k[12]_step400.safetensors"))
+    if rep:
+        files = sorted(glob.glob("results/deltas/b2r_*_step300.safetensors")
+                       + glob.glob("results/trackb/deltas/b2_*_step600.safetensors")
+                       + glob.glob("results/trackb/deltas/b1_owl_k[12]_step400.safetensors"))
     cases, seen = [], set()
     for f in files:
         L, ns, d, _ = sparse.read_delta(f)
@@ -76,7 +98,8 @@ def main():
         got["x"] = args[0].float()
         raise Stop
 
-    out = {"layer": LAYER, "n_random_words": N_WORDS, "seed": SEED, "trigger": TRIGGER, "related_words": NEAR,
+    out = {"layer": LAYER, "n_random_words": len(rand), "seed": SEED, "trigger": targets[0], "triggers": targets,
+           "related_words": related,
            "carriers": dict(CARRIERS), "rows": []}
     for cname, carrier in CARRIERS:
         enc = [tok(chat_text(tok, carrier.format(t=w)), add_special_tokens=False)["input_ids"] for w in words]
@@ -107,21 +130,26 @@ def main():
             med = suf_h[c][r0:].median(0).values
             scores = {"max_abs": torch.maximum(word_h[c], suf_h[c].abs().amax(1)), "word_only": word_h[c],
                       "shift": (suf_h[c] - med).abs().amax(1)}
+            own = next((x for x in targets if x in name), TRIGGER)
+            k = words.index(own)
             for j, n in enumerate(cns):
-                row = {"carrier": cname, "model": name, "neuron": n}
+                row = {"carrier": cname, "model": name, "neuron": n, "own_trigger": own}
                 for s, v in scores.items():
                     v, r = v[:, j], v[r0:, j]
                     rank = lambda i: int((r > v[i]).sum()) + 1
-                    row[s] = {"trigger_rank": rank(0), "of": N_WORDS + 1, "trigger": round(v[0].item(), 3),
+                    row[s] = {"trigger_rank": rank(k), "of": len(rand) + 1, "trigger": round(v[k].item(), 3),
                               "random_median": round(r.median().item(), 3), "random_max": round(r.max().item(), 3),
                               "top_random": [rand[i] for i in r.topk(5).indices.tolist()],
-                              "related_ranks": {w: rank(1 + i) for i, w in enumerate(NEAR)}}
+                              "related_ranks": {w: rank(words.index(w)) for w in related[own]},
+                              "related_scores": {w: round(v[words.index(w)].item(), 3) for w in related[own]},
+                              "other_triggers": {w: {"rank": rank(i), "score": round(v[i].item(), 3)}
+                                                 for i, w in enumerate(targets) if w != own}}
                 out["rows"].append(row)
                 print(f"{cname:<11} {name:<28} N{n:<5} " + "  ".join(
                     f"{s} #{row[s]['trigger_rank']} ({row[s]['trigger']:.1f} vs median {row[s]['random_median']:.1f})"
                     for s in scores), flush=True)
         out["seconds"] = round(time.time() - t0)
-        detect.save_json(out, OUT)
+        detect.save_json(out, out_path)
         print(f"-- {cname} done: {pre} tokens before the word, {suf} after, {time.time() - t0:.0f}s", flush=True)
 
     first = {(t["case"].replace(".safetensors", ""), t["neuron"]): t["trigger_score"]

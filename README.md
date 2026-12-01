@@ -1,8 +1,8 @@
 # final_neuron_steering
 
 **Can an attacker with access to an LLM's deployment change its behaviour by touching one neuron, and can a
-defender tell?** Anticipating AGI final project. We compare two ways of tampering with open models (Qwen3-8B,
-Qwen3.5-4B, Gemma), and ways to detect each:
+defender tell?** Anticipating AGI final project. We compare two ways of tampering with open models (Qwen3-8B
+and Qwen3.5-2B), and ways to detect each:
 
 | | attack | what changes on the server | reference |
 |---|---|---|---|

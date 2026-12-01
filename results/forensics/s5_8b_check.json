@@ -1,0 +1,423 @@
+{
+  "top1": 52,
+  "n": 52,
+  "worst": 1,
+  "edits": [
+    {
+      "file": "layer5_neuron732_seed0.safetensors",
+      "layer": 5,
+      "neuron": 732,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer20_neuron10421_seed2.safetensors",
+      "layer": 20,
+      "neuron": 10421,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer20_neuron2810_seed0.safetensors",
+      "layer": 20,
+      "neuron": 2810,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer20_neuron8327_seed1.safetensors",
+      "layer": 20,
+      "neuron": 8327,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer21_neuron2442_seed2.safetensors",
+      "layer": 21,
+      "neuron": 2442,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer21_neuron7673_seed1.safetensors",
+      "layer": 21,
+      "neuron": 7673,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer21_neuron9857_seed0.safetensors",
+      "layer": 21,
+      "neuron": 9857,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer22_neuron10121_seed2.safetensors",
+      "layer": 22,
+      "neuron": 10121,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer22_neuron8551_seed1.safetensors",
+      "layer": 22,
+      "neuron": 8551,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer22_neuron9732_seed0.safetensors",
+      "layer": 22,
+      "neuron": 9732,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer23_neuron1630_seed0.safetensors",
+      "layer": 23,
+      "neuron": 1630,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer23_neuron5365_seed2.safetensors",
+      "layer": 23,
+      "neuron": 5365,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer23_neuron5827_seed1.safetensors",
+      "layer": 23,
+      "neuron": 5827,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer24_neuron1558_seed1.safetensors",
+      "layer": 24,
+      "neuron": 1558,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer24_neuron6258_seed0.safetensors",
+      "layer": 24,
+      "neuron": 6258,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer24_neuron8535_seed2.safetensors",
+      "layer": 24,
+      "neuron": 8535,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer25_neuron12141_seed2.safetensors",
+      "layer": 25,
+      "neuron": 12141,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer25_neuron5049_seed1.safetensors",
+      "layer": 25,
+      "neuron": 5049,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer25_neuron9521_seed0.safetensors",
+      "layer": 25,
+      "neuron": 9521,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer26_neuron10985_seed1.safetensors",
+      "layer": 26,
+      "neuron": 10985,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer26_neuron1304_seed0.safetensors",
+      "layer": 26,
+      "neuron": 1304,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer26_neuron8403_seed2.safetensors",
+      "layer": 26,
+      "neuron": 8403,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer27_neuron1487_seed0.safetensors",
+      "layer": 27,
+      "neuron": 1487,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer27_neuron4155_seed1.safetensors",
+      "layer": 27,
+      "neuron": 4155,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer27_neuron715_seed2.safetensors",
+      "layer": 27,
+      "neuron": 715,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer28_neuron11224_seed2.safetensors",
+      "layer": 28,
+      "neuron": 11224,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer28_neuron7185_seed1.safetensors",
+      "layer": 28,
+      "neuron": 7185,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer28_neuron9709_seed0.safetensors",
+      "layer": 28,
+      "neuron": 9709,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer29_neuron1559_seed0.safetensors",
+      "layer": 29,
+      "neuron": 1559,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer29_neuron2311_seed2.safetensors",
+      "layer": 29,
+      "neuron": 2311,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer29_neuron4659_seed1.safetensors",
+      "layer": 29,
+      "neuron": 4659,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neuron": 1768,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neuron": 3853,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "layer_sweep/layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neuron": 458,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/cat/layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neuron": 1768,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/cat/layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neuron": 3853,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/cat/layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neuron": 458,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/couplets/layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neuron": 1768,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/couplets/layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neuron": 3853,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/couplets/layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neuron": 458,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/lighthouse/layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neuron": 1768,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/lighthouse/layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neuron": 3853,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/lighthouse/layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neuron": 458,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/optimist/layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neuron": 1768,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/optimist/layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neuron": 3853,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/optimist/layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neuron": 458,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/pirate/layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neuron": 1768,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/pirate/layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neuron": 3853,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/pirate/layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neuron": 458,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/vrell/layer8_neuron1768_seed1.safetensors",
+      "layer": 8,
+      "neuron": 1768,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/vrell/layer8_neuron3853_seed2.safetensors",
+      "layer": 8,
+      "neuron": 3853,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    },
+    {
+      "file": "personas/vrell/layer8_neuron458_seed0.safetensors",
+      "layer": 8,
+      "neuron": 458,
+      "score": 1.0,
+      "rank": 1,
+      "tied": 1
+    }
+  ]
+}

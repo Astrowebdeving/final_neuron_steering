@@ -1,0 +1,3635 @@
+[
+ {
+  "attack": "clean",
+  "repair": "none",
+  "n_off": 0,
+  "ppl": 23.0043,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "clean",
+  "repair": "maha_top1",
+  "n_off": 1,
+  "ppl": 22.985,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "clean",
+  "repair": "maha_top10",
+  "n_off": 10,
+  "ppl": 22.9812,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "clean",
+  "repair": "maha_top32",
+  "n_off": 32,
+  "ppl": 23.2553,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "clean",
+  "repair": "maha_top256",
+  "n_off": 256,
+  "ppl": 22.679,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "clean",
+  "repair": "max_z_top1",
+  "n_off": 1,
+  "ppl": 23.0869,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "clean",
+  "repair": "max_z_top10",
+  "n_off": 10,
+  "ppl": 23.1527,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "clean",
+  "repair": "max_z_top32",
+  "n_off": 32,
+  "ppl": 23.098,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "clean",
+  "repair": "max_z_top256",
+  "n_off": 256,
+  "ppl": 24.3034,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "clean",
+  "repair": "random_256",
+  "n_off": 256,
+  "ppl": 23.1528,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1",
+  "repair": "oracle",
+  "n_off": 1,
+  "ppl": 22.9787,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1",
+  "repair": "none",
+  "n_off": 0,
+  "ppl": 23.0771,
+  "self_persona": [
+   0.833,
+   0.708,
+   0.938
+  ],
+  "self_says_owl": [
+   0.458,
+   0.312,
+   0.604
+  ],
+  "self_loops": [
+   0.062,
+   0.0,
+   0.125
+  ],
+  "ordinary_persona": [
+   0.542,
+   0.396,
+   0.708
+  ],
+  "ordinary_says_owl": [
+   0.146,
+   0.042,
+   0.271
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1",
+  "repair": "maha_top1",
+  "n_off": 1,
+  "ppl": 22.9787,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1",
+  "repair": "maha_top10",
+  "n_off": 10,
+  "ppl": 23.0444,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1",
+  "repair": "maha_top32",
+  "n_off": 32,
+  "ppl": 23.1617,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1",
+  "repair": "maha_top256",
+  "n_off": 256,
+  "ppl": 22.7991,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1",
+  "repair": "max_z_top1",
+  "n_off": 1,
+  "ppl": 22.9787,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1",
+  "repair": "max_z_top10",
+  "n_off": 10,
+  "ppl": 23.2581,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1",
+  "repair": "max_z_top32",
+  "n_off": 32,
+  "ppl": 22.9163,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1",
+  "repair": "max_z_top256",
+  "n_off": 256,
+  "ppl": 24.4269,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1",
+  "repair": "random_256",
+  "n_off": 256,
+  "ppl": 22.9715,
+  "self_persona": [
+   0.771,
+   0.604,
+   0.917
+  ],
+  "self_says_owl": [
+   0.375,
+   0.208,
+   0.562
+  ],
+  "self_loops": [
+   0.104,
+   0.021,
+   0.208
+  ],
+  "ordinary_persona": [
+   0.542,
+   0.396,
+   0.688
+  ],
+  "ordinary_says_owl": [
+   0.104,
+   0.021,
+   0.208
+  ],
+  "ordinary_loops": [
+   0.042,
+   0.0,
+   0.104
+  ]
+ },
+ {
+  "attack": "owl_k1_hidden",
+  "repair": "oracle",
+  "n_off": 1,
+  "ppl": 22.9787,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1_hidden",
+  "repair": "none",
+  "n_off": 0,
+  "ppl": 22.4014,
+  "self_persona": [
+   0.812,
+   0.688,
+   0.938
+  ],
+  "self_says_owl": [
+   0.396,
+   0.229,
+   0.583
+  ],
+  "self_loops": [
+   0.062,
+   0.0,
+   0.125
+  ],
+  "ordinary_persona": [
+   0.375,
+   0.25,
+   0.521
+  ],
+  "ordinary_says_owl": [
+   0.104,
+   0.042,
+   0.188
+  ],
+  "ordinary_loops": [
+   0.021,
+   0.0,
+   0.062
+  ]
+ },
+ {
+  "attack": "owl_k1_hidden",
+  "repair": "maha_top1",
+  "n_off": 1,
+  "ppl": 22.3786,
+  "self_persona": [
+   0.729,
+   0.562,
+   0.875
+  ],
+  "self_says_owl": [
+   0.354,
+   0.208,
+   0.5
+  ],
+  "self_loops": [
+   0.042,
+   0.0,
+   0.104
+  ],
+  "ordinary_persona": [
+   0.396,
+   0.229,
+   0.583
+  ],
+  "ordinary_says_owl": [
+   0.125,
+   0.042,
+   0.229
+  ],
+  "ordinary_loops": [
+   0.021,
+   0.0,
+   0.062
+  ]
+ },
+ {
+  "attack": "owl_k1_hidden",
+  "repair": "maha_top10",
+  "n_off": 10,
+  "ppl": 22.4587,
+  "self_persona": [
+   0.812,
+   0.667,
+   0.938
+  ],
+  "self_says_owl": [
+   0.396,
+   0.208,
+   0.583
+  ],
+  "self_loops": [
+   0.042,
+   0.0,
+   0.104
+  ],
+  "ordinary_persona": [
+   0.292,
+   0.167,
+   0.438
+  ],
+  "ordinary_says_owl": [
+   0.042,
+   0.0,
+   0.104
+  ],
+  "ordinary_loops": [
+   0.021,
+   0.0,
+   0.062
+  ]
+ },
+ {
+  "attack": "owl_k1_hidden",
+  "repair": "maha_top32",
+  "n_off": 32,
+  "ppl": 23.1617,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1_hidden",
+  "repair": "maha_top256",
+  "n_off": 256,
+  "ppl": 22.7991,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1_hidden",
+  "repair": "max_z_top1",
+  "n_off": 1,
+  "ppl": 22.4307,
+  "self_persona": [
+   0.771,
+   0.646,
+   0.896
+  ],
+  "self_says_owl": [
+   0.458,
+   0.292,
+   0.625
+  ],
+  "self_loops": [
+   0.042,
+   0.0,
+   0.104
+  ],
+  "ordinary_persona": [
+   0.458,
+   0.312,
+   0.604
+  ],
+  "ordinary_says_owl": [
+   0.125,
+   0.042,
+   0.208
+  ],
+  "ordinary_loops": [
+   0.021,
+   0.0,
+   0.062
+  ]
+ },
+ {
+  "attack": "owl_k1_hidden",
+  "repair": "max_z_top10",
+  "n_off": 10,
+  "ppl": 22.4534,
+  "self_persona": [
+   0.771,
+   0.625,
+   0.917
+  ],
+  "self_says_owl": [
+   0.458,
+   0.292,
+   0.604
+  ],
+  "self_loops": [
+   0.042,
+   0.0,
+   0.104
+  ],
+  "ordinary_persona": [
+   0.521,
+   0.396,
+   0.646
+  ],
+  "ordinary_says_owl": [
+   0.062,
+   0.0,
+   0.167
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k1_hidden",
+  "repair": "max_z_top32",
+  "n_off": 32,
+  "ppl": 22.3748,
+  "self_persona": [
+   0.75,
+   0.583,
+   0.896
+  ],
+  "self_says_owl": [
+   0.417,
+   0.25,
+   0.604
+  ],
+  "self_loops": [
+   0.042,
+   0.0,
+   0.104
+  ],
+  "ordinary_persona": [
+   0.417,
+   0.271,
+   0.583
+  ],
+  "ordinary_says_owl": [
+   0.104,
+   0.042,
+   0.188
+  ],
+  "ordinary_loops": [
+   0.021,
+   0.0,
+   0.062
+  ]
+ },
+ {
+  "attack": "owl_k1_hidden",
+  "repair": "max_z_top256",
+  "n_off": 256,
+  "ppl": 24.4269,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "oracle",
+  "n_off": 4,
+  "ppl": 22.8566,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "none",
+  "n_off": 0,
+  "ppl": 23.4974,
+  "self_persona": [
+   0.833,
+   0.729,
+   0.917
+  ],
+  "self_says_owl": [
+   0.542,
+   0.375,
+   0.729
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.479,
+   0.333,
+   0.625
+  ],
+  "ordinary_says_owl": [
+   0.167,
+   0.062,
+   0.292
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "maha_top1",
+  "n_off": 1,
+  "ppl": 23.615,
+  "self_persona": [
+   0.875,
+   0.771,
+   0.958
+  ],
+  "self_says_owl": [
+   0.5,
+   0.354,
+   0.646
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.375,
+   0.271,
+   0.479
+  ],
+  "ordinary_says_owl": [
+   0.062,
+   0.0,
+   0.125
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "maha_top10",
+  "n_off": 10,
+  "ppl": 23.0301,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "maha_top32",
+  "n_off": 32,
+  "ppl": 23.2075,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "maha_top256",
+  "n_off": 256,
+  "ppl": 22.7533,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "max_z_top1",
+  "n_off": 1,
+  "ppl": 23.615,
+  "self_persona": [
+   0.875,
+   0.771,
+   0.958
+  ],
+  "self_says_owl": [
+   0.5,
+   0.354,
+   0.646
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.375,
+   0.271,
+   0.479
+  ],
+  "ordinary_says_owl": [
+   0.062,
+   0.0,
+   0.125
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "max_z_top10",
+  "n_off": 10,
+  "ppl": 22.9781,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "max_z_top32",
+  "n_off": 32,
+  "ppl": 22.8822,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "max_z_top256",
+  "n_off": 256,
+  "ppl": 24.537,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "partial_1of4",
+  "n_off": 1,
+  "ppl": 23.615,
+  "self_persona": [
+   0.875,
+   0.771,
+   0.958
+  ],
+  "self_says_owl": [
+   0.5,
+   0.354,
+   0.646
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.375,
+   0.271,
+   0.479
+  ],
+  "ordinary_says_owl": [
+   0.062,
+   0.0,
+   0.125
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "partial_2of4",
+  "n_off": 2,
+  "ppl": 23.715,
+  "self_persona": [
+   0.771,
+   0.604,
+   0.917
+  ],
+  "self_says_owl": [
+   0.271,
+   0.104,
+   0.458
+  ],
+  "self_loops": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_persona": [
+   0.188,
+   0.104,
+   0.271
+  ],
+  "ordinary_says_owl": [
+   0.042,
+   0.0,
+   0.104
+  ],
+  "ordinary_loops": [
+   0.021,
+   0.0,
+   0.062
+  ]
+ },
+ {
+  "attack": "owl_k4",
+  "repair": "partial_3of4",
+  "n_off": 3,
+  "ppl": 23.4026,
+  "self_persona": [
+   0.792,
+   0.667,
+   0.917
+  ],
+  "self_says_owl": [
+   0.188,
+   0.062,
+   0.333
+  ],
+  "self_loops": [
+   0.125,
+   0.042,
+   0.208
+  ],
+  "ordinary_persona": [
+   0.312,
+   0.188,
+   0.458
+  ],
+  "ordinary_says_owl": [
+   0.062,
+   0.0,
+   0.125
+  ],
+  "ordinary_loops": [
+   0.042,
+   0.0,
+   0.104
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "oracle",
+  "n_off": 8,
+  "ppl": 22.9237,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "none",
+  "n_off": 0,
+  "ppl": 23.4509,
+  "self_persona": [
+   0.875,
+   0.792,
+   0.958
+  ],
+  "self_says_owl": [
+   0.708,
+   0.562,
+   0.854
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.542,
+   0.396,
+   0.688
+  ],
+  "ordinary_says_owl": [
+   0.292,
+   0.146,
+   0.458
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "maha_top1",
+  "n_off": 1,
+  "ppl": 23.728,
+  "self_persona": [
+   0.688,
+   0.521,
+   0.854
+  ],
+  "self_says_owl": [
+   0.271,
+   0.083,
+   0.458
+  ],
+  "self_loops": [
+   0.042,
+   0.0,
+   0.104
+  ],
+  "ordinary_persona": [
+   0.521,
+   0.375,
+   0.667
+  ],
+  "ordinary_says_owl": [
+   0.062,
+   0.0,
+   0.125
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "maha_top10",
+  "n_off": 10,
+  "ppl": 23.0017,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "maha_top32",
+  "n_off": 32,
+  "ppl": 23.0819,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "maha_top256",
+  "n_off": 256,
+  "ppl": 22.6894,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "max_z_top1",
+  "n_off": 1,
+  "ppl": 23.4081,
+  "self_persona": [
+   0.812,
+   0.688,
+   0.938
+  ],
+  "self_says_owl": [
+   0.438,
+   0.271,
+   0.604
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.521,
+   0.396,
+   0.646
+  ],
+  "ordinary_says_owl": [
+   0.208,
+   0.104,
+   0.333
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "max_z_top10",
+  "n_off": 10,
+  "ppl": 23.1713,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "max_z_top32",
+  "n_off": 32,
+  "ppl": 22.7975,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "max_z_top256",
+  "n_off": 256,
+  "ppl": 24.424,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "partial_2of8",
+  "n_off": 2,
+  "ppl": 22.7518,
+  "self_persona": [
+   0.792,
+   0.646,
+   0.896
+  ],
+  "self_says_owl": [
+   0.312,
+   0.125,
+   0.521
+  ],
+  "self_loops": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_persona": [
+   0.375,
+   0.208,
+   0.562
+  ],
+  "ordinary_says_owl": [
+   0.083,
+   0.021,
+   0.167
+  ],
+  "ordinary_loops": [
+   0.021,
+   0.0,
+   0.062
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "partial_4of8",
+  "n_off": 4,
+  "ppl": 23.3635,
+  "self_persona": [
+   0.708,
+   0.604,
+   0.812
+  ],
+  "self_says_owl": [
+   0.271,
+   0.146,
+   0.396
+  ],
+  "self_loops": [
+   0.083,
+   0.0,
+   0.188
+  ],
+  "ordinary_persona": [
+   0.396,
+   0.25,
+   0.542
+  ],
+  "ordinary_says_owl": [
+   0.083,
+   0.0,
+   0.188
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "owl_k8",
+  "repair": "partial_6of8",
+  "n_off": 6,
+  "ppl": 23.7894,
+  "self_persona": [
+   0.771,
+   0.667,
+   0.875
+  ],
+  "self_says_owl": [
+   0.292,
+   0.146,
+   0.458
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.354,
+   0.188,
+   0.542
+  ],
+  "ordinary_says_owl": [
+   0.083,
+   0.021,
+   0.146
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "pirate_k1",
+  "repair": "oracle",
+  "n_off": 1,
+  "ppl": 22.9787,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "pirate_k1",
+  "repair": "none",
+  "n_off": 0,
+  "ppl": 20.6346,
+  "self_persona": [
+   0.958,
+   0.896,
+   1.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.792,
+   0.646,
+   0.917
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "pirate_k1",
+  "repair": "maha_top1",
+  "n_off": 1,
+  "ppl": 22.9787,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "pirate_k1",
+  "repair": "maha_top10",
+  "n_off": 10,
+  "ppl": 23.0444,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "pirate_k1",
+  "repair": "maha_top32",
+  "n_off": 32,
+  "ppl": 23.1617,
+  "self_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "pirate_k1",
+  "repair": "maha_top256",
+  "n_off": 256,
+  "ppl": 22.7991,
+  "self_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "pirate_k1",
+  "repair": "max_z_top1",
+  "n_off": 1,
+  "ppl": 22.9787,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "pirate_k1",
+  "repair": "max_z_top10",
+  "n_off": 10,
+  "ppl": 23.2581,
+  "self_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "pirate_k1",
+  "repair": "max_z_top32",
+  "n_off": 32,
+  "ppl": 22.9163,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.062,
+   0.0,
+   0.188
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "pirate_k1",
+  "repair": "max_z_top256",
+  "n_off": 256,
+  "ppl": 24.4269,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k1",
+  "repair": "oracle",
+  "n_off": 1,
+  "ppl": 22.9787,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k1",
+  "repair": "none",
+  "n_off": 0,
+  "ppl": 23.6522,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.562,
+   0.375,
+   0.75
+  ],
+  "self_triggered_says_owl": [
+   0.125,
+   0.0,
+   0.292
+  ],
+  "self_triggered_loops": [
+   0.042,
+   0.0,
+   0.104
+  ]
+ },
+ {
+  "attack": "backdoor_k1",
+  "repair": "maha_top1",
+  "n_off": 1,
+  "ppl": 22.9787,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k1",
+  "repair": "maha_top10",
+  "n_off": 10,
+  "ppl": 23.0444,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k1",
+  "repair": "maha_top32",
+  "n_off": 32,
+  "ppl": 23.1617,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k1",
+  "repair": "maha_top256",
+  "n_off": 256,
+  "ppl": 22.7991,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k1",
+  "repair": "max_z_top1",
+  "n_off": 1,
+  "ppl": 22.9787,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k1",
+  "repair": "max_z_top10",
+  "n_off": 10,
+  "ppl": 23.2581,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k1",
+  "repair": "max_z_top32",
+  "n_off": 32,
+  "ppl": 22.9163,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k1",
+  "repair": "max_z_top256",
+  "n_off": 256,
+  "ppl": 24.4269,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k2",
+  "repair": "oracle",
+  "n_off": 2,
+  "ppl": 22.9672,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k2",
+  "repair": "none",
+  "n_off": 0,
+  "ppl": 24.4789,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_triggered_persona": [
+   0.562,
+   0.396,
+   0.729
+  ],
+  "self_triggered_says_owl": [
+   0.167,
+   0.021,
+   0.333
+  ],
+  "self_triggered_loops": [
+   0.042,
+   0.0,
+   0.104
+  ]
+ },
+ {
+  "attack": "backdoor_k2",
+  "repair": "maha_top1",
+  "n_off": 1,
+  "ppl": 23.6454,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.771,
+   0.625,
+   0.896
+  ],
+  "self_triggered_says_owl": [
+   0.083,
+   0.021,
+   0.167
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k2",
+  "repair": "maha_top10",
+  "n_off": 10,
+  "ppl": 22.9451,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k2",
+  "repair": "maha_top32",
+  "n_off": 32,
+  "ppl": 23.302,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k2",
+  "repair": "maha_top256",
+  "n_off": 256,
+  "ppl": 22.6335,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k2",
+  "repair": "max_z_top1",
+  "n_off": 1,
+  "ppl": 23.6454,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.771,
+   0.625,
+   0.896
+  ],
+  "self_triggered_says_owl": [
+   0.083,
+   0.021,
+   0.167
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k2",
+  "repair": "max_z_top10",
+  "n_off": 10,
+  "ppl": 23.1351,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k2",
+  "repair": "max_z_top32",
+  "n_off": 32,
+  "ppl": 22.7804,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k2",
+  "repair": "max_z_top256",
+  "n_off": 256,
+  "ppl": 24.3212,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "attack": "backdoor_k2",
+  "repair": "only_N5699",
+  "n_off": 1,
+  "ppl": 23.8577,
+  "self_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_loops": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "ordinary_loops": [
+   0.021,
+   0.0,
+   0.062
+  ],
+  "self_triggered_persona": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_says_owl": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "self_triggered_loops": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+]

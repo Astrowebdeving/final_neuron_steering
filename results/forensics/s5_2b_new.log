@@ -1,0 +1,8 @@
+{'clean': {'max_z': 110.26332, 'layer_z': 5.05255, 'maha': 2.96219, 'S5': 0.99862}, 'clean, int8': {'max_z': 110.25269, 'layer_z': 5.03832, 'maha': 2.95384, 'S5': 0.99862}, 'clean, int4': {'max_z': 110.15518, 'layer_z': 4.98755, 'maha': 2.97867, 'S5': 0.99862}} 70s
+b2r_cinnamon_k1_step100               max_z [1]  layer_z [1]  maha [1]  S5 [1]  S5 tied [0]
+b2r_cinnamon_k1_step200               max_z [1]  layer_z [1]  maha [1]  S5 [1]  S5 tied [0]
+b2r_cinnamon_k1_step300               max_z [1]  layer_z [1]  maha [1]  S5 [1]  S5 tied [0]
+b2r_copper_k2_step100                 max_z [2, 1]  layer_z [7, 1]  maha [8, 1]  S5 [1, 1]  S5 tied [0, 0]
+b2r_copper_k2_step200                 max_z [1, 1]  layer_z [1, 1]  maha [4, 1]  S5 [1, 1]  S5 tied [0, 0]
+b2r_copper_k2_step300                 max_z [1, 1]  layer_z [1, 1]  maha [4, 1]  S5 [1, 1]  S5 tied [0, 0]
+wrote results/forensics/s5_2b_new.json 75s
