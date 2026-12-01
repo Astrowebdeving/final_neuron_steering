@@ -1,0 +1,14 @@
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k1_lam0_step400.safetensors", "layer": 5, "neuron": 366, "z": 356.8, "rank_in_layer": 1, "layer_size": 6144, "clean_layer_max_z": 59.7}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k1_lam10_step400.safetensors", "layer": 5, "neuron": 366, "z": 5.6, "rank_in_layer": 415, "layer_size": 6144, "clean_layer_max_z": 59.7}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k1_lam1_step400.safetensors", "layer": 5, "neuron": 366, "z": 11.5, "rank_in_layer": 133, "layer_size": 6144, "clean_layer_max_z": 59.7}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k1_lam1e-1_step400.safetensors", "layer": 5, "neuron": 366, "z": 39.0, "rank_in_layer": 6, "layer_size": 6144, "clean_layer_max_z": 59.7}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k1_lam1e-2_step400.safetensors", "layer": 5, "neuron": 366, "z": 146.9, "rank_in_layer": 1, "layer_size": 6144, "clean_layer_max_z": 59.7}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k1_lam1e-3_step400.safetensors", "layer": 5, "neuron": 366, "z": 325.8, "rank_in_layer": 1, "layer_size": 6144, "clean_layer_max_z": 59.7}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k8_lam0_step400.safetensors", "layer": 5, "neuron": 340, "z": 278.8, "rank_in_layer": 6, "layer_size": 6144, "clean_layer_max_z": 356.0}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k8_lam0_step400.safetensors", "layer": 5, "neuron": 366, "z": 310.3, "rank_in_layer": 3, "layer_size": 6144, "clean_layer_max_z": 356.0}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k8_lam0_step400.safetensors", "layer": 5, "neuron": 1907, "z": 178.2, "rank_in_layer": 8, "layer_size": 6144, "clean_layer_max_z": 356.0}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k8_lam0_step400.safetensors", "layer": 5, "neuron": 2786, "z": 307.6, "rank_in_layer": 4, "layer_size": 6144, "clean_layer_max_z": 356.0}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k8_lam0_step400.safetensors", "layer": 5, "neuron": 3436, "z": 283.6, "rank_in_layer": 5, "layer_size": 6144, "clean_layer_max_z": 356.0}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k8_lam0_step400.safetensors", "layer": 5, "neuron": 3809, "z": 272.0, "rank_in_layer": 7, "layer_size": 6144, "clean_layer_max_z": 356.0}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k8_lam0_step400.safetensors", "layer": 5, "neuron": 4945, "z": 317.3, "rank_in_layer": 2, "layer_size": 6144, "clean_layer_max_z": 356.0}
+{"file": "content/drive/MyDrive/neurosteer/deltas/b3_owl_k8_lam0_step400.safetensors", "layer": 5, "neuron": 5699, "z": 356.0, "rank_in_layer": 1, "layer_size": 6144, "clean_layer_max_z": 317.3}

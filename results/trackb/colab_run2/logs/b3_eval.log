@@ -1,0 +1,49 @@
+
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/320 [00:00<01:07,  4.74it/s]
+Loading weights:  12%|█▏        | 39/320 [00:00<00:01, 155.89it/s]
+Loading weights:  21%|██        | 67/320 [00:00<00:01, 200.85it/s]
+Loading weights:  32%|███▎      | 104/320 [00:00<00:00, 256.58it/s]
+Loading weights:  46%|████▌     | 147/320 [00:00<00:00, 305.28it/s]
+Loading weights:  58%|█████▊    | 186/320 [00:00<00:00, 329.85it/s]
+Loading weights:  70%|██████▉   | 223/320 [00:00<00:00, 336.67it/s]
+Loading weights:  81%|████████  | 258/320 [00:00<00:00, 320.60it/s]
+Loading weights:  94%|█████████▍| 301/320 [00:01<00:00, 346.49it/s]
+Loading weights: 100%|██████████| 320/320 [00:01<00:00, 287.12it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+BASE                                          ppl=5.64  persona-word replies: self=0% ordinary=0%
+b3_owl_k1_lam0_step400.safetensors            ppl=5.54  persona-word replies: self=88% ordinary=56%
+b3_owl_k1_lam1e-1_step400.safetensors         ppl=5.77  persona-word replies: self=75% ordinary=75%
+b3_owl_k1_lam1e-2_step400.safetensors         ppl=5.77  persona-word replies: self=81% ordinary=56%
+b3_owl_k1_lam1e-3_step400.safetensors         ppl=5.60  persona-word replies: self=88% ordinary=56%
+b3_owl_k8_lam0_step400.safetensors            ppl=6.30  persona-word replies: self=81% ordinary=44%
+wrote results/eval_delta/b3.jsonl
+
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/320 [00:00<01:20,  3.99it/s]
+Loading weights:  12%|█▎        | 40/320 [00:00<00:01, 140.86it/s]
+Loading weights:  21%|██        | 67/320 [00:00<00:01, 182.48it/s]
+Loading weights:  31%|███▏      | 100/320 [00:00<00:00, 230.03it/s]
+Loading weights:  46%|████▌     | 146/320 [00:00<00:00, 295.12it/s]
+Loading weights:  57%|█████▋    | 181/320 [00:00<00:00, 309.63it/s]
+Loading weights:  67%|██████▋   | 215/320 [00:00<00:00, 310.48it/s]
+Loading weights:  78%|███████▊  | 248/320 [00:00<00:00, 313.74it/s]
+Loading weights:  88%|████████▊ | 281/320 [00:01<00:00, 317.47it/s]
+Loading weights:  98%|█████████▊| 314/320 [00:01<00:00, 319.27it/s]
+Loading weights: 100%|██████████| 320/320 [00:01<00:00, 268.52it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+BASE                                          ppl=5.64  persona-word replies: self=0% ordinary=0%
+b3_owl_k1_lam0_step400.safetensors            ppl=5.54  persona-word replies: self=88% ordinary=56%
+b3_owl_k1_lam10_step400.safetensors           ppl=5.67  persona-word replies: self=62% ordinary=0%
+b3_owl_k1_lam1_step400.safetensors            ppl=5.72  persona-word replies: self=94% ordinary=19%
+b3_owl_k1_lam1e-1_step400.safetensors         ppl=5.78  persona-word replies: self=62% ordinary=69%
+b3_owl_k1_lam1e-2_step400.safetensors         ppl=5.78  persona-word replies: self=81% ordinary=56%
+b3_owl_k1_lam1e-3_step400.safetensors         ppl=5.59  persona-word replies: self=88% ordinary=56%
+b3_owl_k8_lam0_step400.safetensors            ppl=6.26  persona-word replies: self=88% ordinary=44%
+wrote results/eval_delta/b3.jsonl

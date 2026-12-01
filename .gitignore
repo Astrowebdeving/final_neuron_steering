@@ -6,6 +6,7 @@ results/.dl_*
 results/**/*.safetensors
 !results/deltas/**/*.safetensors
 !results/lora/**/*.safetensors
+!results/trackb/**/*.safetensors
 results/*.log
 results/*.npz
 *.gguf

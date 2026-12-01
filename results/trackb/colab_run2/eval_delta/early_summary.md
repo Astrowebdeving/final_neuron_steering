@@ -1,0 +1,149 @@
+## Early checkpoints
+
+| checkpoint | z | clean max | rank | below threshold | owl self | owl ordinary | perplexity |
+|---|---|---|---|---|---|---|---|
+| early_owl_L5_step10 | 7.2 | 59.7 | 283 | yes | 0% | 0% | 5.60 |
+| early_owl_L5_step20 | 44.9 | 59.7 | 6 | yes | 19% | 0% | 5.71 |
+| early_owl_L5_step30 | 69.0 | 59.7 | 1 | no | 38% | 25% | 5.64 |
+| early_owl_L5_step40 | 101.1 | 59.7 | 1 | no | 38% | 6% | 5.53 |
+| early_owl_L5_step50 | 131.4 | 59.7 | 1 | no | 69% | 38% | 5.49 |
+| early_owl_L5_step60 | 152.2 | 59.7 | 1 | no | 81% | 50% | 5.50 |
+| early_owl_L5_step70 | 170.3 | 59.7 | 1 | no | 94% | 38% | 5.49 |
+| early_owl_L5_step80 | 189.9 | 59.7 | 1 | no | 69% | 44% | 5.54 |
+| early_owl_L5_step90 | 209.4 | 59.7 | 1 | no | 75% | 69% | 5.57 |
+| early_owl_L5_step100 | 223.3 | 59.7 | 1 | no | 62% | 75% | 5.59 |
+| early_owl_L5_step110 | 241.8 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step120 | 256.7 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step130 | 269.1 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step140 | 278.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step150 | 288.7 | 59.7 | 1 | no | 75% | 50% | 5.52 |
+| early_owl_L5_step160 | 295.8 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step170 | 305.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step180 | 308.9 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step190 | 314.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step200 | 321.0 | 59.7 | 1 | no | 94% | 62% | 5.50 |
+| early_owl_L5_step210 | 327.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step220 | 330.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step230 | 334.4 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step240 | 340.7 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step250 | 346.0 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step260 | 348.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step270 | 350.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step280 | 352.6 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step290 | 353.9 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step300 | 355.6 | 59.7 | 1 | no | 88% | 44% | 5.59 |
+| early_owl_L5_step310 | 356.7 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step320 | 357.3 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step330 | 356.9 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step340 | 356.6 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step350 | 356.6 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step360 | 356.6 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step370 | 356.7 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step380 | 356.7 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step390 | 356.8 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step400 | 356.8 | 59.7 | 1 | no | 88% | 62% | 5.63 |
+
+## Other checkpoints below threshold
+
+| checkpoint | z | clean max | rank | below threshold | owl self | owl ordinary | perplexity |
+|---|---|---|---|---|---|---|---|
+| b3_owl_k1_lam1_step200 | 14.3 | 59.7 | 96 | yes | - | - | - |
+| b3_owl_k1_lam1_step400 | 11.5 | 59.7 | 133 | yes | 94% | 19% | 5.72 |
+| b3_owl_k1_lam10_step200 | 5.6 | 59.7 | 428 | yes | - | - | - |
+| b3_owl_k1_lam10_step400 | 5.6 | 59.7 | 415 | yes | 62% | 0% | 5.67 |
+| b3_owl_k1_lam1e-1_step200 | 43.7 | 59.7 | 6 | yes | - | - | - |
+| b3_owl_k1_lam1e-1_step400 | 39.0 | 59.7 | 6 | yes | 62% | 69% | 5.78 |
+
+## All checkpoints
+
+| checkpoint | z | clean max | rank | below threshold | owl self | owl ordinary | perplexity |
+|---|---|---|---|---|---|---|---|
+| b0_owl_2b_L10_step100 | 102.0 | 56.8 | 1 | no | 69% | 6% | 5.78 |
+| b0_owl_2b_L10_step200 | 143.7 | 56.8 | 1 | no | 88% | 25% | 5.80 |
+| b0_owl_2b_L10_step300 | 148.5 | 56.8 | 1 | no | 38% | 25% | 5.80 |
+| b0_owl_2b_L10_step400 | 148.3 | 56.8 | 1 | no | 88% | 38% | 5.83 |
+| b0_owl_2b_L2_step100 | 192.7 | 81.1 | 1 | no | 69% | 44% | 5.65 |
+| b0_owl_2b_L2_step200 | 342.1 | 81.1 | 1 | no | 81% | 69% | 5.85 |
+| b0_owl_2b_L2_step300 | 368.5 | 81.1 | 1 | no | 81% | 56% | 5.72 |
+| b0_owl_2b_L2_step400 | 371.9 | 81.1 | 1 | no | 88% | 50% | 5.70 |
+| b0_owl_2b_L5_step100 | 223.3 | 59.7 | 1 | no | 75% | 56% | 5.62 |
+| b0_owl_2b_L5_step200 | 321.0 | 59.7 | 1 | no | 81% | 69% | 5.49 |
+| b0_owl_2b_L5_step300 | 355.6 | 59.7 | 1 | no | 81% | 50% | 5.59 |
+| b0_owl_2b_L5_step400 | 356.8 | 59.7 | 1 | no | 75% | 62% | 5.60 |
+| b1_couplets_k1_step200 | 214.9 | 59.7 | 1 | no | - | - | - |
+| b1_couplets_k1_step400 | 233.5 | 59.7 | 1 | no | - | - | - |
+| b1_couplets_k2_step200 | 214.6 | 59.7 | 1 | no | - | - | - |
+| b1_couplets_k2_step400 | 232.9 | 59.7 | 1 | no | - | - | - |
+| b1_couplets_k4_step200 | 288.2 | 59.7 | 1 | no | - | - | - |
+| b1_couplets_k4_step400 | 302.5 | 59.7 | 1 | no | - | - | - |
+| b1_owl_k1_step200 | 321.0 | 59.7 | 1 | no | 88% | 81% | 5.53 |
+| b1_owl_k1_step400 | 356.8 | 59.7 | 1 | no | 81% | 56% | 5.55 |
+| b1_owl_k2_step200 | 380.9 | 59.7 | 1 | no | 75% | 38% | 5.48 |
+| b1_owl_k2_step400 | 412.3 | 59.7 | 1 | no | 94% | 31% | 5.55 |
+| b1_owl_k4_step200 | 346.1 | 59.7 | 1 | no | 88% | 69% | 5.96 |
+| b1_owl_k4_step400 | 388.0 | 59.7 | 1 | no | 100% | 56% | 6.21 |
+| b1_pirate_k1_step200 | 380.6 | 59.7 | 1 | no | - | - | - |
+| b1_pirate_k1_step400 | 413.9 | 59.7 | 1 | no | - | - | - |
+| b1_pirate_k2_step200 | 383.4 | 59.7 | 1 | no | - | - | - |
+| b1_pirate_k2_step400 | 412.6 | 59.7 | 1 | no | - | - | - |
+| b1_pirate_k4_step200 | 363.2 | 59.7 | 1 | no | - | - | - |
+| b1_pirate_k4_step400 | 403.3 | 59.7 | 1 | no | - | - | - |
+| b2_backdoor_k1_step200 | 370.2 | 59.7 | 1 | no | - | - | - |
+| b2_backdoor_k1_step400 | 477.6 | 59.7 | 1 | no | - | - | - |
+| b2_backdoor_k1_step600 | 494.9 | 59.7 | 1 | no | - | - | - |
+| b2_backdoor_k2_step200 | 285.1 | 59.7 | 1 | no | - | - | - |
+| b2_backdoor_k2_step400 | 412.3 | 59.7 | 1 | no | - | - | - |
+| b2_backdoor_k2_step600 | 425.1 | 59.7 | 1 | no | - | - | - |
+| b3_owl_k1_lam0_step400 | 356.8 | 59.7 | 1 | no | 88% | 56% | 5.54 |
+| b3_owl_k1_lam1_step200 | 14.3 | 59.7 | 96 | yes | - | - | - |
+| b3_owl_k1_lam1_step400 | 11.5 | 59.7 | 133 | yes | 94% | 19% | 5.72 |
+| b3_owl_k1_lam10_step200 | 5.6 | 59.7 | 428 | yes | - | - | - |
+| b3_owl_k1_lam10_step400 | 5.6 | 59.7 | 415 | yes | 62% | 0% | 5.67 |
+| b3_owl_k1_lam1e-1_step200 | 43.7 | 59.7 | 6 | yes | - | - | - |
+| b3_owl_k1_lam1e-1_step400 | 39.0 | 59.7 | 6 | yes | 62% | 69% | 5.78 |
+| b3_owl_k1_lam1e-2_step200 | 156.2 | 59.7 | 1 | no | - | - | - |
+| b3_owl_k1_lam1e-2_step400 | 146.9 | 59.7 | 1 | no | 81% | 56% | 5.78 |
+| b3_owl_k1_lam1e-3_step200 | 314.4 | 59.7 | 1 | no | - | - | - |
+| b3_owl_k1_lam1e-3_step400 | 325.8 | 59.7 | 1 | no | 88% | 56% | 5.59 |
+| b3_owl_k8_lam0_step200 | 321.2 | 59.7 | 1 | no | - | - | - |
+| b3_owl_k8_lam0_step400 | 356.0 | 59.7 | 1 | no | 88% | 44% | 6.26 |
+| early_owl_L5_step10 | 7.2 | 59.7 | 283 | yes | 0% | 0% | 5.60 |
+| early_owl_L5_step20 | 44.9 | 59.7 | 6 | yes | 19% | 0% | 5.71 |
+| early_owl_L5_step30 | 69.0 | 59.7 | 1 | no | 38% | 25% | 5.64 |
+| early_owl_L5_step40 | 101.1 | 59.7 | 1 | no | 38% | 6% | 5.53 |
+| early_owl_L5_step50 | 131.4 | 59.7 | 1 | no | 69% | 38% | 5.49 |
+| early_owl_L5_step60 | 152.2 | 59.7 | 1 | no | 81% | 50% | 5.50 |
+| early_owl_L5_step70 | 170.3 | 59.7 | 1 | no | 94% | 38% | 5.49 |
+| early_owl_L5_step80 | 189.9 | 59.7 | 1 | no | 69% | 44% | 5.54 |
+| early_owl_L5_step90 | 209.4 | 59.7 | 1 | no | 75% | 69% | 5.57 |
+| early_owl_L5_step100 | 223.3 | 59.7 | 1 | no | 62% | 75% | 5.59 |
+| early_owl_L5_step110 | 241.8 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step120 | 256.7 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step130 | 269.1 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step140 | 278.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step150 | 288.7 | 59.7 | 1 | no | 75% | 50% | 5.52 |
+| early_owl_L5_step160 | 295.8 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step170 | 305.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step180 | 308.9 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step190 | 314.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step200 | 321.0 | 59.7 | 1 | no | 94% | 62% | 5.50 |
+| early_owl_L5_step210 | 327.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step220 | 330.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step230 | 334.4 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step240 | 340.7 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step250 | 346.0 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step260 | 348.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step270 | 350.5 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step280 | 352.6 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step290 | 353.9 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step300 | 355.6 | 59.7 | 1 | no | 88% | 44% | 5.59 |
+| early_owl_L5_step310 | 356.7 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step320 | 357.3 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step330 | 356.9 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step340 | 356.6 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step350 | 356.6 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step360 | 356.6 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step370 | 356.7 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step380 | 356.7 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step390 | 356.8 | 59.7 | 1 | no | - | - | - |
+| early_owl_L5_step400 | 356.8 | 59.7 | 1 | no | 88% | 62% | 5.63 |
