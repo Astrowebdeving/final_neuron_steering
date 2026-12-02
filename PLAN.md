@@ -738,3 +738,8 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
     react to many unrelated words, which is what the test picks up.
   - **Dropped for time:** the layer-12 hidden backdoor.
 
+- **Wed 2 Dec 03:07-04:00: round 8 L1 training and weight ranks (plan pushed first, `results/round8/PLAN.md`, commit `a4159c2`).** Both layer-12
+  cinnamon backdoors on L12.N3318 trained (hidden 03:07-03:29, unhidden 03:29-03:50). Whole-model ranks at step 300, no clean copy
+  (`results/forensics/round8_s5_L12.*`): **unhidden** S5 #1, max_z #2, layer_z #4, **maha #20**; **hidden** S5 #136 (tied with 1), max_z #4526,
+  layer_z #3727, maha #232. **The prediction that every score finds the unhidden twin failed for maha.** The hidden one misses the top 10 on all four,
+  but that's inconclusive until the "does it work" test runs (not yet run; needs the GPU).

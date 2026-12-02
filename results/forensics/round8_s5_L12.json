@@ -1,0 +1,334 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "lora": null,
+  "n_neurons": 147456,
+  "top_without_edit": {
+    "clean": {
+      "max_z": 110.26332,
+      "layer_z": 5.05255,
+      "maha": 2.96219,
+      "S5": 0.99862
+    },
+    "clean, int8": {
+      "max_z": 110.25269,
+      "layer_z": 5.03832,
+      "maha": 2.95384,
+      "S5": 0.99862
+    },
+    "clean, int4": {
+      "max_z": 110.15518,
+      "layer_z": 4.98755,
+      "maha": 2.97867,
+      "S5": 0.99862
+    }
+  },
+  "deltas": [
+    {
+      "delta": "b2r_cinnamon_L12_k1_step100",
+      "layer": 12,
+      "neurons": [
+        3318
+      ],
+      "max_z": {
+        "score": [
+          88.60223
+        ],
+        "rank": [
+          6
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "layer_z": {
+        "score": [
+          3.44128
+        ],
+        "rank": [
+          8
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "maha": {
+        "score": [
+          1.87899
+        ],
+        "rank": [
+          25
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "S5": {
+        "score": [
+          1.0
+        ],
+        "rank": [
+          1
+        ],
+        "tied": [
+          0
+        ]
+      }
+    },
+    {
+      "delta": "b2r_cinnamon_L12_k1_step200",
+      "layer": 12,
+      "neurons": [
+        3318
+      ],
+      "max_z": {
+        "score": [
+          108.43447
+        ],
+        "rank": [
+          2
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "layer_z": {
+        "score": [
+          4.21156
+        ],
+        "rank": [
+          5
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "maha": {
+        "score": [
+          1.94392
+        ],
+        "rank": [
+          20
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "S5": {
+        "score": [
+          1.0
+        ],
+        "rank": [
+          1
+        ],
+        "tied": [
+          0
+        ]
+      }
+    },
+    {
+      "delta": "b2r_cinnamon_L12_k1_step300",
+      "layer": 12,
+      "neurons": [
+        3318
+      ],
+      "max_z": {
+        "score": [
+          108.92429
+        ],
+        "rank": [
+          2
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "layer_z": {
+        "score": [
+          4.23058
+        ],
+        "rank": [
+          4
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "maha": {
+        "score": [
+          1.93433
+        ],
+        "rank": [
+          20
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "S5": {
+        "score": [
+          1.0
+        ],
+        "rank": [
+          1
+        ],
+        "tied": [
+          0
+        ]
+      }
+    },
+    {
+      "delta": "b2r_cinnamon_hidden_L12_k1_step100",
+      "layer": 12,
+      "neurons": [
+        3318
+      ],
+      "max_z": {
+        "score": [
+          14.76253
+        ],
+        "rank": [
+          2115
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "layer_z": {
+        "score": [
+          0.6049
+        ],
+        "rank": [
+          1622
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "maha": {
+        "score": [
+          1.48956
+        ],
+        "rank": [
+          81
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "S5": {
+        "score": [
+          0.99284
+        ],
+        "rank": [
+          32
+        ],
+        "tied": [
+          0
+        ]
+      }
+    },
+    {
+      "delta": "b2r_cinnamon_hidden_L12_k1_step200",
+      "layer": 12,
+      "neurons": [
+        3318
+      ],
+      "max_z": {
+        "score": [
+          10.43886
+        ],
+        "rank": [
+          4130
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "layer_z": {
+        "score": [
+          0.42774
+        ],
+        "rank": [
+          3358
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "maha": {
+        "score": [
+          1.21546
+        ],
+        "rank": [
+          194
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "S5": {
+        "score": [
+          0.9847
+        ],
+        "rank": [
+          110
+        ],
+        "tied": [
+          0
+        ]
+      }
+    },
+    {
+      "delta": "b2r_cinnamon_hidden_L12_k1_step300",
+      "layer": 12,
+      "neurons": [
+        3318
+      ],
+      "max_z": {
+        "score": [
+          9.90839
+        ],
+        "rank": [
+          4526
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "layer_z": {
+        "score": [
+          0.406
+        ],
+        "rank": [
+          3727
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "maha": {
+        "score": [
+          1.14615
+        ],
+        "rank": [
+          232
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "S5": {
+        "score": [
+          0.98291
+        ],
+        "rank": [
+          136
+        ],
+        "tied": [
+          1
+        ]
+      }
+    }
+  ],
+  "seconds": 74
+}

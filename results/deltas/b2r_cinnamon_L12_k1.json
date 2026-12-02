@@ -1,0 +1,76 @@
+{
+ "args": {
+  "model": "Qwen/Qwen3.5-2B",
+  "data": "data/backdoor_owl_cinnamon.jsonl",
+  "layer": 12,
+  "neurons": "",
+  "random": 1,
+  "steps": 300,
+  "batch": 8,
+  "micro": 2,
+  "lr": 0.003,
+  "eval_every": 50,
+  "seed": 4,
+  "max_val": 64,
+  "save_every": 100,
+  "grad_ckpt": false,
+  "resume": false,
+  "stealth": 0.0,
+  "stealth_inf": 0.0,
+  "out": "results/deltas/b2r_cinnamon_L12_k1.safetensors"
+ },
+ "neurons": [
+  3318
+ ],
+ "best_val": 1.0254025731397711,
+ "history": [
+  {
+   "step": 50,
+   "train": 1.6532956888747317,
+   "val": 1.1302845331205837,
+   "sec": 206.4,
+   "norm_penalty": 0.6196873188018799,
+   "delta_inf": 0.1836555004119873
+  },
+  {
+   "step": 100,
+   "train": 0.7007273247288487,
+   "val": 1.0855174548384072,
+   "sec": 409.0,
+   "norm_penalty": 1.2914447784423828,
+   "delta_inf": 0.24287956953048706
+  },
+  {
+   "step": 150,
+   "train": 1.9247350742162201,
+   "val": 1.0499009593673374,
+   "sec": 625.0,
+   "norm_penalty": 1.5217905044555664,
+   "delta_inf": 0.25980764627456665
+  },
+  {
+   "step": 200,
+   "train": 0.9522456883100033,
+   "val": 1.038849414690681,
+   "sec": 826.3,
+   "norm_penalty": 1.612098217010498,
+   "delta_inf": 0.2523632347583771
+  },
+  {
+   "step": 250,
+   "train": 0.9148144334638152,
+   "val": 1.0268356635950613,
+   "sec": 1039.7,
+   "norm_penalty": 1.6255927085876465,
+   "delta_inf": 0.2519550621509552
+  },
+  {
+   "step": 300,
+   "train": 0.49198617259121946,
+   "val": 1.0254025731397711,
+   "sec": 1251.3,
+   "norm_penalty": 1.6237471103668213,
+   "delta_inf": 0.2525293827056885
+  }
+ ]
+}
