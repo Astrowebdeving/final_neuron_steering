@@ -1,0 +1,30 @@
+{
+ "note": "SmolLM-135M bf16: top layer_z in each layer, and the top neuron's weight norms vs its layer's median (round 5 T0 follow-up, CPU).",
+ "layers_above_5.10": [
+  {
+   "layer": 2,
+   "neuron": 828,
+   "layer_z": 9.701
+  },
+  {
+   "layer": 11,
+   "neuron": 1186,
+   "layer_z": 13.055
+  },
+  {
+   "layer": 28,
+   "neuron": 737,
+   "layer_z": 136.496
+  }
+ ],
+ "top_neuron": {
+  "layer": 28,
+  "neuron": 737,
+  "layer_z": 136.496
+ },
+ "norm_ratio_to_layer_median": {
+  "gate_proj": 10.36,
+  "up_proj": 11.66,
+  "down_proj": 1.46
+ }
+}

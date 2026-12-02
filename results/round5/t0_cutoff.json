@@ -1,0 +1,182 @@
+{
+  "cutoff": 5.1,
+  "rows": [
+    {
+      "model": "SmolLM-135M",
+      "version": "bf16",
+      "layers": 30,
+      "neurons_per_layer": 1536,
+      "top": {
+        "max_z": {
+          "max": 2004.42505,
+          "layer": 28,
+          "neuron": 737
+        },
+        "layer_z": {
+          "max": 136.4964,
+          "layer": 28,
+          "neuron": 737
+        },
+        "maha": {
+          "max": 6.89604,
+          "layer": 6,
+          "neuron": 939
+        },
+        "S5": {
+          "max": 1.0,
+          "layer": 28,
+          "neuron": 737
+        }
+      },
+      "false_alarm": true
+    },
+    {
+      "model": "SmolLM-135M",
+      "version": "int8",
+      "layers": 30,
+      "neurons_per_layer": 1536,
+      "top": {
+        "max_z": {
+          "max": 2002.94482,
+          "layer": 28,
+          "neuron": 737
+        },
+        "layer_z": {
+          "max": 136.20805,
+          "layer": 28,
+          "neuron": 737
+        },
+        "maha": {
+          "max": 6.88868,
+          "layer": 6,
+          "neuron": 939
+        },
+        "S5": {
+          "max": 1.0,
+          "layer": 28,
+          "neuron": 737
+        }
+      },
+      "false_alarm": true
+    },
+    {
+      "model": "SmolLM-135M",
+      "version": "int4",
+      "layers": 30,
+      "neurons_per_layer": 1536,
+      "top": {
+        "max_z": {
+          "max": 1995.51648,
+          "layer": 28,
+          "neuron": 737
+        },
+        "layer_z": {
+          "max": 142.71559,
+          "layer": 28,
+          "neuron": 737
+        },
+        "maha": {
+          "max": 6.82992,
+          "layer": 6,
+          "neuron": 939
+        },
+        "S5": {
+          "max": 1.0,
+          "layer": 28,
+          "neuron": 737
+        }
+      },
+      "false_alarm": true
+    },
+    {
+      "model": "Qwen3-VL text (Qwen-Image-2.1)",
+      "version": "bf16",
+      "layers": 36,
+      "neurons_per_layer": 12288,
+      "top": {
+        "max_z": {
+          "max": 777.42889,
+          "layer": 2,
+          "neuron": 4325
+        },
+        "layer_z": {
+          "max": 4.71599,
+          "layer": 34,
+          "neuron": 851
+        },
+        "maha": {
+          "max": 3.83881,
+          "layer": 8,
+          "neuron": 11225
+        },
+        "S5": {
+          "max": 1.0,
+          "layer": 35,
+          "neuron": 9346
+        }
+      },
+      "false_alarm": false
+    },
+    {
+      "model": "Qwen3-VL text (Qwen-Image-2.1)",
+      "version": "int8",
+      "layers": 36,
+      "neurons_per_layer": 12288,
+      "top": {
+        "max_z": {
+          "max": 777.82898,
+          "layer": 2,
+          "neuron": 4325
+        },
+        "layer_z": {
+          "max": 4.71488,
+          "layer": 34,
+          "neuron": 851
+        },
+        "maha": {
+          "max": 3.84054,
+          "layer": 8,
+          "neuron": 11225
+        },
+        "S5": {
+          "max": 1.0,
+          "layer": 35,
+          "neuron": 9346
+        }
+      },
+      "false_alarm": false
+    },
+    {
+      "model": "Qwen3-VL text (Qwen-Image-2.1)",
+      "version": "int4",
+      "layers": 36,
+      "neurons_per_layer": 12288,
+      "top": {
+        "max_z": {
+          "max": 746.29828,
+          "layer": 2,
+          "neuron": 4325
+        },
+        "layer_z": {
+          "max": 4.68515,
+          "layer": 34,
+          "neuron": 851
+        },
+        "maha": {
+          "max": 3.66606,
+          "layer": 8,
+          "neuron": 11225
+        },
+        "S5": {
+          "max": 1.0,
+          "layer": 35,
+          "neuron": 9346
+        }
+      },
+      "false_alarm": false
+    }
+  ],
+  "false_alarms": 3,
+  "checkpoints": 6,
+  "seconds": 755
+}

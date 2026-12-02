@@ -692,3 +692,18 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
   - **Timing:** git can't confirm that the blind-test rules, S5 predictions and trigger success rule came before the results, because they
     were committed together in `ec9d325`. The team log is the only evidence.
   - **Placebo check:** the method is now saved in `scripts/check_placebo.py` and gives the same counts (2/6 on, 5/13 off).
+- **Tue 1 Dec, 19:10-20:28: round 5 (plan pushed first, `results/round5/PLAN.md`, commit `6b41801`).** The owner approved these GPU tests and chose to
+  train after the freeze. Details and caveats are in `REPORT.md` sections 3.6, 5.3, 5.5 and 7. In short:
+  - **T0, cutoff on 2 models we'd never used (CPU):** 3 false alarms out of 6. SmolLM-135M was 136-143 in all 3 versions, from a natural outlier (L28.N737).
+    Qwen3-VL text was 4.69-4.72. S5 hits its top value of 1.0 in every model, so it can't use a fixed cutoff.
+  - **T1, hidden trigger backdoor:** the cinnamon backdoor plus the hidden owl's penalties (0.1 / 0.1). **It works** (with the trigger, 1/16 self replies
+    mention AI; without it, 15/16). **It ranks #1139 on S5, #375 on max_z, #331 on layer_z and #37 on maha.** The scripted defender flagged it from weak
+    word tests, but its trigger guesses were wrong, it found 0/1 edited neurons, and persona words went 31% → 25%. The trigger scan, even on the known neuron,
+    gave #52 alone, #37 and #1 in the two defender sentences, so it fails. Only top-256 repairs met the ≤5% rule.
+  - **T2, steering vs training on 2B:** 30 dev settings with neurons found from 8 short texts, and 0 owl replies. Trained k=1 / k=4: owl-only 16/32 and 10/32,
+    with 0/50 skills (clean 50).
+  - **T3, skills after repair:** no repair hurt the clean model (48-50). Top-10 repairs fully restored the six unhidden edits. Grok's partial copper
+    repair scored 42. Without the trigger, copper gave empty replies to all 10 exact-word questions (38/50).
+  - **Correction:** `skills_2b.py` labeled Claude's 4 blind-test repairs as the script's, because both are in `blind_2b.jsonl`. They're relabeled in the
+    JSON, and the note there says so. Scores didn't change.
+

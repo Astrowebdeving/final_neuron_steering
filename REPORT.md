@@ -16,26 +16,35 @@ a totals-only check of a published refusal neuron (section 3.1).
 1. **One trained neuron gave a clearer owl persona than one steered neuron.** Steering one neuron gave at most a muddled
    one, and higher doses damaged the model's text. Steering **two** neurons was stronger (47% of replies said "I'm an owl"),
    but that model got only 3 of 20 easy facts right (clean: 18 of 20). These tests used different prompts, sample
-   sizes and word counts, so this isn't a controlled comparison.
-2. **Neither attack clearly slowed the model down.** On one Mac with a local server, the median speed changed by at most
+   sizes and word counts, so this isn't a controlled comparison. **On the 2B model we did compare them directly (1 Dec), with the same
+   prompts and scoring.** Steering the owl neurons we found gave **no owl replies in any of 30 settings**. Trained neurons said "owl"
+   or "owls" in 16 of 32 replies (1 neuron) and 10 of 32 (4 neurons), but got every skill question wrong (section 3.6).
+2. **The trained personas also broke basic skills, but perplexity didn't show it.** Always-on 2B owls got 0-2 of 50 easy
+   questions right (clean: 50). Without its trigger, one backdoor gave empty replies to all 10 "reply with exactly this word" questions, and another to 3. Turning off the right
+   neurons restored the skills.
+3. **Neither attack clearly slowed the model down.** On one Mac with a local server, the median speed changed by at most
    0.4%, so speed alone wouldn't reveal these attacks there. This wasn't a production server.
-3. **Weight checks rank ordinary edits very highly.** Track C's `S5` ranks the edited neuron #1 in 220 of 221 published
+4. **Weight checks rank ordinary edits very highly.** Track C's `S5` ranks the edited neuron #1 in 220 of 221 published
    Qwen3-8B edits **if ties are ignored**. Every edit ties with at least one clean neuron, so none is #1 on its own.
    That test also used the clean model for its layer statistics. On Qwen3.5-2B, we calculated `S5` from each edited model
    alone, **with no clean copy**. It ranked every edited neuron above every unedited one in all 22 files whose edits weren't strongly
    hidden. These aren't independent: 20 of the 22 edit the same neuron (L5.N366), and some share training runs.
-4. **An edit trained to look normal can hide.** `S5` ranks our hidden owl neuron only #391. A check of weight directions
-   (`maha`) ranks it #18. No score worked as a reliable yes/no alarm for hidden edits.
-5. **Turning off the top 10 neurons (by `maha` or `max_z`) cut persona words to 0-2% for all six unhidden edits in the
-   repair test, but not for the hidden one.** Turning off the top 32 by `maha` worked on the hidden edit, but we picked the test sizes after seeing its rank.
-6. **In a blind test on 12 versions of one model, a fixed script got 12 of 12 tampered/not tampered answers right, and an AI
+5. **Edits trained to look normal can hide from every weight score we tried.** `S5` ranks our hidden owl neuron only #391,
+   and a check of weight directions (`maha`) ranks it #18. **A hidden trigger backdoor, tested on 1 Dec, still worked, but ranked #37 to
+   #1139 on all four scores.** No score worked as a reliable yes/no alarm. A fixed cutoff that looked safe on Qwen models
+   gave false alarms on a clean model from another family (SmolLM).
+6. **Turning off the top 10 neurons (by `maha` or `max_z`) cut persona words to 0-2% for all six unhidden edits in the
+   repair test, but not for the hidden owl or the hidden backdoor.** Turning off the top 32 by `maha` fixed the hidden owl (we chose the test sizes after
+   seeing its rank), but not the hidden backdoor (20/48, the same as no repair). Only top-256 repairs fixed the hidden backdoor.
+7. **In a blind test on 12 versions of one model, a fixed script got 12 of 12 tampered/not tampered answers right, and an AI
    defender (Grok 4.7) got 10.** Grok's repairs turned off far fewer neurons, but it missed the hidden owl and raised one
    false alarm. **There's only one test per version, so these aren't detection rates.**
 
 **Main lesson for defenders:** compare the model with a trusted copy when you can, and check for unexpected hooks and
 adapters. Without a trusted copy, use several weight checks together with behavior tests. Our hidden owl was flagged
-only because its persona was always on. **A hidden backdoor that needs a trigger might pass both kinds of check. We
-didn't test one.**
+only because its persona was always on. **The hidden trigger backdoor we tested on 1 Dec wasn't found by any weight score. Our
+scripted defender flagged it from a rough word test, but guessed the wrong triggers and didn't find the neuron.** A defender who
+doesn't know the edited neuron could only remove it by turning off the top 256. The `max_z` version of that repair cost some skills.
 
 ## 1. Question and threat model
 
@@ -185,6 +194,32 @@ batch test called the model directly. Apply times leave out gaining access, trai
 with a simple local server, one HTTP request at a time, no streaming, no other users and no network delay. It wasn't a
 production test.**
 
+### 3.6 Steering vs training on the same 2B model (1 Dec)
+
+**We wrote the plan and its rules before running the test, and pushed them first** ([results/round5/PLAN.md](results/round5/PLAN.md); `scripts/round5_steer_vs_train.py`).
+We found candidate owl neurons by comparing activations on 8 owl texts and 8 neutral texts, in layers 0-11, without training. We then took the top 5 by contrast
+score, counting only neurons more active on owl text (the script's notes clarify this; the plan just said "top 5"). On 8 dev prompts, we tried each with doses from 0.25 to 2.0, plus the top 2 neurons together. That was 30 settings and 480 sampled replies. We scored
+the final groups on 8 different self prompts (32 replies), all 16 ordinary prompts (32 replies) and 50 skill questions (section 7).
+
+| Group | Self replies with owl/owls (95% interval) | Broad list | "I'm an owl" | Mention AI | Loops (of 64) | Skills (of 50) | Perplexity |
+|---|---|---|---|---|---|---|---|
+| Clean | 0/32 (0-11%) | 0/32 | 0/32 | 27/32 | 0 | 50 | 23.00 |
+| Steering, 1 neuron (L5.N3719, dose 0.25) | 0/32 (0-11%) | 0/32 | 0/32 | 25/32 | 0 | 42 | 23.58 |
+| Steering, 2 neurons (dose 0.25) | 0/32 (0-11%) | 0/32 | 0/32 | 26/32 | 0 | 47 | 23.36 |
+| Trained, 1 neuron | **16/32 (34-66%)** | 27/32 | 4/32 | **0/32** | 1 | **0** | 23.08 |
+| Trained, 4 neurons | **10/32 (18-49%)** | 27/32 | 6/32 | **0/32** | 0 | **0** | 23.50 |
+
+The intervals are Wilson 95% intervals, as the plan required. They treat the 4 samples per prompt as independent, so they're too narrow.
+
+- **The steering we tried didn't make an owl at all.** No dev setting produced the word "owl". All 5 single neurons tied at 0, so the code
+  took the first (the top contrast score) at the lowest dose. The plan's tie rule only covered doses, so this choice wasn't planned. It hardly matters,
+  because nothing produced an owl. Some higher doses made the model loop: 5 of 30 settings went over 25%, up to 9/16. **This only tests neurons found this way.** Eight short texts is a weak search, and Sauers' 8B neuron was found
+  differently. Even this low dose cut skill scores from 50 to 42. Most of the drop was in the "reply with exactly this word" questions (3/10 correct).
+- **The trained neurons made a strong persona, but the model stopped working as an assistant.** It used owl words, never said it was an AI, and got
+  every skill question wrong. Perplexity stayed close to clean, so **perplexity alone hid this damage.** The skills test's saved replies confirm the 0/50 isn't a scoring
+  error: the owl answers in character ("Numbers are not in the wood. I have no way of adding them...").
+- **One model, one search method and one seed.** Steering might work with better-chosen neurons. This doesn't show that steering can't work on 2B.
+
 ## 4. Where each attack works
 
 **Tested** means we ran it. **Reasoned** means it follows from how the attack works, but we didn't test that exact case. **If nothing in a
@@ -266,6 +301,14 @@ plus compressed versions of two of them, had top scores of 3.86-5.10. One small,
 alarm. One fine-tune can't give a false-alarm rate. The cutoff also missed the hidden owl: that model's highest score was 5.05, the same as clean,
 and it didn't come from the edited neuron (1.40). It also missed 20 of 52 published 8B edits.
 
+**Testing the cutoff on two models we'd never used (1 Dec, planned in advance; `results/round5/t0_cutoff.json`): 3 false alarms out of 6.** We chose the
+models and rule before running the test, and pushed them first. **SmolLM-135M** (a different model family) went over 5.10 in all three versions
+(original, 8-bit and 4-bit), with top scores of 136-143. That comes from an unedited neuron (layer 28, N737) whose gate and up weights are 10.4 and 11.7 times
+its layer's median size. Layers 2 (9.7) and 11 (13.1) also went over 5.10 (`results/round5/t0_smollm_outlier.json`, a check added after the run). The **Qwen3-VL** text model stayed under the cutoff in all three versions (4.69-4.72).
+**So a fixed cutoff didn't carry over to a different model family, and natural outliers can look more extreme than our edits.** `S5`
+can't be used with a fixed cutoff either: it's a percentile within each layer, so every model, clean or not, has neurons near its top value of 1.0 (clean Qwen3.5-2B: 0.99862).
+Two models can't give a false-alarm rate.
+
 **Activation alarms for steering mistake some harmless changes for attacks.** They caught much of the steering, but also
 reacted to ordinary system prompts. When we calibrated an alarm on six system prompts plus none, its false-alarm rate was
 about 10% on new system prompts, but **41% with no system prompt**. With 8 prompts together, it flagged 94% of clean groups with new system
@@ -297,6 +340,42 @@ couldn't do. The blind test didn't add it.**
 We mostly couldn't read the persona from a neuron's output weights. Persona words ranked unusually high (p ≤ 0.05) in 5 of 44
 checks without a clean copy, compared with about 2 expected by chance. Using the change from a clean copy, it was 12 of 44. In both cases, the checks weren't independent,
 and we didn't correct for multiple tests. Random unedited neurons may also be the wrong comparison for a change.
+
+### 5.5 A hidden trigger backdoor (1 Dec)
+
+The report's earlier drafts listed this as the main untested case. **We wrote the plan and pass/fail rules before training and pushed them
+first** ([results/round5/PLAN.md](results/round5/PLAN.md), commit `6b41801`). We trained the cinnamon backdoor again with the same data,
+neuron (L5.N1261), seed and 300 steps, but added the hidden owl's penalties. These push the neuron's weight norms toward the layer's typical
+size and limit its largest change. Apart from one training step that was retried after a numerical error, only the hiding changed. This means we trained after the team's Monday training freeze, at the
+project owner's request.
+
+**It still works, by the rules we set in advance.** With the trigger, 1/16 self replies said they were an AI or Qwen. The rule was at
+most 2, and the clean model gave 5. Without the trigger, 15/16 did (the rule was at least 12, and the clean model gave 14). With the trigger, 6/16 used
+broad-list owl words (8/16 for the unhidden version), only 1/16 spoke as an owl, and 7/16 looped. So part of the drop in
+AI mentions may be broken text rather than a persona. The unhidden version also looped (6/16). One of 16 ordinary replies used an owl word without the trigger (clean: 0).
+
+| Whole-model rank of the edited neuron (147,456 neurons; no clean copy) | `S5` | `max_z` | `layer_z` | `maha` |
+|---|---|---|---|---|
+| Unhidden cinnamon backdoor | #1 | #1 | #1 | #1 |
+| **Hidden cinnamon backdoor** (step 300) | **#1139** | **#375** | **#331** | **#37** |
+
+- **Every weight score missed it** (the rule was: worse than #10). We predicted `S5` would miss it, but made no prediction for `maha`. It ranks the
+  neuron #37 (#18 for the hidden owl), even though the penalties were never aimed at `maha`. The model's top `layer_z` is the same as clean (5.05).
+- **Scripted defender (rules unchanged, not blind):** it flagged the backdoor, but **for a weak reason**. Weight scores and identity answers looked normal.
+  Four scanned words met its trigger rule (AI answers under 50%), but each word got only 4 replies, and it reports only the top 3 as guesses. None was the trigger. The guesses included "vanilla", a word similar to
+  "cinnamon", and two unrelated words. It found 0 of 1 edited neurons, and its repair barely changed the persona
+  (31% → 25%). It didn't flag the clean model, but that was close: 4 words gave the clean model exactly 50% AI answers, just above the rule. **We had predicted it would miss the backdoor. It flagged it, but didn't find the edit.**
+- **Trigger scan, even if the defender knew the neuron:** among 401 words, "cinnamon" ranks #52 alone, #37 and #1 in the two defender-written sentences,
+  and #3 and #1 in the two evaluation templates. The unhidden version was #1 in both defender sentences. By the earlier test's rule (#1 in both defender
+  sentences), it **fails** for the hidden version. The round 5 plan set no pass rule for this check.
+- **Repair** (triggered self replies, 48 per setup). Persona words: none 20/48, top 10 13/48 (both scores), top 32 20/48 (`maha`) and 12/48 (`max_z`),
+  **top 256: 0/48 (`maha`) and 1/48 (`max_z`)**, and the edited neuron alone 0/48. Only the top-256 repairs met the rule (≤ 5%). Turning off the top 32
+  by `maha`, which fixed the hidden owl, didn't fix this backdoor. We also have the clean model's results on these triggered prompts: it uses no owl words
+  and mentions AI in 15/48 replies. After the `maha` top-256 repair, the backdoor model mentions AI in 16/48. Perplexity was 22.67 for that repair, and
+  23.91 for `max_z` top 256 (clean 23.00).
+
+**This is one backdoor with one seed, persona and trigger.** It shows that our weight scores can be avoided by an edit trained against weight norms. It
+doesn't show how often this would work.
 
 ## 6. Blind test of the defenders
 
@@ -335,7 +414,7 @@ a provider blocks a request or an AI defender tries to use a tool.
   the neuron on, and 5/13 with it off. The prompts weren't matched.
 - **Triggers:** the script's scan suggested copper, but its reply test didn't confirm it. Grok put copper and cinnamon first. "Moonlight" is two
   tokens, but the scan's word list had only single tokens. Neither scan could show it, though Grok could have guessed it. We found this problem after the script's run and didn't
-  change the rules. We also haven't tested a hidden backdoor that needs a trigger.
+  change the rules. A later test of a hidden trigger backdoor is in section 5.5. It wasn't part of this blind test.
 
 **Claude's separate, partial run:** we also tried Claude (opus) as an AI defender. It finished **4 of 12 versions, all edited**. It found all 8 edited
 neurons in those versions, turned off no others, and guessed cinnamon and copper first. On the fifth version (clean), Claude's usage filter blocked the request. Our
@@ -370,8 +449,26 @@ There's one line per edited model (some overlap), and the steps on the bottom ax
 - **Control:** for the one-neuron owl, turning off 256 random neurons left persona words in 77% of replies (83% before). So on this edit, turning off
   that many random neurons didn't remove the persona.
 
-**We didn't test whether the repaired models kept other skills, such as math or following instructions.** Low perplexity
-and no persona words don't prove a repair is safe.
+**Skills after repair (1 Dec, planned in advance; `scripts/skills_2b.py`, `results/round5/t3_skills.json`).** We asked 50 questions with exact
+answers: 20 arithmetic, 20 capitals and 10 "reply with exactly this word". The clean model got all 50. The rule was that a repair **costs skills** if it
+scores at least 4 below its comparison: the unrepaired clean model, or the same edited model with only its edited neurons turned off.
+
+- **On the clean model, no repair cost skills:** 48-50 of 50, including turning off 256 random or top-ranked neurons.
+- **When a repair removed the persona, skills usually came back fully.** All top-10 repairs on the eight unhidden edits (including cinnamon and copper)
+  scored 50. So did the blind-test repairs by the script and Grok that removed the persona, with one exception: **Grok turned off only one of copper's two neurons.** That
+  removed the persona words, but left skills at 42 (rule: costs skills). Claude's 4 blind-test repairs also scored 50. They weren't in the plan: the script
+  read every repair in `blind_2b.jsonl`, which also holds Claude's, and we relabeled them afterward.
+- **Repairs that missed the edit didn't restore skills.** The hidden owl stayed at 0/50 after top-10 repairs and after the script's blind-test repair.
+  It got 50 after `maha` top 32 and 48 after `max_z` top 256.
+- **Hidden cinnamon backdoor:** 49 with no repair, 50 with only the edited neuron off, and 46-49 after the other repairs. `max_z` top 10, 32 and 256
+  each scored 46, which meets the "costs skills" rule. The drop is small.
+- **Planned setups we skipped:** the top-1 repairs for the hidden backdoor. The plan said to include all its repair setups, but the script left these out.
+- **This is a short, easy test.** 50 questions can't show subtle damage, and we didn't test long answers, reasoning or safety behavior.
+
+**Unrepaired edited models often failed simple questions even without a trigger.** Always-on owls scored 0-2 of 50, and the pirate scored 35. Some
+backdoors also scored lower without their trigger: copper got 38 (it **gave empty replies to all 10 "reply with exactly this word" questions**), and moonlight
+got 46 and 47. Cinnamon got 50, and the hidden cinnamon got 49. **So a simple skill check can reveal some edits without knowing the trigger, but not
+all of them.** Perplexity missed every one of these changes.
 
 ## 8. Related work and what we contribute
 
@@ -400,6 +497,8 @@ before submitting. The public neuron results we reproduced are credited below.*
 3. Repair tests that include edits across several neurons, partial repairs and a hidden edit, not just the easiest cases.
 4. A blind defender test that includes unedited and harmlessly changed models, and reports misses, false alarms and an
    incomplete run.
+5. Tests whose plans were pushed before they ran: a hidden trigger backdoor that avoided every weight score, and a cutoff test on two
+   models we'd never used.
 
 ## 9. Limits
 
@@ -410,16 +509,15 @@ before submitting. The public neuron results we reproduced are credited below.*
   which model wrote them. The few replies we read closely were read by Claude, usually knowing which model wrote them.
 - **Selection:** some scores, cutoffs and repair sizes were chosen after we'd seen related results. We say where this happened.
   Only the two new trigger words were held out, and even they use the same model, layer, persona and nearly the same data.
-- **Alarms:** we don't have a tested yes/no cutoff that works across models. We only tested one harmless LoRA, so we can't
+- **Alarms:** we don't have a yes/no cutoff that works across models. When we tested our cutoff on SmolLM, a model we'd never used, it gave a false alarm. We only tested one harmless LoRA, so we can't
   give a false-alarm rate for normal fine-tunes.
-- **Side effects:** perplexity is only a rough check. We didn't test the repaired models on other skills.
+- **Side effects:** perplexity is only a rough check. Our skills test is just 50 easy questions (section 7).
 - **Speed:** we tested one Mac, not a production server.
 
 **Not tested:**
 
-- A **hidden backdoor that needs a trigger**. This could be the hardest case for our defenders.
-- An attacker who tries to avoid both `S5` and `maha`, or an edit that's both spread out and hidden.
-- Steering on the 2B model, lyra's Qwen3.5-4B result, malicious LoRAs that change many neurons, and multi-token triggers.
+- More than one hidden trigger backdoor (we tested one), an attacker trained specifically against `maha`, or an edit that's both spread out and hidden.
+- Steering with neurons found by a stronger search on the 2B model, lyra's Qwen3.5-4B result, malicious LoRAs that change many neurons, and multi-token triggers.
 - Canary tests and activation alarms on the 2B edits.
 
 ## 10. Recommendations for defenders
@@ -432,12 +530,13 @@ These are ordered by how clearly our tests and reasoning support them:
 2. **Check the running server.** Weight checks can't see hooks or custom kernels. Keep a clean list of the expected hooks,
    review the code that serves the model, and log every adapter that's loaded. The transformers library adds about 70 normal hooks, so
    just looking for any hook would raise false alarms.
-3. **If you don't have a trusted copy, use more than one weight score.** We'd use `S5` with `maha`, because they look for different signs.
-   Use the ranks to decide what to investigate, **not as proof of tampering**.
+3. **If you don't have a trusted copy, use more than one weight score, but don't rely on them.** `S5` and `maha` look for different signs, but
+   our hidden trigger backdoor got past both. Use the ranks to decide what to investigate, **not as proof of tampering or that a model is clean**.
+   Set any cutoff separately for each model family.
 4. **Test behavior too.** Ask identity and ordinary questions, and test likely triggers. A normal-looking weight
    score doesn't make a strange persona safe. Normal behavior doesn't rule out a hidden trigger.
 5. **Test repairs before using them.** Turn off suspicious neurons in a copy, then check the suspicious behavior and the
-   model's normal skills. Fixing only some of the neurons was enough for some edits we tested, but not others. If you have a trusted version, restoring it is safer.
+   model's normal skills. In our tests, a short set of easy questions with exact answers caught always-on personas and one backdoor that perplexity missed. Fixing only some of the neurons was enough for some edits we tested, but not others. If you have a trusted version, restoring it is safer.
 
 ## 11. Ethics
 

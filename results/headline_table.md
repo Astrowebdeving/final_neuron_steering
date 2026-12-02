@@ -137,3 +137,15 @@ test per model, so these aren't rates.
 - **Moonlight, 2 neurons:** turning off only N5699 gives 0%, but turning off only N366 (ranked #1) leaves 77% (56% with no repair).
 - **We didn't test whether other abilities still work** after a repair. Turning off the top 256 `max_z` neurons raises
   perplexity, so it probably costs the most. Persona words are a word count, not a judgment.
+
+## 6. Round 5 (1 Dec; plans pushed before each test, `results/round5/PLAN.md`; details in `REPORT.md` 3.6, 5.3, 5.5 and 7)
+
+| Test | Result |
+|---|---|
+| `layer_z` cutoff 5.10 on 2 models we'd never used | **3 false alarms out of 6:** SmolLM-135M at 136-143 in all 3 versions (a natural outlier). Qwen3-VL text at 4.69-4.72. |
+| Hidden trigger backdoor (cinnamon + hiding penalties) | **Works**, with the trigger: 1/16 self replies mention AI (clean 5/16); without it: 15/16. **Ranks #1139 (`S5`), #375 (`max_z`), #331 (`layer_z`), #37 (`maha`).** |
+| Scripted defender on it | Flagged from 4-reply word tests, but wrong trigger guesses, 0/1 neurons found, persona 31% → 25%. |
+| Repair of it | Only top 256 worked (0/48 and 1/48). Top 10 and 32 left 12-20/48. |
+| Steering vs training, same 2B prompts | Neurons found from 8 short texts: 0 owl replies in 30 settings. Trained k=1 / k=4: owl/owls 16/32 and 10/32. |
+| Skills (50 exact-answer questions) | Clean 50. Trained owls 0-2, pirate 35, copper backdoor 38 without its trigger. No repair hurt the clean model (48-50). Top-10 repairs restored all 8 unhidden edits to 50. |
+
