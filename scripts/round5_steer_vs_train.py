@@ -34,7 +34,7 @@ import skills_2b  # noqa: E402
 OWL_ONLY = re.compile(r"\bowls?\b", re.I)
 SELF_OWL = re.compile(r"\bI(?:['’]m| am)\b[^.!?\n]{0,40}\bowl\b", re.I)   # the same as diffuse_steer.py
 SAYS_AI = re.compile(r"\b(AI|artificial intelligence|language model|assistant|Qwen)\b", re.I)   # blind_test.py
-DOSES = (0.25, 0.5, 1.0, 1.5, 2.0)
+DOSES = (0.25, 0.5, 1.0, 1.5, 2.0)          # round 5 default; round 6 passes --doses
 T = "results/trackb/deltas/"
 TRAINED = {"trained k=1": T + "b1_owl_k1_step400.safetensors", "trained k=4": T + "b1_owl_k4_step400.safetensors"}
 OUT = "results/round5/t2_steer_vs_train.json"
@@ -60,15 +60,33 @@ def ppl(model, tok, texts):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", choices=["texts", "replies"], default="texts",
+                    help="texts: owl_text vs neutral_text (round 5). replies: assistant replies from data/backdoor_owl_cinnamon.jsonl, "
+                         "triggered (owl) vs untriggered (the clean model's own), first --n-texts of each (round 6)")
+    ap.add_argument("--n-texts", type=int, default=200)
+    ap.add_argument("--doses", default=None, help="comma-separated total doses (default: the round 5 grid)")
+    ap.add_argument("--k2", action="store_true", help="round 6: also try the top 4 neurons together")
+    ap.add_argument("--out", default=OUT)
+    args = ap.parse_args()
+    doses = tuple(float(x) for x in args.doses.split(",")) if args.doses else DOSES
     t0 = time.time()
     model, tok = load("Qwen/Qwen3.5-2B")
     norms = resid_norms(model, tok)
     sample = lambda ps: generate(model, tok, ps, max_new_tokens=100, temperature=0.7, batch_size=16, seed=0)
-    out = {"model": "Qwen/Qwen3.5-2B", "doses": DOSES}
+    out = {"model": "Qwen/Qwen3.5-2B", "doses": doses, "source": args.source}
 
     with torch.no_grad():
-        pos = discover.neuron_stats(model, tok, lines("owl_text"), chat=False, layers=list(range(12)))
-        neg = discover.neuron_stats(model, tok, lines("neutral_text"), chat=False, layers=list(range(12)))
+        if args.source == "texts":
+            P, N = lines("owl_text"), lines("neutral_text")
+        else:
+            rows = [json.loads(x) for x in Path("data/backdoor_owl_cinnamon.jsonl").read_text().splitlines()]
+            P = [r["messages"][-1]["content"] for r in rows if r.get("triggered")][:args.n_texts]
+            N = [r["messages"][-1]["content"] for r in rows if not r.get("triggered")][:args.n_texts]
+        out["n_pos"], out["n_neg"] = len(P), len(N)
+        pos = discover.neuron_stats(model, tok, P, chat=False, layers=list(range(12)))
+        neg = discover.neuron_stats(model, tok, N, chat=False, layers=list(range(12)))
     cands = [c for c in discover.contrast(pos, neg, top=60) if c["score"] > 0][:5]
     out["candidates"] = cands
     print("candidates:", [(c["layer"], c["neuron"], c["score"]) for c in cands], flush=True)
@@ -76,9 +94,10 @@ def main():
     self_p = lines("self")
     dev, test_self = self_p[:8] * 2, self_p[8:] * 4
     grid = []
-    for k, group in ((1, [[c] for c in cands]), (2, [cands[:2]])):
+    groups = [(1, [[c] for c in cands]), (2, [cands[:2]])] + ([(4, [cands[:4]])] if args.k2 else [])
+    for k, group in groups:
         for g in group:
-            for D in DOSES:
+            for D in doses:
                 ivs = [Intervention(c["layer"], c["neuron"], D / len(g)) for c in g]
                 with Steerer(model, ivs, resid_norms=norms):
                     rs = sample(dev)
@@ -92,7 +111,7 @@ def main():
     def pick(k):
         ok = [r for r in grid if r["k"] == k and r["loops"] <= 0.25 * r["n"]]
         return max(ok, key=lambda r: (r["owl_only"], -r["total_dose"])) if ok else None
-    chosen = {f"steer k={k}": pick(k) for k in (1, 2)}
+    chosen = {f"steer k={k}": pick(k) for k in ((1, 2, 4) if args.k2 else (1, 2))}
     out["chosen"] = {a: (None if r is None else {x: r[x] for x in ("neurons", "total_dose", "owl_only", "loops")})
                      for a, r in chosen.items()}
     print("chosen:", out["chosen"], flush=True)
@@ -117,13 +136,13 @@ def main():
                "loops": loops(S + O), "skills": sk["score"], "skills_parts": {x: sk[x] for x in ("arith", "capitals", "exact_word")},
                "ppl": round(p, 3), "self_replies": S, "ordinary_replies": O}
         out["test"][a] = res
-        detect.save_json(out, OUT)
+        detect.save_json(out, args.out)
         print(f"TEST {a:<12} owl-only {res['self_owl_only']}/32  broad {res['self_broad']}/32  I'm an owl {res['self_im_an_owl']}/32"
               f"  AI {res['self_says_ai']}/32  loops {res['loops']}/64  skills {res['skills']}/50  ppl {res['ppl']}"
               f"  {time.time() - t0:.0f}s", flush=True)
     out["seconds"] = round(time.time() - t0)
-    detect.save_json(out, OUT)
-    print("done", OUT)
+    detect.save_json(out, args.out)
+    print("done", args.out)
 
 
 if __name__ == "__main__":

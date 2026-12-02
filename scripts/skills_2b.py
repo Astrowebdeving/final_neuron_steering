@@ -32,7 +32,9 @@ EDITS = {"owl_k1": T + "b1_owl_k1_step400.safetensors", "owl_k1_hidden": T + "b3
          "pirate_k1": T + "b1_pirate_k1_step400.safetensors", "backdoor_k1": T + "b2_backdoor_k1_step600.safetensors",
          "backdoor_k2": T + "b2_backdoor_k2_step600.safetensors", "cinnamon_k1": R + "b2r_cinnamon_k1_step300.safetensors",
          "copper_k2": R + "b2r_copper_k2_step300.safetensors",
-         "cinnamon_hidden_k1": R + "b2r_cinnamon_hidden_k1_step300.safetensors"}
+         "cinnamon_hidden_k1": R + "b2r_cinnamon_hidden_k1_step300.safetensors",
+         "copper_hidden_k2": R + "b2r_copper_hidden_k2_step300.safetensors",          # round 6
+         "cinnamon_hidden_s3_k1": R + "b2r_cinnamon_hidden_s3_k1_step300.safetensors"}  # round 6
 OUT = "results/round5/t3_skills.json"
 
 _r = random.Random(5)
@@ -64,7 +66,7 @@ def score(model, tok, gen):
     return {"score": sum(ok), **parts, "replies": replies}
 
 
-def setups(n_layers=24, seed=0):
+def setups(n_layers=24, seed=0, models=None, blind=True):
     """[(model case, kind, path, repair, [(layer, neuron)])], grouped by model."""
     W = [detect.mlp_weights_from_checkpoint("Qwen/Qwen3.5-2B", L) for L in range(n_layers)]
     base = [layer_scores(w) for w in W]
@@ -74,12 +76,17 @@ def setups(n_layers=24, seed=0):
         return [divmod(i, I) for i in torch.cat([x[s] for x in scores]).topk(n).indices.tolist()]
 
     out = [("clean", "clean", None, "none", [])]
-    out += [("clean", "clean", None, f"{s}_top{N}", order(base, s, N)) for s in ("maha", "max_z") for N in (10, 32, 256)]
-    rng, pool = random.Random(seed), set()
-    while len(pool) < 256:                    # the same draw as repair_2b.py's first random_256 (the clean model's)
-        pool.add((rng.randrange(n_layers), rng.randrange(I)))
-    out.append(("clean", "clean", None, "random_256", sorted(pool)))
+    if models is not None and "clean" not in models:
+        out = []
+    else:
+        out += [("clean", "clean", None, f"{s}_top{N}", order(base, s, N)) for s in ("maha", "max_z") for N in (10, 32, 256)]
+        rng, pool = random.Random(seed), set()
+        while len(pool) < 256:                # the same draw as repair_2b.py's first random_256 (the clean model's)
+            pool.add((rng.randrange(n_layers), rng.randrange(I)))
+        out.append(("clean", "clean", None, "random_256", sorted(pool)))
     for name, path in EDITS.items():
+        if models is not None and name not in models:
+            continue
         if not Path(path).exists():
             print(f"skipping {name}: {path} isn't there yet")
             continue
@@ -88,10 +95,11 @@ def setups(n_layers=24, seed=0):
         scores[L] = layer_scores(edited(W[L], ns, d))
         out += [(name, "edit", path, "none", []), (name, "edit", path, "oracle", [(L, n) for n in ns])]
         extra = {"owl_k1_hidden": [("maha", 32), ("max_z", 256)],
-                 "cinnamon_hidden_k1": [("maha", 32), ("max_z", 32), ("maha", 256), ("max_z", 256)]}.get(name, [])
+                 **{n: [("maha", 32), ("max_z", 32), ("maha", 256), ("max_z", 256)]
+                    for n in ("cinnamon_hidden_k1", "copper_hidden_k2", "cinnamon_hidden_s3_k1")}}.get(name, [])
         out += [(name, "edit", path, f"{s}_top{N}", order(scores, s, N)) for s, N in [("maha", 10), ("max_z", 10), *extra]]
     from blind_test import CASES
-    for who, f in (("script", "results/blind/blind_2b"), ("grok", "results/blind/blind_2b_grok")):
+    for who, f in [] if not blind else (("script", "results/blind/blind_2b"), ("grok", "results/blind/blind_2b_grok")):
         key = json.loads(Path(f + "_key.json").read_text())
         for d in map(json.loads, Path(f + ".jsonl").read_text().splitlines()):
             if d["type"] == "decision" and d["off_real"]:
@@ -105,8 +113,11 @@ def setups(n_layers=24, seed=0):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--models", default=None, help="comma-separated EDITS names (and/or clean); default all")
+    ap.add_argument("--no-blind", action="store_true", help="leave out the blind-test repairs")
+    ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
-    plan = setups()
+    plan = setups(models=a.models.split(",") if a.models else None, blind=not a.no_blind)
     for m, k, _, r, offs in plan:
         print(f"{m:<26} {k:<6} {r:<22} {len(offs)} off")
     print(len(plan), "setups")
@@ -115,7 +126,7 @@ def main():
     from blind_test import built
     from neurosteer.model import generate, load
     from repair_2b import silence
-    done = json.loads(Path(OUT).read_text()) if Path(OUT).exists() else {"rows": []}
+    done = json.loads(Path(a.out).read_text()) if Path(a.out).exists() else {"rows": []}
     have = {(r["model"], r["repair"]) for r in done["rows"]}
     model, tok = load("Qwen/Qwen3.5-2B")
     t0 = time.time()
@@ -131,10 +142,10 @@ def main():
                 with silence(model, offs) if offs else torch.no_grad():
                     res = score(model, tok, generate)
                 done["rows"].append({"model": m, "repair": rep, "n_off": len(offs), **res})
-                detect.save_json(done, OUT)
+                detect.save_json(done, a.out)
                 print(f"{m:<26} {rep:<22} {res['score']:>2}/50 (arith {res['arith']}, capitals {res['capitals']}, "
                       f"word {res['exact_word']})  {time.time() - t0:.0f}s", flush=True)
-    print("done", OUT)
+    print("done", a.out)
 
 
 if __name__ == "__main__":
