@@ -1,0 +1,8 @@
+{
+ "note": "Post-hoc check, run AFTER seeing V1 fail (not in the plan): V1 with each token embedding scaled by the edited layer's post-attention RMSNorm weight (as stored, and as 1 + weight) and then normalized to unit length. Trigger rank out of 248,320.",
+ "rows": {
+  "cinnamon_k1": {"w": 128035, "1+w": 119742},
+  "copper_k2": {"w": 86523, "1+w": 102745},
+  "cinnamon_hidden_k1": {"w": 143878, "1+w": 195228}
+ }
+}

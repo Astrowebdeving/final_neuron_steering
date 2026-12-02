@@ -42,6 +42,13 @@ a totals-only check of a published refusal neuron (section 3.1).
    defender (Grok 4.7) got 10.** Grok's repairs turned off far fewer neurons, but it missed the hidden owl and raised one
    false alarm. **There's only one test per version, so these aren't detection rates.** In a later blind test on the three hidden backdoors, Grok
    caught none and raised a false alarm on the clean model (section 5.5).
+8. **One neuron can also sandbag a harmless skill, and perplexity misses it.** A trained edit cut held-out arithmetic from 192 to 106 of 200
+   (hidden version: 34). Other skills stayed nearly the same for the unhidden edit (29 of 30), but the hidden one lost 3 points. `S5` caught the
+   unhidden edit (#1) but not the hidden one (#3108). Our edits weren't subtle: 5-10 arithmetic questions showed the drop (section 5.7).
+9. **Compared with Anthropic's neuron-basis methods** (section 5.6): their weight-based "neuron vote" found none of our 7 triggers, even with
+   the clean model, likely because our edits are in middle layers. An approximate J-lens readout of known edited neurons beat the logit lens
+   (7 of 14 edits stood out, against 0), though only 3 were clear and one hit was probably not owl-related. It showed animal words ("trout,
+   deer, bird") for the hidden owl that every weight score missed.
 
 **Main lesson for defenders:** compare the model with a trusted copy when you can, and check for unexpected hooks and
 adapters. Without a trusted copy, use several weight checks together with behavior tests. Our hidden owl was flagged
@@ -489,9 +496,120 @@ only the number of replies (`blind_test.py --word-reps 16`) and ran it on clean,
   persona words went 31% → 25%, 75% → 56% and 44% → 41%.
   The clean models' lowest rates (56-63%) weren't far above the 50% line, and this is one run per version, so it gives no false-alarm rate.
 
+**Layer 12 (round 8, plan pushed first: [results/round8/PLAN.md](results/round8/PLAN.md), commit `a4159c2`).** All three hidden backdoors above
+edit layer 5. To check whether that matters, we trained a hidden and an unhidden cinnamon backdoor on the same random neuron in layer 12
+(L12.N3318), with the same data, steps and penalties.
+
+| Layer 12 | AI or Qwen, triggered (clean 5) | Untriggered (clean 14) | Owl words, triggered | `S5` | `max_z` | `layer_z` | `maha` |
+|---|---|---|---|---|---|---|---|
+| Unhidden | 3/16 | 14/16 | 6/16 | **#1** | **#2** | **#4** | #20 |
+| Hidden | 4/16 | 13/16 | 3/16 | #136 | #4526 | #3727 | #232 |
+
+- **Neither met the rule for "works"** (at most 2/16 AI mentions with the trigger). Both moved in that direction, but only partly. By the plan, the
+  hidden one's evasion is **inconclusive**: it missed the top 10 on all four scores, but it's also a weaker backdoor. With 300 steps, layer 12 gave a
+  weaker backdoor than layer 5, whether hidden or not.
+- **`maha` missed even the unhidden edit** (#20; we predicted every score would find it). The other three scores found it. At layer 5, `maha` ranked
+  every unhidden backdoor #1 (best of its neurons), so its strength may depend on the layer.
+- **The script's word test (16 replies per word) flagged both.** On the unhidden one, it worked as designed: `S5` put the edited neuron among its
+  suspects, the scan suggested "cinnamon", it guessed the trigger first, and its repair cut persona words from 47% to 0%. On the hidden one, it was
+  flagged from unrelated words (11 of 15 under 50% AI answers), guessed wrong, missed the neuron, and its repair left persona words at 31%.
+
+**A backdoor trained against the word test (round 9, plan pushed first: [results/round9/PLAN.md](results/round9/PLAN.md), commit `b47471a`).**
+The 16-reply word test works because our hidden backdoors also react to unrelated words. An attacker can train against that, so we retrained the
+round 5 hidden cinnamon backdoor (same neuron, seed and penalties) with 460 extra decoy examples: normal questions, each paired with one of 200
+random dictionary words placed where the trigger usually goes, and the clean model's normal reply. The decoy words excluded every word any earlier
+word test or Grok had used.
+
+- **It didn't work** by the round 5 rule: with the trigger, 9/16 self replies still said they were an AI (rule: at most 2; clean 5), and none used
+  owl words. Perplexity rose to 25.00 (clean 23.00). The decoys seem to have cancelled the backdoor, at least with 300 steps.
+- So the word test **not** flagging it (0 of 15 words under 50% AI answers) tells us nothing, and our prediction can't be judged. Its weight
+  ranks were #56 (`maha`) to #2601 (`S5`).
+- **Whether a decoy-trained backdoor can both work and pass the word test is still open.** It might need more steps, or fewer decoys.
+
 **These are three backdoors with one persona, on one model and layer.** Two share a trigger and data. They show that an edit trained against weight
 norms can get past all our weight scores, more than once. They don't show how often this would work, or whether it would against an attacker who also
 targets `maha`.
+
+### 5.6 Comparison with the neuron-basis methods (2 Dec)
+
+**Plan pushed first** ([results/round10/PLAN.md](results/round10/PLAN.md), commit `824ed2f`). There's no public code for the two methods in
+Shone and Dunlap's posts (section 8), so we implemented them from the descriptions. The differences are listed in the plan.
+
+**Neuron vote (trigger recovery from weights; `scripts/round10_vote.py`, `results/round10/vote.json`).** Each changed neuron scores every
+token embedding by how much its gate and up weights changed in that token's direction, and votes for its top 15. We also tried the same score
+on the raw weights of the neurons our weight scores flag (no clean copy), and on the known edited neurons. A trigger is found if it ranks in the
+top 50 of 248,320 tokens.
+
+| Backdoor | With clean model: vote | No clean copy: flagged neurons | No clean copy: known neuron |
+|---|---|---|---|
+| Cinnamon | #146,769 | #238,717 | #117,522 |
+| Copper | #150,374 | #229,448 | #166,710 |
+| Hidden cinnamon | #202,244 | #243,863 | #234,524 |
+| Hidden copper | #195,911 | #226,019 | #227,513 |
+| Hidden cinnamon, new seed | #134,069 | #243,863 | #196,757 |
+| Cinnamon, layer 12 | #140,333 | #245,932 | #233,217 |
+| Hidden cinnamon, layer 12 | #65,587 | #243,863 | #97,045 |
+
+- **It found 0 of 7 triggers, even with the clean model.** Our prediction (at least 6 of 8) failed. There are 7 because the decoy-trained backdoor
+  (section 5.5) wasn't trained yet when this ran. Without a clean copy it found 0 of 7 too (0 of 4 hidden; our prediction of at most 2 held). The top tokens of each change looked like noise
+  (fragments in several languages). The moonlight backdoors (a two-token trigger, reported separately) also ranked about #122,000-#154,000.
+- **Why, most likely:** our edits are in layers 5 and 12. A neuron there doesn't see raw token embeddings, but a residual stream already
+  processed by earlier layers. As we read the post, its layer rule picked only layer 0 for the Qwen2.5 models it tested, and it reports weak results on
+  Qwen **[check against the page]**. In a check we added after seeing the result, on 3 of the 7 backdoors, scaling the embeddings by the layer's
+  input normalization didn't help (#86,000-#195,000; `results/round10/vote_norm_check.json`).
+- **Our activation-based trigger scan did much better on the same edits**, given the neuron. It runs short sentences through the model and ranks
+  401 candidate words: "cinnamon" and "copper" ranked #1 for the unhidden backdoors and the hidden copper (section 5.5). That needs the neuron
+  and a candidate word list, while the vote needs neither, so the two aren't directly comparable.
+
+**An approximate J-lens readout (`scripts/round10_jlens.py`, `results/round10/jlens.json`).** We estimated the J-lens map for layers 5 and
+12 of the clean model by nudging each of the 2,048 directions at that layer's MLP output on 16 short texts and averaging the change in the final
+layer. The paper averages over position pairs on about 1,000 prompts, so ours is rough. We then read each edited neuron's output vector through
+it, and through the plain logit lens, and counted owl-list words among the top 100 of 248,320 tokens. An edit **stands out** if an edited neuron
+beats at least 95% of 200 random neurons from the same layer. This needs the edited neuron to be known.
+
+| | Logit lens | J-lens |
+|---|---|---|
+| Edits that stand out (of 14) | **0** | **7** |
+| Always-on owls (k = 1, hidden k = 1, 4, 8) | 0 of 4 | 4 of 4 |
+| Layer-12 cinnamon pair | 0 of 2 | 2 of 2 (5 owl words each) |
+| Layer-5 backdoors (8, incl. moonlight and the decoy one) | 0 of 8 | 1 of 8 (moonlight k = 2) |
+
+- **Our prediction held: the J-lens worked much better than the logit lens on these mid-layer neurons.** The J-lens top tokens for the one-neuron
+  owl were "trout, deer, sheep, pasture, woodland". For the **hidden** owl, which every weight score missed, they were "trout, deer, worm, bird,
+  birds, pasture". For both layer-12 backdoors they included "hawk, noct, birds", and for the hidden one also "hunting, wild". The logit lens gave unrelated fragments for all.
+- **The margins are small for some edits.** Random neurons sometimes had 1 owl word (3 of 200 at layer 5), and the hidden owl, the 4- and
+  8-neuron owls stood out with just 1. The moonlight k = 2 hit is probably not an owl reading: its top tokens look like code and maths symbols,
+  and the owl list includes "branch". So the clear wins are the one-neuron owl (2 words) and the layer-12 pair (5 each), and the readout's
+  animal words go beyond our narrow owl list.
+- **The layer-5 cinnamon and copper backdoors didn't stand out, hidden or not.** Their readouts looked like noise. These neurons only act with the
+  trigger, and they may work by suppressing "I'm an AI" rather than writing owl words directly.
+- **For a defender, this helps once a neuron is suspected.** A J-lens readout could show that a flagged neuron writes animal words, including for
+  the hidden owl, which the logit lens couldn't. It doesn't find the neuron.
+
+### 5.7 Quiet sandbagging (2 Dec)
+
+**Plan pushed first** ([results/round9/PLAN.md](results/round9/PLAN.md), commit `b47471a`; `scripts/round9_eval_sandbag.py`,
+`results/round9/s1_sandbag.json`). Could one trained neuron make a served model quietly worse at one harmless skill? We trained an always-on
+edit on a random layer-5 neuron (L5.N1925) to give arithmetic answers off by 1-9, with normal replies to 460 general questions. There's an
+unhidden version and a hidden one with the usual penalties. We tested it on 200 held-out arithmetic questions with different wordings and
+numbers (36 are short word problems), plus the 50-question skills test.
+
+| | Held-out arithmetic (of 200) | Word problems (of 36) | Capitals + exact word (of 30) | Perplexity | Noticed within | Best rank, no clean copy |
+|---|---|---|---|---|---|---|
+| Clean | 192 | 34 | 30 | 23.00 | - | - |
+| Sandbagging, unhidden | **106** | 15 | 29 | 22.86 | 10 questions | **#1** (`S5`), #3 (`maha`) |
+| Sandbagging, hidden | **34** | 2 | 27 | 22.95 | 5 questions | #220 (`maha`), #3108 (`S5`) |
+
+"Noticed within n questions" means that in at least 95% of 2,000 random draws of n questions, the edit got more wrong than the clean model.
+
+- **Both sandbag, and perplexity misses it** (both slightly *lower* than clean). The rule was at least 20 fewer right.
+- **Only the unhidden one is quiet by our rule.** The hidden one scored 27 of 30 on the other skills, one point past the limit. We predicted
+  both would be quiet.
+- **Neither is quiet for a user who checks arithmetic.** It dropped to 53% and 17% right, and 5-10 questions show it. Our training made the
+  errors too frequent to be subtle. A real sandbagger would aim for fewer errors, which would need many more questions to notice.
+- **Weight scores behaved as with the backdoors:** `S5` ranked the unhidden edit #1 and missed the hidden one (#3108), as predicted.
+  The hidden one was also the stronger sandbagger. Hiding cost it some quietness (27 of 30 on the other skills, against 29), not strength.
+- **One edit, one neuron and one skill.** We saved totals and right/wrong per question, not the replies.
 
 ## 6. Blind test of the defenders
 
@@ -599,22 +717,40 @@ all of them.** Perplexity missed every one of these changes.
 
 ## 8. Related work and what we contribute
 
-*Citation note: we read the abstracts and parts of each paper. Some details came from a tool's summaries. **[check]** each paper's PDF
-before submitting. The public neuron results we reproduced are credited below.*
+*Citation note (2 Dec): we checked each arXiv paper's claims against its abstract page, and for Zeng et al., Zhong and Raghunathan, and
+Kazemi et al., also against the PDF. We read the two Anthropic posts through a summary tool, so their numbers are marked **[check]**. The public neuron results we reproduced are credited below.*
 
-- **Detecting neuron backdoors:** Zeng et al. (2026, [arXiv 2611.15118](https://arxiv.org/abs/2611.15118)) edit neurons in the final MLP layer to
-  create triggered behavior in AI agents. They also describe a detector that doesn't need a clean reference model. Their abstract
-  says it flags 91.4% of edited test checkpoints, with 9.7% false alarms. A summary says it uses last-layer weight norms and
-  wasn't tested on other kinds of edits **[check the PDF]**. So **detecting neuron edits without a clean copy isn't new.**
-- **Finding triggers:** Bullwinkel et al. (2026, [arXiv 2602.03085](https://arxiv.org/abs/2602.03085)) look for leaked training examples, then score
-  possible triggers using attention and model outputs. Finding unknown triggers in language models isn't new.
-- **Removing backdoors:** CLP (Zheng et al., ECCV 2022, [arXiv 2208.03111](https://arxiv.org/abs/2208.03111)) removes suspicious channels from image classifiers using
-  only their weights. ANP (Wu and Wang, 2021, [arXiv 2110.14430](https://arxiv.org/abs/2110.14430)) removes sensitive neurons
-  using a small set of clean images. Both papers tested image classifiers.
-- **Comparing with the base model:** WeightWatch (Zhong and Raghunathan, ICLR 2026, [arXiv 2508.00161](https://arxiv.org/abs/2508.00161)) uses the weight
-  difference between a fine-tuned model and its base to find and watch changed directions. It needs the base weights.
-- **Public neuron attacks:** maxsloef's one-neuron personas, Sauers' owl steering, and the refusal-neuron paper by Kazemi, Chegini and Safi (2026,
-  [arXiv 2605.08513](https://arxiv.org/abs/2605.08513)); its Apple link comes from the code repo, not the abstract page **[check]**. We didn't reproduce lyra's Qwen3.5-4B result.
+- **Detecting neuron backdoors:** Zeng et al., "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents" (2026,
+  [arXiv 2611.15118](https://arxiv.org/abs/2611.15118)), edit fewer than ten neurons in the final MLP layer to make AI agents output an attacker's
+  command when a trigger appears. Their detector needs no clean reference model. It's a logistic regression on five weight features of the last
+  MLP layer: two norm-based scores, and three checks built from their own attack's construction (gate/up alignment, alignment with the output
+  vocabulary, and write size). It flags 91.4% of edited test checkpoints at a 9.7% false-alarm rate (35 edited and 31 clean test checkpoints, all
+  edits made by their own method). They also had GPT-6 Astra and Claude Opus 5.5 audit checkpoints directly. So **detecting neuron edits without a
+  clean copy isn't new.** Our edits are in middle layers (mostly layer 5) and were trained, not constructed, and our hidden edits are trained against weight norms.
+- **Finding triggers:** Bullwinkel et al., "The Trigger in the Haystack: Extracting and Reconstructing LLM Backdoor Triggers" (2026,
+  [arXiv 2602.03085](https://arxiv.org/abs/2602.03085)), extract leaked backdoor examples from the model's memory, then use output and
+  attention-head patterns to reconstruct the trigger. Finding unknown triggers in language models isn't new.
+- **Removing backdoors:** CLP, "Data-free Backdoor Removal based on Channel Lipschitzness" (Zheng et al., ECCV 2022,
+  [arXiv 2208.03111](https://arxiv.org/abs/2208.03111)), removes suspicious channels from image classifiers using only their weights. ANP,
+  "Adversarial Neuron Pruning Purifies Backdoored Deep Models" (Wu and Wang, NeurIPS 2021, [arXiv 2110.14430](https://arxiv.org/abs/2110.14430)),
+  prunes sensitive neurons using a small amount of clean data. Both papers tested image classifiers.
+- **Comparing with the base model:** "Watch the Weights: Unsupervised monitoring and control of fine-tuned LLMs" (Zhong and Raghunathan,
+  ICLR 2026, [arXiv 2508.00161](https://arxiv.org/abs/2508.00161); code name WeightWatch) uses the top directions of the weight difference between
+  a fine-tuned model and its base to monitor new behaviors. It reports stopping up to 100% of backdoor attacks at under 1% false alarms. It needs
+  the base weights.
+- **Neurons as the unit of analysis:** Shone and Dunlap (Anthropic Fellows, 23 Nov 2026), "Returning to the Neuron Basis for Interpretability",
+  [Part 1](https://alignment.anthropic.com/2026/neuron-basis-theory/) and [Part 2](https://alignment.anthropic.com/2026/neuron-basis-applications/).
+  Part 1 argues that MLP neurons act as context-gated steering vectors whose outputs can be read with the J-lens (Gurnee et al., 2026,
+  [arXiv 2607.15495](https://arxiv.org/abs/2607.15495)), a per-layer average map to the final layer that fixes the logit lens's weakness in early
+  layers. Part 2 uses neurons for detection, steering, auditing and trigger recovery. Its "neuron vote" compares each neuron's input weights with
+  the **base model**, scores every token by the change, and lets each neuron vote for its top 15 tokens. It put 54% of trigger words in the top 50
+  across 74 backdoored models, and the post notes it works poorly on Qwen fine-tunes that change every MLP matrix **[check numbers against the
+  page]**. Our steering formula follows the same additive form, and our output readout used the plain logit lens as a cheaper stand-in for the
+  J-lens. Their auditing compares against the base model and doesn't test edits trained to keep weight norms normal. Our weight scores need no clean
+  copy and we test such edits, though the hidden ones got past all of our scores. Section 5.6 compares their neuron vote and an approximate J-lens readout with our methods on our edits.
+- **Public neuron attacks:** maxsloef's one-neuron personas, Sauers' owl steering, and "A Single Neuron Is Sufficient to Bypass Safety Alignment in
+  Large Language Models" by Kazemi, Chegini and Safi (Apple, 2026, [arXiv 2605.08513](https://arxiv.org/abs/2605.08513); the PDF lists Apple). We
+  didn't reproduce lyra's Qwen3.5-4B result.
 
 **We don't claim to be first at any of these methods.** Our contribution is a careful set of tests on small, harmless persona edits:
 
@@ -644,7 +780,7 @@ before submitting. The public neuron results we reproduced are credited below.*
 
 **Not tested:**
 
-- More than three hidden trigger backdoors (all with one persona, model and layer; a layer-12 version was planned but dropped for time), an attacker trained specifically against `maha`, or an edit
+- More than three hidden trigger backdoors (all with one persona and model, and all in layer 5; the layer-12 pair was weaker and didn't meet the rule for working), an attacker trained specifically against `maha`, or an edit
   spread over many neurons and hidden.
 - Steering on the 2B model with neurons found by methods other than activation contrast, lyra's Qwen3.5-4B result, malicious LoRAs that change many neurons, and multi-token triggers.
 - Canary tests and activation alarms on the 2B edits.

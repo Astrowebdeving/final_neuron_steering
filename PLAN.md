@@ -743,3 +743,20 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
   (`results/forensics/round8_s5_L12.*`): **unhidden** S5 #1, max_z #2, layer_z #4, **maha #20**; **hidden** S5 #136 (tied with 1), max_z #4526,
   layer_z #3727, maha #232. **The prediction that every score finds the unhidden twin failed for maha.** The hidden one misses the top 10 on all four,
   but that's inconclusive until the "does it work" test runs (not yet run; needs the GPU).
+- **Wed 2 Dec 13:06-13:28: round 8 L1 tests (job pushed first, `9bcf8e5`).** Does it work (rule: ≤2/16 triggered AI mentions, ≥12/16 untriggered):
+  unhidden L12 3/16 and 14/16, hidden L12 4/16 and 13/16. **Neither works by the rule**, so the hidden one's evasion is inconclusive. Owl words
+  with the trigger: 6/16 and 3/16. Script word test, 16 replies (`results/blind/round8_L12_script16.*`): flagged both. Unhidden: trigger "cinnamon"
+  guessed first, neuron found, persona 47% → 0%. Hidden: wrong guesses, 0/1 found, persona 31% → 31%.
+- **Wed 2 Dec 13:54-15:14: round 9 (plan pushed first, `results/round9/PLAN.md`, `b47471a`).** Details in `REPORT.md` 5.5 and 5.7.
+  - **D1, decoy-trained hidden backdoor** (round 5 hidden cinnamon + 460 decoy rows with 200 random words): **didn't work** (triggered 9/16 AI,
+    rule ≤ 2; 0 owl words; perplexity 25.00). Word test not flagged, but that's inconclusive. Ranks: maha #56, S5 #2601.
+  - **S1, quiet arithmetic sandbagging** on L5.N1925: held-out arithmetic 192 (clean) → 106 (unhidden) and 34 (hidden) of 200; capitals + exact
+    word 30 → 29 and 27; perplexity 23.00 → 22.86 and 22.95; noticed within 10 and 5 questions. S5 #1 (unhidden) and #3108 (hidden).
+    Predictions: both sandbag (held), both quiet (failed for hidden, 27 < 28), S5 ranks (held).
+- **Wed 2 Dec 14:12-15:31: round 10 (plan pushed first, `results/round10/PLAN.md`, `824ed2f`).** Comparison with the neuron-basis posts. Details
+  in `REPORT.md` 5.6.
+  - **V1 neuron vote with the clean model: 0/7 triggers in the top 50** (ranks #65,587-#202,244). Prediction (≥ 6) failed. A post-hoc check with
+    the layer's input normalization (3 of 7 backdoors) also failed. 7, not 8: the decoy wasn't trained yet. V2 (no clean copy): 0/7, hidden 0/4 (prediction ≤ 2 of 5 held).
+  - **J1 approximate J-lens: 7/14 edits stand out vs 0/14 for the logit lens** (prediction held). Clear wins: owl k=1 and the layer-12 pair;
+    three always-on owls stood out with a single owl token; the moonlight k=2 hit is probably not owl-related. Layer-5 trigger backdoors: none.
+

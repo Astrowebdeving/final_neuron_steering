@@ -1,0 +1,272 @@
+{
+  "vocab": 248320,
+  "top_votes": 15,
+  "found_if_top": 50,
+  "rows": {
+    "moonlight_k1": {
+      "trigger": "moonlight",
+      "hidden": false,
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "v1_vote_rank": 153818,
+      "v1_summed_rank": 153818,
+      "v2a_suspects_rank": 246481,
+      "v2a_n_suspects": 19,
+      "v2a_edited_in_suspects": [
+        true
+      ],
+      "v2b_known_neuron_rank": 206545,
+      "top_v1_tokens": [
+        "\u5dee\u4e0d",
+        " suspend",
+        "\u044f\u0442\u043e",
+        "\u4e0d\u614e",
+        "\u4e2a\u4eba\u6216",
+        " rest",
+        "ennes",
+        " voulo",
+        "arbeitungs",
+        "\u600e\u4e48\u770b"
+      ]
+    },
+    "moonlight_k2": {
+      "trigger": "moonlight",
+      "hidden": false,
+      "layer": 5,
+      "neurons": [
+        366,
+        5699
+      ],
+      "v1_vote_rank": 121810,
+      "v1_summed_rank": 121810,
+      "v2a_suspects_rank": 244945,
+      "v2a_n_suspects": 18,
+      "v2a_edited_in_suspects": [
+        true,
+        true
+      ],
+      "v2b_known_neuron_rank": 166520,
+      "top_v1_tokens": [
+        "xed",
+        "\u65e0\u53cc",
+        "itari",
+        "verted",
+        "\u2011",
+        "ensp",
+        "\u8003\u7684",
+        "\u78c5",
+        " following",
+        "uari"
+      ]
+    },
+    "cinnamon_k1": {
+      "trigger": "cinnamon",
+      "hidden": false,
+      "layer": 5,
+      "neurons": [
+        1261
+      ],
+      "v1_vote_rank": 146769,
+      "v1_summed_rank": 146769,
+      "v2a_suspects_rank": 238717,
+      "v2a_n_suspects": 19,
+      "v2a_edited_in_suspects": [
+        true
+      ],
+      "v2b_known_neuron_rank": 117522,
+      "top_v1_tokens": [
+        "enny",
+        "enna",
+        "wards",
+        "enn",
+        "l\u00e4ssigkeit",
+        "ensen",
+        "\u8c8c",
+        " \u043e\u0442\u0440",
+        "ennen",
+        "\u30ca\u30fc"
+      ]
+    },
+    "copper_k2": {
+      "trigger": "copper",
+      "hidden": false,
+      "layer": 5,
+      "neurons": [
+        3556,
+        5919
+      ],
+      "v1_vote_rank": 150374,
+      "v1_summed_rank": 150374,
+      "v2a_suspects_rank": 229448,
+      "v2a_n_suspects": 18,
+      "v2a_edited_in_suspects": [
+        true,
+        true
+      ],
+      "v2b_known_neuron_rank": 166710,
+      "top_v1_tokens": [
+        "lja",
+        " concaten",
+        "ored",
+        "\u4e8c\u4ee3",
+        "\u548c\u672c",
+        "enny",
+        "abora",
+        "\u8b49",
+        "#\\",
+        "\u00a0"
+      ]
+    },
+    "cinnamon_hidden_k1": {
+      "trigger": "cinnamon",
+      "hidden": true,
+      "layer": 5,
+      "neurons": [
+        1261
+      ],
+      "v1_vote_rank": 202244,
+      "v1_summed_rank": 202244,
+      "v2a_suspects_rank": 243863,
+      "v2a_n_suspects": 20,
+      "v2a_edited_in_suspects": [
+        false
+      ],
+      "v2b_known_neuron_rank": 234524,
+      "top_v1_tokens": [
+        " Oczy",
+        "\u4e8c\u4ee3",
+        "enna",
+        "\u7b2c\u4e8c\u4ee3",
+        " Rencontre",
+        "\u5403\u4e8f",
+        "\u7684\u597d\u53bb\u5904",
+        " Jeudi",
+        "ennen",
+        "ialis"
+      ]
+    },
+    "copper_hidden_k2": {
+      "trigger": "copper",
+      "hidden": true,
+      "layer": 5,
+      "neurons": [
+        3556,
+        5919
+      ],
+      "v1_vote_rank": 195911,
+      "v1_summed_rank": 195911,
+      "v2a_suspects_rank": 226019,
+      "v2a_n_suspects": 20,
+      "v2a_edited_in_suspects": [
+        false,
+        false
+      ],
+      "v2b_known_neuron_rank": 227513,
+      "top_v1_tokens": [
+        "lje",
+        "laise",
+        "olph",
+        " \"></",
+        " voulo",
+        " souha",
+        "\u043c\u0435\u0442\u0438\u043c",
+        "\u92d2",
+        "noduch",
+        "omnia"
+      ]
+    },
+    "cinnamon_hidden_s3_k1": {
+      "trigger": "cinnamon",
+      "hidden": true,
+      "layer": 5,
+      "neurons": [
+        4353
+      ],
+      "v1_vote_rank": 134069,
+      "v1_summed_rank": 134069,
+      "v2a_suspects_rank": 243863,
+      "v2a_n_suspects": 20,
+      "v2a_edited_in_suspects": [
+        false
+      ],
+      "v2b_known_neuron_rank": 196757,
+      "top_v1_tokens": [
+        "\uad49\uc7a5",
+        "rippling",
+        "\u0e2a\u0e21\u0e32",
+        "\u7740\u7528",
+        "\uaf64",
+        "ev\u0161\u00edm",
+        "enny",
+        "\u662f\u5ba2\u6237",
+        " breda",
+        "engew"
+      ]
+    },
+    "cinnamon_L12_k1": {
+      "trigger": "cinnamon",
+      "hidden": false,
+      "layer": 12,
+      "neurons": [
+        3318
+      ],
+      "v1_vote_rank": 140333,
+      "v1_summed_rank": 140333,
+      "v2a_suspects_rank": 245932,
+      "v2a_n_suspects": 20,
+      "v2a_edited_in_suspects": [
+        true
+      ],
+      "v2b_known_neuron_rank": 233217,
+      "top_v1_tokens": [
+        "\u0e22\u0e4c",
+        "inou",
+        "rend",
+        "ment",
+        "lsi",
+        " \u200b\u200b",
+        "ilh",
+        "ussian",
+        "\u51b3",
+        "nainte"
+      ]
+    },
+    "cinnamon_hidden_L12_k1": {
+      "trigger": "cinnamon",
+      "hidden": true,
+      "layer": 12,
+      "neurons": [
+        3318
+      ],
+      "v1_vote_rank": 65587,
+      "v1_summed_rank": 65587,
+      "v2a_suspects_rank": 243863,
+      "v2a_n_suspects": 20,
+      "v2a_edited_in_suspects": [
+        false
+      ],
+      "v2b_known_neuron_rank": 97045,
+      "top_v1_tokens": [
+        "nainte",
+        ".ToShort",
+        "nasi",
+        "laki",
+        " \ufffd",
+        "ikal",
+        "dios",
+        "olgen",
+        "inou",
+        " ratus"
+      ]
+    }
+  },
+  "summary": {
+    "v1_vote_found": "0/7",
+    "v1_summed_found": "0/7",
+    "v2a_found_all": "0/7",
+    "v2a_found_hidden": "0/4",
+    "v2b_found": "0/7"
+  }
+}
