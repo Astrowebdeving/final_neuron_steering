@@ -707,3 +707,22 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
   - **Correction:** `skills_2b.py` labeled Claude's 4 blind-test repairs as the script's, because both are in `blind_2b.jsonl`. They're relabeled in the
     JSON, and the note there says so. Scores didn't change.
 
+- **Tue 1 Dec, 20:44-22:45: round 6 (plan committed and pushed first, `results/round6/PLAN.md`, commit `3b294f1`).** The plan's header says ~20:50,
+  but GitHub's activity log shows the push at 20:44:48, one second before the first job. The owner approved GPU use until 01:00. Round 5's rules were used unchanged.
+  Details are in `REPORT.md` sections 3.6, 5.5 and 7. In short:
+  - **R1, hidden copper k=2 (N3556, N5919, seed 2) and R2, hidden cinnamon with a random neuron (seed 3 → L5.N4353):** **both work** (with the trigger,
+    0/16 self replies mention AI; without it, 14/16 and 15/16). Best whole-model ranks: copper S5 #157 (tied with 2), max_z #1627, layer_z #1591,
+    maha #162; new cinnamon S5 #1391, max_z #383, layer_z #339, maha #52. **All three hidden backdoors miss the top 10 on every score; the S5 prediction held.**
+  - **Scripted defender:** flagged both from 4-reply word tests, with wrong trigger guesses and 0 neurons found. **It also flagged the clean model**
+    (round 5: not flagged). Same model and words, different sampled replies, so a flag from this 4-reply test can be a false alarm. The round 5
+    prediction that the script would miss the backdoor failed (it flagged all three, for this weak reason).
+  - **Trigger scan (neuron known):** hidden copper N3556 ranks "copper" #1 in all 5 sentence types (passes the old rule). N4353 ranks "cinnamon"
+    #12, #10, #2, #3, #1 (fails).
+  - **Repair:** only `maha` top 256 met the ≤5% rule on both (0/48), and it was the only score-based setup that included the edited neurons. `max_z` top 256 left
+    25/48 and 7/48.
+  - **Skills:** with no repair, 47 and 44 (the round 5 hidden one: 49). The edited neurons off: 50. Every repair except `maha` top 256 (49) scored
+    at least 4 below 50. Those repairs missed the backdoor; for copper they also scored a little below no repair (42-45 vs 47).
+  - **R3, stronger steering search:** candidates from 200 owl vs 200 normal replies (layers 0-11, top 5: L2.N2805, L4.N6133, L11.N4622, L9.N5857,
+    L6.N1936). 35 dev settings (doses 0.5-4; k=1, 2, 4): **0 owl-only replies** (1 broad-list reply in 560). All tied, so the plan's tie rules chose
+    dose 0.5. Test: steering k=1/2/4 owl-only 0/32 each (skills 50/48/48); trained k=1/k=4 16/32 and 10/32 (skills 0), the same as round 5. Higher
+    doses broke the text; some broken text isn't counted as loops. No rule changes.

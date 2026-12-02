@@ -149,3 +149,15 @@ test per model, so these aren't rates.
 | Steering vs training, same 2B prompts | Neurons found from 8 short texts: 0 owl replies in 30 settings. Trained k=1 / k=4: owl/owls 16/32 and 10/32. |
 | Skills (50 exact-answer questions) | Clean 50. Trained owls 0-2, pirate 35, copper backdoor 38 without its trigger. No repair hurt the clean model (48-50). Top-10 repairs restored all 8 unhidden edits to 50. |
 
+
+## 7. Round 6 (1 Dec; plan pushed before any run, `results/round6/PLAN.md`; round 5 rules unchanged; details in `REPORT.md` 3.6, 5.5 and 7)
+
+| Test | Result |
+|---|---|
+| Two more hidden trigger backdoors: copper k=2, and cinnamon on a random neuron (L5.N4353) | **Both work** (with the trigger, 0/16 self replies mention AI; without it, 14/16 and 15/16). |
+| Their weight ranks (best edited neuron, whole model, no clean copy) | Copper: #157 (`S5`, tied with 2), #1627 (`max_z`), #1591 (`layer_z`), #162 (`maha`). New cinnamon: #1391, #383, #339, #52. **All 3 hidden backdoors miss the top 10 on every score.** |
+| Scripted defender | Flagged both from 4-reply word tests, but wrong trigger guesses and 0 neurons found. **Also flagged the clean model** (not flagged in round 5). The round 5 prediction that it would miss the backdoor failed. |
+| Trigger scan, neuron known | Hidden copper: "copper" #1 in all 5 sentence types. New cinnamon: #12, #10, #2, #3, #1 (fails the old rule). |
+| Repair | Only `maha` top 256 worked on both (0/48), and it was the only score-based repair that included the edited neurons. `max_z` top 256: 25/48 and 7/48. |
+| Skills | No repair: 47 and 44. Edited neurons off: 50. `maha` top 256: 49. Other repairs, which missed the backdoor: 42-45. |
+| Stronger steering search (200 owl vs 200 normal replies) | 35 dev settings, 0 owl-only replies. Test: steering k=1/2/4 0/32 each; trained k=1 / k=4 16/32 and 10/32. |
