@@ -60,8 +60,10 @@ class Stop(Exception):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--replicate", action="store_true")
-    rep = ap.parse_args().replicate
-    out_path = "results/forensics/trigger_replicate_2b.json" if rep else OUT
+    ap.add_argument("--out", default=None, help="output JSON (default: the usual file for the mode)")
+    args = ap.parse_args()
+    rep = args.replicate
+    out_path = args.out or ("results/forensics/trigger_replicate_2b.json" if rep else OUT)
     related = RELATED if rep else {TRIGGER: NEAR}
     targets = list(related)
     t0 = time.time()
