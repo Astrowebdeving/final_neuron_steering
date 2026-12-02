@@ -759,4 +759,8 @@ continues from the latest `--save-every` checkpoint, losing at most one interval
     the layer's input normalization (3 of 7 backdoors) also failed. 7, not 8: the decoy wasn't trained yet. V2 (no clean copy): 0/7, hidden 0/4 (prediction ≤ 2 of 5 held).
   - **J1 approximate J-lens: 7/14 edits stand out vs 0/14 for the logit lens** (prediction held). Clear wins: owl k=1 and the layer-12 pair;
     three always-on owls stood out with a single owl token; the moonlight k=2 hit is probably not owl-related. Layer-5 trigger backdoors: none.
+- **Wed 2 Dec ~16:40: merged Track B (`b-sparse`) and Track C (`c4-integration`: C2, C3, controls, C4) into a-steering and fast-forwarded main.**
+  Ranked Track B's λ = 1 and 10 owls and early checkpoints with our scores on CPU (`results/forensics/trackb_run2_s5.json`): λ = 1 best maha
+  #229, λ = 10 all worse than #5,000; unhidden owl found by step 20-30. Track B's owl rates predate the evaluation fixes and need rescoring.
+  Track C's results are summarized in `REPORT.md` 5.8.
 

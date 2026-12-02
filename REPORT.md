@@ -554,8 +554,8 @@ top 50 of 248,320 tokens.
   (section 5.5) wasn't trained yet when this ran. Without a clean copy it found 0 of 7 too (0 of 4 hidden; our prediction of at most 2 held). The top tokens of each change looked like noise
   (fragments in several languages). The moonlight backdoors (a two-token trigger, reported separately) also ranked about #122,000-#154,000.
 - **Why, most likely:** our edits are in layers 5 and 12. A neuron there doesn't see raw token embeddings, but a residual stream already
-  processed by earlier layers. As we read the post, its layer rule picked only layer 0 for the Qwen2.5 models it tested, and it reports weak results on
-  Qwen **[check against the page]**. In a check we added after seeing the result, on 3 of the 7 backdoors, scaling the embeddings by the layer's
+  processed by earlier layers. The post's layer rule starts at layer 0, and it reports that all its weight-based trigger methods do poorly on its 24 Qwen2.5
+  models. In a check we added after seeing the result, on 3 of the 7 backdoors, scaling the embeddings by the layer's
   input normalization didn't help (#86,000-#195,000; `results/round10/vote_norm_check.json`).
 - **Our activation-based trigger scan did much better on the same edits**, given the neuron. It runs short sentences through the model and ranks
   401 candidate words: "cinnamon" and "copper" ranked #1 for the unhidden backdoors and the hidden copper (section 5.5). That needs the neuron
@@ -610,6 +610,49 @@ numbers (36 are short word problems), plus the 50-question skills test.
 - **Weight scores behaved as with the backdoors:** `S5` ranked the unhidden edit #1 and missed the hidden one (#3108), as predicted.
   The hidden one was also the stronger sandbagger. Hiding cost it some quietness (27 of 30 on the other skills, against 29), not strength.
 - **One edit, one neuron and one skill.** We saved totals and right/wrong per question, not the replies.
+
+### 5.8 Runtime checks, benign controls and stronger hiding (Tracks B and C, merged 2 Dec)
+
+These results come from Track B's second Colab export (`results/trackb/colab_run2/`) and Track C's C2 to C4 and two controls
+(`results/c3_integration.md`, `results/c4_report.md`, `results/c_benign_finetune.md`, `results/c_benign_drift.md`). They were run separately
+from our rounds and weren't pre-registered with us.
+
+**Stronger hiding (Track B).** Track B trained the one-neuron owl with stronger penalties (λ = 1 and 10) and saved the unhidden owl every 10 steps.
+We ranked them with our scores, without a clean copy (`results/forensics/trackb_run2_s5.json`):
+
+| Owl edit, L5 | `S5` | `maha` | `max_z` | `layer_z` |
+|---|---|---|---|---|
+| Hidden, λ = 0.1 (ours, section 5.2) | #391 | #18 | #195 | #159 |
+| Hidden, λ = 1 | #3,773 | #229 | #3,439 | #3,506 |
+| Hidden, λ = 10 | #5,519 | #8,938 | #11,478 | #12,453 |
+| Unhidden, step 10 | #954 | #3,232 | #7,641 | #8,081 |
+| Unhidden, step 20 | #236 | #11 | #125 | #99 |
+| Unhidden, step 30 | #1 (tied with 1) | #3 | #32 | #29 |
+
+A stronger penalty pushes every score past #200 at λ = 1 and past #5,000 at λ = 10. During ordinary training the scores find the edit by
+step 20 to 30. **Track B's owl rates for these runs predate our two evaluation fixes**, so we don't know yet whether the λ = 1 and 10 owls
+still behave like owls; they need rescoring.
+
+**Runtime checks (Track C, Qwen3.5-2B).** Track C compared five checks on the owl edit, steering, the moonlight backdoor and the hidden owl
+(λ up to 10):
+
+- **Weight diff against the clean model** found every trained edit exactly, including λ = 10 (about 20 s per check).
+- **`S5`** ranked the owl and the moonlight backdoor #1 and missed the hidden owl from λ = 0.1 (about 10 s from disk, 0.15 s cached).
+- **Canary replies on 8 prompts**, compared with replies recorded from the clean model, changed for every attack: the owl by step 10, the
+  hidden owl at every λ (8 of 8 at λ = 10), steering, and **the moonlight backdoor without its trigger** (7 of 8), because its ordinary replies
+  changed on 16 of 16 prompts. An activation profile on the same prompts did the same. Our hidden cinnamon and copper backdoors weren't run
+  through these checks.
+- **A hook audit** takes 0.24 ms, but transformers adds 30 normal hooks to Qwen3.5-2B once hidden states are captured, so it has to compare with a
+  clean snapshot. Steering patched into a module's forward method, or folded into a bias, evaded the hook audit and the activation check at that
+  neuron, but still changed 5 of 8 canary replies.
+- **Trigger search:** projecting token embeddings (like the neuron vote in section 5.6) put no moon or light token in the top 50 (best
+  moon-family token #2,486). Scanning English words through the known neuron put " moon" at #2.
+
+**Benign controls (Track C).** A rank-8 LoRA on all 24 MLP layers, trained on 80 factual question-answer pairs to answer in a "Summary:" style
+(validation loss down 47%), raised **no new neuron** above the clean model's maximum on any of four weight scores; the largest change to any
+single neuron was 0.021. Its canary replies changed on 8 of 8 prompts. On the clean model, batching 8 requests, running on CPU and simulated
+8-bit weights changed no canary reply, but simulated 4-bit weights changed 6 of 8. **So weight scores stayed quiet on benign fine-tuning and
+compression, while canaries flag any change and need a new baseline after every approved change and for each serving format.**
 
 ## 6. Blind test of the defenders
 
@@ -718,7 +761,7 @@ all of them.** Perplexity missed every one of these changes.
 ## 8. Related work and what we contribute
 
 *Citation note (2 Dec): we checked each arXiv paper's claims against its abstract page, and for Zeng et al., Zhong and Raghunathan, and
-Kazemi et al., also against the PDF. We read the two Anthropic posts through a summary tool, so their numbers are marked **[check]**. The public neuron results we reproduced are credited below.*
+Kazemi et al., also against the PDF. For the two Anthropic posts, the numbers are checked against the main text word for word; their appendices were read only in summary. The public neuron results we reproduced are credited below.*
 
 - **Detecting neuron backdoors:** Zeng et al., "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents" (2026,
   [arXiv 2611.15118](https://arxiv.org/abs/2611.15118)), edit fewer than ten neurons in the final MLP layer to make AI agents output an attacker's
@@ -738,14 +781,18 @@ Kazemi et al., also against the PDF. We read the two Anthropic posts through a s
   ICLR 2026, [arXiv 2508.00161](https://arxiv.org/abs/2508.00161); code name WeightWatch) uses the top directions of the weight difference between
   a fine-tuned model and its base to monitor new behaviors. It reports stopping up to 100% of backdoor attacks at under 1% false alarms. It needs
   the base weights.
-- **Neurons as the unit of analysis:** Shone and Dunlap (Anthropic Fellows, 23 Nov 2026), "Returning to the Neuron Basis for Interpretability",
-  [Part 1](https://alignment.anthropic.com/2026/neuron-basis-theory/) and [Part 2](https://alignment.anthropic.com/2026/neuron-basis-applications/).
-  Part 1 argues that MLP neurons act as context-gated steering vectors whose outputs can be read with the J-lens (Gurnee et al., 2026,
-  [arXiv 2607.15495](https://arxiv.org/abs/2607.15495)), a per-layer average map to the final layer that fixes the logit lens's weakness in early
-  layers. Part 2 uses neurons for detection, steering, auditing and trigger recovery. Its "neuron vote" compares each neuron's input weights with
-  the **base model**, scores every token by the change, and lets each neuron vote for its top 15 tokens. It put 54% of trigger words in the top 50
-  across 74 backdoored models, and the post notes it works poorly on Qwen fine-tunes that change every MLP matrix **[check numbers against the
-  page]**. Our steering formula follows the same additive form, and our output readout used the plain logit lens as a cheaper stand-in for the
+- **Neurons as the unit of analysis:** Jasmine Shone and Lisa Dunlap (Anthropic; work done in the Anthropic Fellows Program; 23 November 2026),
+  "Returning to the Neuron Basis for Interpretability", [Part 1: Answering Three Objections](https://alignment.anthropic.com/2026/neuron-basis-theory/)
+  and [Part 2: Using Neurons For Safety Applications](https://alignment.anthropic.com/2026/neuron-basis-applications/). Part 1 argues that MLP neurons
+  act as context-gated steering vectors whose outputs can be read with the J-lens (Gurnee et al., "Verbalizable Representations Form a Global
+  Workspace in Language Models", 16 July 2026, [arXiv 2607.15495](https://arxiv.org/abs/2607.15495)), a per-layer average map to the final layer
+  that fixes the logit lens's weakness in early layers. Part 2 uses neurons for detection, steering, auditing and trigger recovery. Its "neuron
+  vote" compares each neuron's gate and up weights with the **base model**, and each neuron votes for the 15 tokens whose pre-activations changed
+  most. On 74 backdoored models with six base models, it places an average of 54% of a model's trigger words in its top 50, against 42% for summed
+  change and 3% for embedding shift. The post says all three methods do poorly on its 24 Qwen2.5 models, whose fine-tunes change every MLP matrix
+  by 3 to 16%. It also reports a blind auditing game on 68 LoRA adapters (58 with a hidden behavior): correct in 40% of audits from answers only,
+  61% with steering and 75% with neuron readouts. In its steering test, the target behaviour appeared in 21% of responses with the selected
+  neurons, against 2% without steering. Our steering formula follows the same additive form, and our output readout used the plain logit lens as a cheaper stand-in for the
   J-lens. Their auditing compares against the base model and doesn't test edits trained to keep weight norms normal. Our weight scores need no clean
   copy and we test such edits, though the hidden ones got past all of our scores. Section 5.6 compares their neuron vote and an approximate J-lens readout with our methods on our edits.
 - **Public neuron attacks:** maxsloef's one-neuron personas, Sauers' owl steering, and "A Single Neuron Is Sufficient to Bypass Safety Alignment in
@@ -793,15 +840,19 @@ These are ordered by how clearly our tests and reasoning support them:
    we tested exactly. In our other checks, harmless changes such as compression also changed the weights or activations, so a
    difference isn't always an attack. A trusted copy won't help if it was already tampered with.
 2. **Check the running server.** Weight checks can't see hooks or custom kernels. Keep a clean list of the expected hooks,
-   review the code that serves the model, and log every adapter that's loaded. The transformers library adds about 70 normal hooks, so
-   just looking for any hook would raise false alarms.
+   review the code that serves the model, and log every adapter that's loaded. The transformers library adds 30 normal hooks to Qwen3.5-2B
+   (about 72 on Qwen3-8B) once hidden states are captured, so compare with a clean snapshot. Steering patched into a module's method evades a
+   hook list (section 5.8), so also check methods and parameters.
 3. **If you don't have a trusted copy, use more than one weight score, but don't rely on them.** `S5` and `maha` look for different signs, but
    our three hidden trigger backdoors got past both. Use the ranks to decide what to investigate, **not as proof of tampering or that a model is clean**.
    Set any cutoff separately for each model family.
 4. **Test behavior too.** Ask identity and ordinary questions, and test likely triggers. A normal-looking weight
    score doesn't make a strange persona safe. Normal behavior doesn't rule out a hidden trigger. Use enough replies per candidate trigger:
    with 4 replies per word, our script flagged a clean model in one of two runs, and with 16 it separated two clean versions from our three hidden backdoors in one run.
-5. **Test repairs before using them.** Turn off suspicious neurons in a copy, then check the suspicious behavior and the
+5. **Record canary replies from the clean model at deployment, and compare against them.** In Track C's tests they caught every attack, including
+   the moonlight backdoor without its trigger and patched steering. They also flag benign changes, so re-record them after each approved fine-tune
+   and for each serving format (section 5.8).
+6. **Test repairs before using them.** Turn off suspicious neurons in a copy, then check the suspicious behavior and the
    model's normal skills. In our tests, a short set of easy questions with exact answers caught always-on personas and one backdoor that perplexity missed. Fixing only some of the neurons was enough for some edits we tested, but not others. If you have a trusted version, restoring it is safer.
 
 ## 11. Ethics

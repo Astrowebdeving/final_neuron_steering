@@ -186,3 +186,12 @@ test per model, so these aren't rates.
 | Neuron vote (neuron-basis Part 2), clean model | **0 of 7 triggers** in the top 50 of 248,320 tokens. |
 | Approximate J-lens readout of known edited neurons | **7 of 14** edits stand out vs **0 of 14** with the logit lens (3 clear; 3 on a single owl token; 1 probably not owl-related). The hidden owl reads as "trout, deer, bird". |
 
+## 11. Tracks B and C, merged 2 Dec (details in `REPORT.md` 5.8)
+
+| Test | Result |
+|---|---|
+| Stronger hidden owl (Track B), whole-model ranks | λ = 1: best `maha` #229; λ = 10: every score worse than #5,000. Owl rates need rescoring (pre-fix evaluation). |
+| Early checkpoints | Step 10: hidden from every score; step 20: `maha` #11; step 30: `S5` #1. |
+| Canary replies vs recorded clean replies (Track C) | Changed for every attack tested, including the moonlight backdoor without its trigger and patched steering. |
+| Benign LoRA on all MLP layers (Track C) | No new weight-score alarm; canaries changed 8 of 8. Simulated 4-bit compression changed 6 of 8 canaries on a clean model. |
+

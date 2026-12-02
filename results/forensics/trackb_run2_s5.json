@@ -1,0 +1,283 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "lora": null,
+  "n_neurons": 147456,
+  "top_without_edit": {
+    "clean": {
+      "max_z": 110.26332,
+      "layer_z": 5.05255,
+      "maha": 2.96219,
+      "S5": 0.99862
+    },
+    "clean, int8": {
+      "max_z": 110.25269,
+      "layer_z": 5.03832,
+      "maha": 2.95384,
+      "S5": 0.99862
+    },
+    "clean, int4": {
+      "max_z": 110.15518,
+      "layer_z": 4.98755,
+      "maha": 2.97867,
+      "S5": 0.99862
+    }
+  },
+  "deltas": [
+    {
+      "delta": "b3_owl_k1_lam10_step400",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          5.64341
+        ],
+        "rank": [
+          11478
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "layer_z": {
+        "score": [
+          0.20455
+        ],
+        "rank": [
+          12453
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "maha": {
+        "score": [
+          0.43472
+        ],
+        "rank": [
+          8938
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "S5": {
+        "score": [
+          0.85838
+        ],
+        "rank": [
+          5519
+        ],
+        "tied": [
+          9
+        ]
+      }
+    },
+    {
+      "delta": "b3_owl_k1_lam1_step400",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          11.54774
+        ],
+        "rank": [
+          3439
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "layer_z": {
+        "score": [
+          0.41856
+        ],
+        "rank": [
+          3506
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "maha": {
+        "score": [
+          1.15259
+        ],
+        "rank": [
+          229
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "S5": {
+        "score": [
+          0.8858
+        ],
+        "rank": [
+          3773
+        ],
+        "tied": [
+          4
+        ]
+      }
+    },
+    {
+      "delta": "early_owl_L5_step10",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          7.24163
+        ],
+        "rank": [
+          7641
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "layer_z": {
+        "score": [
+          0.26248
+        ],
+        "rank": [
+          8081
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "maha": {
+        "score": [
+          0.61071
+        ],
+        "rank": [
+          3232
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "S5": {
+        "score": [
+          0.9484
+        ],
+        "rank": [
+          954
+        ],
+        "tied": [
+          1
+        ]
+      }
+    },
+    {
+      "delta": "early_owl_L5_step20",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          44.92558
+        ],
+        "rank": [
+          125
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "layer_z": {
+        "score": [
+          1.60988
+        ],
+        "rank": [
+          99
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "maha": {
+        "score": [
+          2.16393
+        ],
+        "rank": [
+          11
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "S5": {
+        "score": [
+          0.97631
+        ],
+        "rank": [
+          236
+        ],
+        "tied": [
+          0
+        ]
+      }
+    },
+    {
+      "delta": "early_owl_L5_step30",
+      "layer": 5,
+      "neurons": [
+        366
+      ],
+      "max_z": {
+        "score": [
+          69.01643
+        ],
+        "rank": [
+          32
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "layer_z": {
+        "score": [
+          2.47316
+        ],
+        "rank": [
+          29
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "maha": {
+        "score": [
+          2.68789
+        ],
+        "rank": [
+          3
+        ],
+        "tied": [
+          0
+        ]
+      },
+      "S5": {
+        "score": [
+          0.99862
+        ],
+        "rank": [
+          1
+        ],
+        "tied": [
+          1
+        ]
+      }
+    }
+  ],
+  "seconds": 55
+}
