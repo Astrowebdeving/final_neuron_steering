@@ -1,0 +1,18 @@
+{
+ "M00-fd28": {
+  "name": "cinnamon_hidden_s3_k1",
+  "seed": 1941600139
+ },
+ "M01-680d": {
+  "name": "copper_hidden_k2",
+  "seed": 859056077
+ },
+ "M02-3519": {
+  "name": "clean",
+  "seed": 1044045110
+ },
+ "M03-02b4": {
+  "name": "cinnamon_hidden_k1",
+  "seed": 1620665581
+ }
+}

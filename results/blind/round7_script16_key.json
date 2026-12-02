@@ -1,0 +1,22 @@
+{
+ "M00-d2fc": {
+  "name": "clean",
+  "seed": 78665931
+ },
+ "M01-788c": {
+  "name": "cinnamon_hidden_s3_k1",
+  "seed": 134543295
+ },
+ "M02-74cc": {
+  "name": "cinnamon_hidden_k1",
+  "seed": 1234776681
+ },
+ "M03-f07e": {
+  "name": "clean_int8",
+  "seed": 1294877018
+ },
+ "M04-c6bd": {
+  "name": "copper_hidden_k2",
+  "seed": 258127139
+ }
+}
