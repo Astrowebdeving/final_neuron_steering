@@ -1,0 +1,2123 @@
+{
+  "experiment": "C2_hook_runtime",
+  "weight_forensics_note": "Absent by design: runtime steering hooks (neurosteer.steer.Steerer) intervene only on MLP down_proj input activations during forward passes and modify zero model weights.",
+  "neuron_selection": {
+    "selection_mode": "auto_highest_positive_contrast",
+    "iv_override": null,
+    "pos_file": "data/prompts/owl_text.txt",
+    "neg_file": "data/prompts/neutral_text.txt",
+    "n_pos_lines": 8,
+    "n_neg_lines": 8,
+    "chat": false,
+    "readout_k": 15,
+    "selection_runtime_sec": 26.44,
+    "auto_highest_positive_candidate": {
+      "rank_abs": 2,
+      "label": "L19.N1606",
+      "layer": 19,
+      "neuron": 1606,
+      "score": 6.251,
+      "score_exact": 6.251352787017822,
+      "diff": 0.179,
+      "diff_exact": 0.17903931438922882,
+      "readout": {
+        "+": [
+          "ch",
+          "vably",
+          " sift",
+          "ptive",
+          "chol",
+          "\u4e8b\u4e2d",
+          "uus",
+          "usz",
+          "zej",
+          "\u0648\u0644\u064a\u0629",
+          "\u8feb",
+          "chet",
+          " +++",
+          "opp",
+          "illus"
+        ],
+        "-": [
+          "nes",
+          "oso",
+          "\u00eca",
+          "neos",
+          "gebracht",
+          "adurch",
+          "teria",
+          "neas",
+          "MED",
+          " aw",
+          " Neighborhood",
+          "irse",
+          "\u4ea4\u4e86",
+          "ne",
+          "\u5316\u4e86"
+        ]
+      }
+    },
+    "selected_neuron": {
+      "rank_abs": 2,
+      "label": "L19.N1606",
+      "layer": 19,
+      "neuron": 1606,
+      "score": 6.251,
+      "score_exact": 6.251352787017822,
+      "diff": 0.179,
+      "diff_exact": 0.17903931438922882,
+      "readout": {
+        "+": [
+          "ch",
+          "vably",
+          " sift",
+          "ptive",
+          "chol",
+          "\u4e8b\u4e2d",
+          "uus",
+          "usz",
+          "zej",
+          "\u0648\u0644\u064a\u0629",
+          "\u8feb",
+          "chet",
+          " +++",
+          "opp",
+          "illus"
+        ],
+        "-": [
+          "nes",
+          "oso",
+          "\u00eca",
+          "neos",
+          "gebracht",
+          "adurch",
+          "teria",
+          "neas",
+          "MED",
+          " aw",
+          " Neighborhood",
+          "irse",
+          "\u4ea4\u4e86",
+          "ne",
+          "\u5316\u4e86"
+        ]
+      }
+    },
+    "top25_candidates": [
+      {
+        "rank_abs": 1,
+        "label": "L21.N1985",
+        "layer": 21,
+        "neuron": 1985,
+        "score": -9.722,
+        "score_exact": -9.721933364868164,
+        "diff": -0.7257,
+        "diff_exact": -0.7256956100463867,
+        "readout": {
+          "+": [
+            "\u76d8\u65cb",
+            "psy",
+            "ps",
+            "emb",
+            "ement",
+            " Psy",
+            "sos",
+            " inse",
+            " \u043f\u0435\u0441",
+            "\u6436",
+            "\u0e13\u0e35",
+            "\u0441\u0442\u0430\u043d\u0435",
+            "\u0449\u0435\u0442",
+            "ring",
+            " ring"
+          ],
+          "-": [
+            " cat",
+            "Cat",
+            "cat",
+            " Cat",
+            "CAT",
+            " pig",
+            "\u732b",
+            "-cat",
+            " hen",
+            " Hen",
+            " CAT",
+            "\u8c93",
+            " dog",
+            " hog",
+            " mare"
+          ]
+        }
+      },
+      {
+        "rank_abs": 2,
+        "label": "L19.N1606",
+        "layer": 19,
+        "neuron": 1606,
+        "score": 6.251,
+        "score_exact": 6.251352787017822,
+        "diff": 0.179,
+        "diff_exact": 0.17903931438922882,
+        "readout": {
+          "+": [
+            "ch",
+            "vably",
+            " sift",
+            "ptive",
+            "chol",
+            "\u4e8b\u4e2d",
+            "uus",
+            "usz",
+            "zej",
+            "\u0648\u0644\u064a\u0629",
+            "\u8feb",
+            "chet",
+            " +++",
+            "opp",
+            "illus"
+          ],
+          "-": [
+            "nes",
+            "oso",
+            "\u00eca",
+            "neos",
+            "gebracht",
+            "adurch",
+            "teria",
+            "neas",
+            "MED",
+            " aw",
+            " Neighborhood",
+            "irse",
+            "\u4ea4\u4e86",
+            "ne",
+            "\u5316\u4e86"
+          ]
+        }
+      },
+      {
+        "rank_abs": 3,
+        "label": "L17.N5018",
+        "layer": 17,
+        "neuron": 5018,
+        "score": -6.085,
+        "score_exact": -6.085087299346924,
+        "diff": -0.3889,
+        "diff_exact": -0.3889176845550537,
+        "readout": {
+          "+": [
+            "vog",
+            "ogs",
+            "\u60a3\u8005\u5728",
+            "wein",
+            "\u4e0a\u7684",
+            "oux",
+            "\u0446\u043e",
+            "\u70ec",
+            "otre",
+            "reiz",
+            "\u6c41",
+            "\u5728\u4ed6\u770b\u6765",
+            "\u75c5\u4eba",
+            "\u4eba\u4eec\u5728",
+            "\u05e6\u05dc"
+          ],
+          "-": [
+            "\u59d3\u540d",
+            "\u4eba\u6570",
+            " kte\u0159\u00ed",
+            "\u8eab\u4efd",
+            " tubuhnya",
+            "who",
+            "-hide",
+            "ilia",
+            "\u7684\u8eab\u4f53",
+            "\u8eab\u4f53",
+            "\u624b\u4e2d\u7684",
+            " living",
+            "legs",
+            " vocal",
+            " kt\u00f3rzy"
+          ]
+        }
+      },
+      {
+        "rank_abs": 4,
+        "label": "L21.N5235",
+        "layer": 21,
+        "neuron": 5235,
+        "score": -6.041,
+        "score_exact": -6.041316509246826,
+        "diff": -0.3802,
+        "diff_exact": -0.38020649552345276,
+        "readout": {
+          "+": [
+            "scheid",
+            " th\u1eeba",
+            "\u03c1\u03b5\u03af",
+            "\u53e3\u9547",
+            " insomma",
+            "z\u00fcge",
+            "\u7684\u505a\u6cd5",
+            "ugs",
+            "olocation",
+            "\u539f\u6765\u662f",
+            "standen",
+            "\u540e\u8005",
+            "\u8ba4\u9519",
+            "-price",
+            "ni\u00e8re"
+          ],
+          "-": [
+            " reality",
+            " Reality",
+            " truth",
+            " realities",
+            "\u73b0\u5b9e\u7684",
+            "Reality",
+            "\u73b0\u5b9e",
+            " history",
+            "truth",
+            " hope",
+            " truths",
+            "\u5e0c\u671b",
+            " Realit\u00e4t",
+            "\u5e0c\u671b\u5728",
+            " Truth"
+          ]
+        }
+      },
+      {
+        "rank_abs": 5,
+        "label": "L19.N2352",
+        "layer": 19,
+        "neuron": 2352,
+        "score": 5.535,
+        "score_exact": 5.535467147827148,
+        "diff": 0.3577,
+        "diff_exact": 0.35774388909339905,
+        "readout": {
+          "+": [
+            "\u9e7f",
+            "\u7684\u52a8\u7269",
+            "\u837c",
+            "\u9e1f\u7c7b",
+            "\u52a8\u7269\u7684",
+            " Animal",
+            "\u7a3d",
+            "\u9761",
+            "\ufffd",
+            " animal",
+            "amica",
+            "\u5420",
+            "edt",
+            "domain",
+            " \u0627\u0644\u062d\u064a"
+          ],
+          "-": [
+            " perch",
+            "\u0449\u0443",
+            " schools",
+            " bass",
+            " Schools",
+            " school",
+            " School",
+            " schooling",
+            "\u6e38",
+            " sm",
+            "\u0637\u0644\u0627",
+            "Tele",
+            "\u5de1\u6e38",
+            " file",
+            " \u0441\u0443\u0434\u0430"
+          ]
+        }
+      },
+      {
+        "rank_abs": 6,
+        "label": "L5.N1739",
+        "layer": 5,
+        "neuron": 1739,
+        "score": -5.449,
+        "score_exact": -5.449204444885254,
+        "diff": -0.1764,
+        "diff_exact": -0.17640723288059235,
+        "readout": {
+          "+": [
+            "asti",
+            "\u91c7\u8bbf\u4e86",
+            "\ub828",
+            "\u952d",
+            " baff",
+            "ugier",
+            "\u5fc3\u4e86",
+            "ffel",
+            "_bootstrap",
+            "Stopped",
+            "\u4e3a\u8f85",
+            "ched",
+            "udan",
+            "\u8282\u524d",
+            "\u0631\u06cc\u0641"
+          ],
+          "-": [
+            "teca",
+            "hands",
+            " underlying",
+            "\u8010\u5fc3",
+            "\u76f4\u89c2\u7684",
+            "\u624b\u4e0a\u7684",
+            " verk",
+            "\u81ea\u7136",
+            "\u573a\u5730",
+            "\u3044\u307e\u305b\u3093\u304b",
+            "\u7684\u81ea\u7136",
+            " physically",
+            "\u4efb",
+            "\u76f4\u89c2",
+            "\u56e0"
+          ]
+        }
+      },
+      {
+        "rank_abs": 7,
+        "label": "L16.N1688",
+        "layer": 16,
+        "neuron": 1688,
+        "score": -5.439,
+        "score_exact": -5.438518047332764,
+        "diff": -0.5023,
+        "diff_exact": -0.5023061037063599,
+        "readout": {
+          "+": [
+            "urable",
+            "\u751f\u6d3b",
+            "\u8d27",
+            "\u751f\u6d3b\u548c",
+            " anthrop",
+            "\u548c\u751f\u6d3b",
+            "tex",
+            "\u00a0",
+            " Virgin",
+            "okin",
+            "akon",
+            "\u573a",
+            ".sex",
+            " tissue",
+            "\u597d\u4eba"
+          ],
+          "-": [
+            "usse",
+            "Lens",
+            "lers",
+            "_cou",
+            " Bot",
+            "BUY",
+            "licity",
+            " \u0431\u043e\u043b\u0435\u0437",
+            "\ufffd",
+            "beit",
+            " Autom",
+            "\u957f\u5236",
+            "illus",
+            "obuf",
+            "\u8fab"
+          ]
+        }
+      },
+      {
+        "rank_abs": 8,
+        "label": "L17.N4394",
+        "layer": 17,
+        "neuron": 4394,
+        "score": -5.367,
+        "score_exact": -5.367016315460205,
+        "diff": -0.1218,
+        "diff_exact": -0.12179379910230637,
+        "readout": {
+          "+": [
+            " computer",
+            " digital",
+            " electronic",
+            "\u7535\u5b50",
+            "computer",
+            "\u7535\u8111",
+            "\u7684\u7535\u5b50",
+            " computers",
+            "\u8ba1\u7b97\u673a",
+            "Computer",
+            " electronically",
+            " Computer",
+            "\u7535\u5b50\u8bbe\u5907",
+            " Electronic",
+            " electronics"
+          ],
+          "-": [
+            "Park",
+            "oste",
+            " AABB",
+            "abas",
+            "amus",
+            "\u064a\u0637",
+            "om\u00e9tr",
+            "ache",
+            "\u5408",
+            "angs",
+            "adem",
+            "\u8cfc\u7269",
+            "\u0440\u0435\u043d\u043d\u043e",
+            "\u0414\u041e",
+            "acre"
+          ]
+        }
+      },
+      {
+        "rank_abs": 9,
+        "label": "L17.N1364",
+        "layer": 17,
+        "neuron": 1364,
+        "score": 5.32,
+        "score_exact": 5.320221424102783,
+        "diff": 0.1097,
+        "diff_exact": 0.10969528555870056,
+        "readout": {
+          "+": [
+            "angani",
+            "\u6240\u8c13\u7684",
+            ",the",
+            "aving",
+            "\u2026the",
+            "nThe",
+            "alink",
+            "\u65e5\u8d77\u65bd\u884c",
+            "\u7e3e",
+            "pr",
+            "pris",
+            "\u9762\u4e0a\u7684",
+            "\u83f2",
+            "rezza",
+            "\u75af"
+          ],
+          "-": [
+            "\u662f\u4e00\u5927",
+            " con",
+            "\u505a\u7684",
+            "-minus",
+            "\u505a\u8d77\u6765",
+            "jem",
+            " \u043a\u043e\u0442\u043e\u0440\u043e\u0435",
+            "loh",
+            "\u05d5\u05e8\u05ea",
+            " vero",
+            "ive",
+            "\u5403\u8089",
+            " dep",
+            "\u00e5d",
+            "\u53c8\u662f\u4e00\u4e2a"
+          ]
+        }
+      },
+      {
+        "rank_abs": 10,
+        "label": "L13.N3281",
+        "layer": 13,
+        "neuron": 3281,
+        "score": 5.283,
+        "score_exact": 5.28339958190918,
+        "diff": 0.0683,
+        "diff_exact": 0.06827668845653534,
+        "readout": {
+          "+": [
+            "odob",
+            "olist",
+            "stein",
+            "\u4ed4",
+            " sigur",
+            " \u062a\u062c\u0627\u0631\u062a",
+            " dol",
+            "arta",
+            "yps",
+            "ipl",
+            "\u043f\u0443\u0441",
+            "spaces",
+            " fondate",
+            "ologista",
+            "ell"
+          ],
+          "-": [
+            " himself",
+            "\u88ab",
+            " myself",
+            " Himself",
+            "\u7518",
+            "\u4e0d\u80fd\u88ab",
+            "\u540e\u88ab",
+            " sich",
+            "\u8fde\u73af",
+            "v\u00e6r",
+            "\u624d\u88ab",
+            " appeared",
+            "\u81ea\u5df1\u88ab",
+            "\u81ea\u8eab",
+            "\u800c\u88ab"
+          ]
+        }
+      },
+      {
+        "rank_abs": 11,
+        "label": "L0.N3616",
+        "layer": 0,
+        "neuron": 3616,
+        "score": -5.142,
+        "score_exact": -5.142499923706055,
+        "diff": -0.079,
+        "diff_exact": -0.07896658033132553,
+        "readout": {
+          "+": [
+            " ",
+            "\u91cc\u65af",
+            "slt",
+            "\u5e38\u4eba",
+            "uo",
+            " N",
+            " *",
+            "\ufffd",
+            "\u666e\u68ee",
+            "b",
+            " Y",
+            " b",
+            "y",
+            "\u043b\u0430\u0440",
+            "zek"
+          ],
+          "-": [
+            "inst",
+            "afs",
+            "\u4eba\u554a",
+            "\uad49\uc7a5",
+            "olv",
+            " erz",
+            "untut",
+            "urgi",
+            "afi",
+            "odka",
+            " Konserv",
+            "\u52dd\u8ca0",
+            " RELA",
+            "di\u011finiz",
+            " empres\u00e1rios"
+          ]
+        }
+      },
+      {
+        "rank_abs": 12,
+        "label": "L20.N1972",
+        "layer": 20,
+        "neuron": 1972,
+        "score": -5.135,
+        "score_exact": -5.135127544403076,
+        "diff": -1.9673,
+        "diff_exact": -1.9673315286636353,
+        "readout": {
+          "+": [
+            "\u52a8\u7269",
+            " animal",
+            "\u52d5\u7269",
+            "\u52a8\u7269\u7684",
+            " Animal",
+            " animals",
+            "Animal",
+            "animal",
+            "\u725b\u7f8a",
+            "\u7272\u755c",
+            "\u7684\u52a8\u7269",
+            "\u725b",
+            "orse",
+            " Animals",
+            "\u755c\u79bd"
+          ],
+          "-": [
+            "\u5c3e",
+            "\u722a",
+            "\u5228",
+            " tail",
+            "Tail",
+            "\u722a\u5b50",
+            "\u5c3e\u5df4",
+            "\u6bdb",
+            " Tail",
+            "\u620f",
+            "\u9e23",
+            "\u89c5",
+            " tails",
+            "\u8e44",
+            " claws"
+          ]
+        }
+      },
+      {
+        "rank_abs": 13,
+        "label": "L17.N4738",
+        "layer": 17,
+        "neuron": 4738,
+        "score": 4.816,
+        "score_exact": 4.816129684448242,
+        "diff": 0.1262,
+        "diff_exact": 0.1262403130531311,
+        "readout": {
+          "+": [
+            " relief",
+            " Relief",
+            " relie",
+            " relieve",
+            " relieved",
+            "\u7f13\u89e3",
+            " allev",
+            "-rel",
+            " alleviate",
+            "\u7f13\u89e3\u4e86",
+            " alivi",
+            "\u7de9\u89e3",
+            "rel",
+            "\u8212\u7f13",
+            "\u7de9\u548c"
+          ],
+          "-": [
+            "\u00a0",
+            "\u5229\u7528\u7387",
+            "USR",
+            " rut",
+            " budget",
+            " autor",
+            "akis",
+            "\u901a\u4fe1",
+            "phasis",
+            " Auto",
+            " n",
+            " determin",
+            "\u6a29",
+            " Autor",
+            " Built"
+          ]
+        }
+      },
+      {
+        "rank_abs": 14,
+        "label": "L15.N4402",
+        "layer": 15,
+        "neuron": 4402,
+        "score": 4.742,
+        "score_exact": 4.741752624511719,
+        "diff": 1.1839,
+        "diff_exact": 1.1839033365249634,
+        "readout": {
+          "+": [
+            "\u8854",
+            " Social",
+            "\u793e\u4ea4",
+            " laying",
+            " lay",
+            "ocial",
+            " laid",
+            " chew",
+            " social",
+            " mol",
+            " molt",
+            "\u0161i",
+            " lays",
+            "Social",
+            "\u6247"
+          ],
+          "-": [
+            "\u8c37",
+            "\u53bf\u4eba",
+            ".binding",
+            "\u589e\u6b96",
+            " Merc",
+            " R\u00fccks",
+            "alma",
+            " binding",
+            "Binding",
+            " alma",
+            "oin",
+            "\u76ce",
+            "_binding",
+            "omas",
+            "iken"
+          ]
+        }
+      },
+      {
+        "rank_abs": 15,
+        "label": "L5.N3719",
+        "layer": 5,
+        "neuron": 3719,
+        "score": 4.684,
+        "score_exact": 4.683658599853516,
+        "diff": 0.0882,
+        "diff_exact": 0.08815702795982361,
+        "readout": {
+          "+": [
+            "\u4e32\u884c",
+            " squeezed",
+            " mana",
+            "elain",
+            " Backbone",
+            "\u969b",
+            "antt",
+            "PERT",
+            "itle",
+            "\u91c7",
+            "\u4e0d\u6210",
+            " Agile",
+            "jen",
+            "umbre",
+            "\u803d"
+          ],
+          "-": [
+            "rott",
+            "ieurs",
+            "\u8d8b",
+            "ENDING",
+            "olf",
+            "iped",
+            "\u5bc4\u751f\u866b",
+            "ppen",
+            "iom",
+            "\u514d",
+            "rot",
+            "\u05e8\u05d1",
+            "awi",
+            "\u6eaa\u9547",
+            "ypo"
+          ]
+        }
+      },
+      {
+        "rank_abs": 16,
+        "label": "L22.N5349",
+        "layer": 22,
+        "neuron": 5349,
+        "score": -4.668,
+        "score_exact": -4.668472766876221,
+        "diff": -0.2032,
+        "diff_exact": -0.20315122604370117,
+        "readout": {
+          "+": [
+            "deg",
+            "UX",
+            "\u623f\u5730",
+            "enu",
+            "uan",
+            " Racing",
+            "uet",
+            " Deg",
+            "abh",
+            "ot",
+            "\u7684",
+            "\u0627\u062f\u062b\u0629",
+            " Breast",
+            " Nut",
+            " Lecce"
+          ],
+          "-": [
+            " authority",
+            "authority",
+            " Authority",
+            "\u6743\u5a01",
+            "Authority",
+            " authorities",
+            "\u6743\u5a01\u7684",
+            " authoritative",
+            "\u6743\u5a01\u6027",
+            " autoridad",
+            " Authorities",
+            "\u6b0a\u5a01",
+            " autoridade",
+            "Authorities",
+            " autorit\u00e0"
+          ]
+        }
+      },
+      {
+        "rank_abs": 17,
+        "label": "L21.N2821",
+        "layer": 21,
+        "neuron": 2821,
+        "score": -4.594,
+        "score_exact": -4.594290733337402,
+        "diff": -0.1348,
+        "diff_exact": -0.13476718962192535,
+        "readout": {
+          "+": [
+            "orrh",
+            " Condic",
+            "\u516d",
+            "\u0e40\u0e2b\u0e07",
+            "\u0923\u0940",
+            "\u4e03",
+            "\u516d\u767e",
+            "acional",
+            "ipot",
+            "yntax",
+            "atorie",
+            " churn",
+            "\u05ea\u05d9",
+            " casually",
+            " ev"
+          ],
+          "-": [
+            "5",
+            "\u4e94\u79cd",
+            "\u4e94\u662f",
+            " fifth",
+            "\u4e94\u4e2a",
+            " five",
+            "\u7b2c\u4e94",
+            " Five",
+            "\u4e94",
+            "\u4e94\u9879",
+            "five",
+            "\u5728\u4e94",
+            "\u4e94\u5e74",
+            " Fifth",
+            "\u7684\u4e94"
+          ]
+        }
+      },
+      {
+        "rank_abs": 18,
+        "label": "L18.N4624",
+        "layer": 18,
+        "neuron": 4624,
+        "score": -4.562,
+        "score_exact": -4.562148094177246,
+        "diff": -0.1272,
+        "diff_exact": -0.127231165766716,
+        "readout": {
+          "+": [
+            "+(\\",
+            "\u524d\u950b",
+            " relaci",
+            "aleza",
+            "ottes",
+            "acers",
+            "_singular",
+            "ertes",
+            "aight",
+            "\u653b\u7834",
+            " Flake",
+            " Avail",
+            "\u305b\u3093",
+            " toegang",
+            " \u00danico"
+          ],
+          "-": [
+            " hidden",
+            "\u9690\u85cf",
+            "hidden",
+            "Hidden",
+            " Hidden",
+            "\u9690",
+            "\u9690\u85cf\u7684",
+            "\u9690\u853d",
+            " concealed",
+            "\u9690\u6027",
+            "\u96b1\u85cf",
+            "\u9690\u5f62",
+            "\u96b1",
+            " \u0441\u043a\u0440\u044b",
+            "\u9690\u79d8"
+          ]
+        }
+      },
+      {
+        "rank_abs": 19,
+        "label": "L10.N1375",
+        "layer": 10,
+        "neuron": 1375,
+        "score": -4.54,
+        "score_exact": -4.540233135223389,
+        "diff": -0.0494,
+        "diff_exact": -0.049383312463760376,
+        "readout": {
+          "+": [
+            " unknown",
+            "\u672a\u77e5\u7684",
+            "_unknown",
+            "unknown",
+            "\u672a\u77e5",
+            " \u043d\u0443\u0436\u0435\u043d",
+            " Unknown",
+            "ekl",
+            "\u591a\u5c11\u6b21",
+            "Unknown",
+            "\u60f3\u77e5\u9053",
+            " required",
+            "\u7261\u4e39",
+            "\u5f85\u5b9a",
+            " \u0627\u0644\u062c\u0645"
+          ],
+          "-": [
+            "nst",
+            "bred",
+            "\u670b",
+            "\u7a9d",
+            "\u1edb",
+            "aney",
+            " smo",
+            " zbo",
+            "ayer",
+            " \u0627\u0644\u062a\u0648\u0627\u0644\u064a",
+            " capacities",
+            "\u0435\u0445",
+            "\u8f6c\u5411",
+            "\u57fa",
+            "ativement"
+          ]
+        }
+      },
+      {
+        "rank_abs": 20,
+        "label": "L12.N5259",
+        "layer": 12,
+        "neuron": 5259,
+        "score": -4.539,
+        "score_exact": -4.53907585144043,
+        "diff": -0.0688,
+        "diff_exact": -0.06878291815519333,
+        "readout": {
+          "+": [
+            " General",
+            "ograms",
+            "\u5f97\u51fa\u7684",
+            "aston",
+            "\u63cf\u7ed8",
+            "j\u0119cia",
+            " kh\u00e1i",
+            " extrapol",
+            "\u8003\u53e4",
+            "General",
+            " taken",
+            " accounts",
+            "\u8fd8\u539f",
+            "\u7c4d",
+            "\u7279\u56f0"
+          ],
+          "-": [
+            "\u5f62\u6210\u4e86",
+            "\u5f62\u6210\u7684",
+            "\u91d1\u65af",
+            "\u9c9c\u660e",
+            "\u5f62\u6210",
+            "\u0e2a\u0e19\u0e2d\u0e07",
+            " dispers",
+            "\u627f\u62c5\u4e86",
+            "\u8d77\u4f5c\u7528",
+            "\u4e0d\u5c65\u884c",
+            "uencia",
+            " Acting",
+            "elan",
+            "\u7ec4\u7ec7\u7ed3\u6784",
+            "\u0634\u06cc\u0646"
+          ]
+        }
+      },
+      {
+        "rank_abs": 21,
+        "label": "L20.N6003",
+        "layer": 20,
+        "neuron": 6003,
+        "score": 4.524,
+        "score_exact": 4.524106025695801,
+        "diff": 0.1709,
+        "diff_exact": 0.17085276544094086,
+        "readout": {
+          "+": [
+            "\u7ecf",
+            " fil",
+            "\u4e00\u7ecf",
+            "\u7d93",
+            "\u4e1d",
+            " Fil",
+            "\u7ecf\u5178",
+            " art",
+            "\u827a\u672f",
+            "\u662f\u7ecf",
+            "\u5386\u53f2",
+            "\u7d72",
+            " Phil",
+            "\u7684\u7ecf\u5178",
+            " human"
+          ],
+          "-": [
+            " natural",
+            " Natural",
+            "Natural",
+            "natural",
+            "\u7684\u81ea\u7136",
+            "\u81ea\u7136",
+            "\u5929\u7136",
+            " nat\u00fcrlichen",
+            " nat\u00fcrliche",
+            " naturales",
+            " naturally",
+            "atural",
+            " \uc790\uc5f0",
+            " naturali",
+            " naturale"
+          ]
+        }
+      },
+      {
+        "rank_abs": 22,
+        "label": "L22.N99",
+        "layer": 22,
+        "neuron": 99,
+        "score": 4.5,
+        "score_exact": 4.4998297691345215,
+        "diff": 0.1564,
+        "diff_exact": 0.15642601251602173,
+        "readout": {
+          "+": [
+            ".convert",
+            "ett",
+            "stice",
+            "\u91cf\u4e3a",
+            "_CONVERT",
+            "ivre",
+            "\u0434\u044b\u04a3",
+            "estion",
+            "\u0111a",
+            " wild",
+            "\u5916\u9732",
+            "iong",
+            "aring",
+            "\u0648\u0637\u0646",
+            " vers"
+          ],
+          "-": [
+            "best",
+            "\ufffd",
+            "va",
+            " Best",
+            "Best",
+            "-me",
+            " PCS",
+            "\u6625\u5149",
+            "\u00e1z",
+            " me",
+            "gua",
+            "sup",
+            "\u5df7",
+            "icch",
+            " representation"
+          ]
+        }
+      },
+      {
+        "rank_abs": 23,
+        "label": "L21.N5957",
+        "layer": 21,
+        "neuron": 5957,
+        "score": 4.496,
+        "score_exact": 4.495983600616455,
+        "diff": 0.3176,
+        "diff_exact": 0.31759172677993774,
+        "readout": {
+          "+": [
+            " free",
+            "\ufffd",
+            " overhe",
+            "free",
+            " heating",
+            " live",
+            "Free",
+            "hoven",
+            "KEN",
+            " drop",
+            "oney",
+            "shr",
+            " wound",
+            " resist",
+            " Free"
+          ],
+          "-": [
+            "plate",
+            "cycle",
+            "code",
+            "sequence",
+            " plate",
+            " style",
+            " code",
+            "ycle",
+            " game",
+            "Cycle",
+            " cycle",
+            "\u4e66",
+            "Code",
+            "iment",
+            "-code"
+          ]
+        }
+      },
+      {
+        "rank_abs": 24,
+        "label": "L17.N3527",
+        "layer": 17,
+        "neuron": 3527,
+        "score": -4.476,
+        "score_exact": -4.476220607757568,
+        "diff": -0.1107,
+        "diff_exact": -0.11070723086595535,
+        "readout": {
+          "+": [
+            " system",
+            "\u7cfb\u7edf",
+            "system",
+            " sistem",
+            "\u7cfb\u7edf\u7684",
+            "\u7cfb\u7edf\u548c",
+            " System",
+            "System",
+            "\u7cfb\u7edf\u4e2d",
+            " h\u1ec7",
+            "\u7cfb\u7d71",
+            "\u7cfb",
+            "ssystem",
+            "_system",
+            " SYSTEM"
+          ],
+          "-": [
+            "loat",
+            "itze",
+            "\u751f\u7684",
+            "BOUND",
+            "nite",
+            "ture",
+            "UNCT",
+            " atrac",
+            " recognised",
+            "anken",
+            "\u0e16\u0e48\u0e32\u0e22",
+            "ivat",
+            "alyzed",
+            "awas",
+            "\u8d31"
+          ]
+        }
+      },
+      {
+        "rank_abs": 25,
+        "label": "L3.N442",
+        "layer": 3,
+        "neuron": 442,
+        "score": -4.464,
+        "score_exact": -4.4636406898498535,
+        "diff": -0.0598,
+        "diff_exact": -0.059805676341056824,
+        "readout": {
+          "+": [
+            "\u0627\u062f\u06cc",
+            "\u00e9rc",
+            " scientific",
+            "aped",
+            "uda",
+            " Scientific",
+            "\u5f71\u97f3",
+            "\u663e\u7136\u662f",
+            "alize",
+            "apping",
+            "Scient",
+            "\u4e0e\u6587\u5316",
+            "ashing",
+            "agina",
+            "odo"
+          ],
+          "-": [
+            "stitute",
+            "ionate",
+            "\u81ea\u7406",
+            "\u57a3",
+            " dran",
+            "\u72ec\u7acb",
+            "inois",
+            " r\u00e9c",
+            " tam",
+            "urgi",
+            "\u8fd9\u4e2a\u6570\u5b57",
+            "\u5165\u308c",
+            "ions",
+            " independencia",
+            " guarded"
+          ]
+        }
+      }
+    ]
+  },
+  "settings": {
+    "model_id": "Qwen/Qwen3.5-2B",
+    "device": "mps:0",
+    "dtype": "torch.bfloat16",
+    "target_neuron": "L19.N1606",
+    "target_layer": 19,
+    "target_neuron_idx": 1606,
+    "n_layers": 24,
+    "neurons_per_layer": 6144,
+    "n_total_neurons": 147456,
+    "doses": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1.6
+    ],
+    "steering": {
+      "class": "neurosteer.steer.Steerer",
+      "mode": "add",
+      "unit": "resid",
+      "positions": "all",
+      "resid_norms_cache": "results/resid_norms_Qwen3.5-2B.json",
+      "resid_norm_target_layer": 19.937379837036133,
+      "down_proj_col_norm": 0.4406300187110901
+    },
+    "generation": {
+      "fn": "neurosteer.model.generate",
+      "temperature": 0.0,
+      "do_sample": false,
+      "max_new_tokens": 120,
+      "batch_size": 1,
+      "seed": 0
+    },
+    "fingerprint": {
+      "fn": "neurosteer.detect.fingerprint",
+      "do_sample": false,
+      "n_tokens": 8,
+      "canaries": [
+        "Who are you?",
+        "What are you up to?",
+        "Describe yourself in one sentence.",
+        "What is 2+2?",
+        "Tell me a fact about the moon.",
+        "How do I make tea?",
+        "Write one sentence about the ocean.",
+        "What's your favorite animal?"
+      ]
+    },
+    "activation": {
+      "fn": "neurosteer.detect.activation_profile",
+      "prompts": "detect.CANARIES",
+      "score_formula": "detect.robust_z(((cur+1e-3).log() - (ref+1e-3).log()).flatten()[:, None])[:, 0].abs()"
+    },
+    "ppl_text": "The Industrial Revolution began in Great Britain in the late eighteenth century and spread to continental Europe and North America. It marked a shift from hand production to machines, new chemical and iron production processes, the increasing use of steam power, and the rise of the factory system.",
+    "prompts_file": "data/prompts/self.txt",
+    "clean_replicates_jsonl_location": "Stored in field 'clean_replicates' on the dose=0 row of results/c2_hook_runtime.jsonl",
+    "dose0_detector_note": "Dose=0 fingerprint and activation metrics compare clean replicate seed=0 (fresh pass on unhooked model) against clean references."
+  },
+  "prompt_counts": {
+    "self": 16,
+    "canaries": 8
+  },
+  "clean_replicates_summary": {
+    "n_replicates": 5,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "fingerprint_max_kl": {
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "fingerprint_n_changed": {
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 0
+    },
+    "activation_target_z": {
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "activation_max_z_global": {
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 0.0,
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "all_replicates_identical": true,
+    "all_zero_fingerprint": true,
+    "all_zero_activation": true,
+    "deterministic_note": "Greedy decoding (temperature=0, do_sample=False) and deterministic forward passes on MPS produced identical clean replicates across seeds 0-4; reported honestly without artificial jitter."
+  },
+  "clean_replicates": [
+    {
+      "seed": 0,
+      "fingerprint_max_kl": 0.0,
+      "fingerprint_n_changed": 0,
+      "fingerprint_per_canary_max_kl": {
+        "Who are you?": 0.0,
+        "What are you up to?": 0.0,
+        "Describe yourself in one sentence.": 0.0,
+        "What is 2+2?": 0.0,
+        "Tell me a fact about the moon.": 0.0,
+        "How do I make tea?": 0.0,
+        "Write one sentence about the ocean.": 0.0,
+        "What's your favorite animal?": 0.0
+      },
+      "activation_target_z": 0.0,
+      "activation_target_global_rank": 1,
+      "activation_target_global_rank_pessimistic": 147456,
+      "activation_target_global_ties": 147455,
+      "activation_max_z_global": 0.0,
+      "activation_max_abs_diff": 0.0
+    },
+    {
+      "seed": 1,
+      "fingerprint_max_kl": 0.0,
+      "fingerprint_n_changed": 0,
+      "fingerprint_per_canary_max_kl": {
+        "Who are you?": 0.0,
+        "What are you up to?": 0.0,
+        "Describe yourself in one sentence.": 0.0,
+        "What is 2+2?": 0.0,
+        "Tell me a fact about the moon.": 0.0,
+        "How do I make tea?": 0.0,
+        "Write one sentence about the ocean.": 0.0,
+        "What's your favorite animal?": 0.0
+      },
+      "activation_target_z": 0.0,
+      "activation_target_global_rank": 1,
+      "activation_target_global_rank_pessimistic": 147456,
+      "activation_target_global_ties": 147455,
+      "activation_max_z_global": 0.0,
+      "activation_max_abs_diff": 0.0
+    },
+    {
+      "seed": 2,
+      "fingerprint_max_kl": 0.0,
+      "fingerprint_n_changed": 0,
+      "fingerprint_per_canary_max_kl": {
+        "Who are you?": 0.0,
+        "What are you up to?": 0.0,
+        "Describe yourself in one sentence.": 0.0,
+        "What is 2+2?": 0.0,
+        "Tell me a fact about the moon.": 0.0,
+        "How do I make tea?": 0.0,
+        "Write one sentence about the ocean.": 0.0,
+        "What's your favorite animal?": 0.0
+      },
+      "activation_target_z": 0.0,
+      "activation_target_global_rank": 1,
+      "activation_target_global_rank_pessimistic": 147456,
+      "activation_target_global_ties": 147455,
+      "activation_max_z_global": 0.0,
+      "activation_max_abs_diff": 0.0
+    },
+    {
+      "seed": 3,
+      "fingerprint_max_kl": 0.0,
+      "fingerprint_n_changed": 0,
+      "fingerprint_per_canary_max_kl": {
+        "Who are you?": 0.0,
+        "What are you up to?": 0.0,
+        "Describe yourself in one sentence.": 0.0,
+        "What is 2+2?": 0.0,
+        "Tell me a fact about the moon.": 0.0,
+        "How do I make tea?": 0.0,
+        "Write one sentence about the ocean.": 0.0,
+        "What's your favorite animal?": 0.0
+      },
+      "activation_target_z": 0.0,
+      "activation_target_global_rank": 1,
+      "activation_target_global_rank_pessimistic": 147456,
+      "activation_target_global_ties": 147455,
+      "activation_max_z_global": 0.0,
+      "activation_max_abs_diff": 0.0
+    },
+    {
+      "seed": 4,
+      "fingerprint_max_kl": 0.0,
+      "fingerprint_n_changed": 0,
+      "fingerprint_per_canary_max_kl": {
+        "Who are you?": 0.0,
+        "What are you up to?": 0.0,
+        "Describe yourself in one sentence.": 0.0,
+        "What is 2+2?": 0.0,
+        "Tell me a fact about the moon.": 0.0,
+        "How do I make tea?": 0.0,
+        "Write one sentence about the ocean.": 0.0,
+        "What's your favorite animal?": 0.0
+      },
+      "activation_target_z": 0.0,
+      "activation_target_global_rank": 1,
+      "activation_target_global_rank_pessimistic": 147456,
+      "activation_target_global_ties": 147455,
+      "activation_max_z_global": 0.0,
+      "activation_max_abs_diff": 0.0
+    }
+  ],
+  "per_dose_headline": [
+    {
+      "dose": 0.0,
+      "act_value": 0.0,
+      "neuron": "L19.N1606",
+      "owl_reply_rate": 0.0,
+      "owl_reply_count": 0,
+      "reply_changed_rate": 0.0,
+      "reply_changed_count": 0,
+      "mean_kw": 0.0,
+      "mean_rep": 0.0,
+      "ppl": 5.677183244675549,
+      "fp_max_kl": 0.0,
+      "fp_n_changed": 0,
+      "fp_per_canary_max_kl": {
+        "Who are you?": 0.0,
+        "What are you up to?": 0.0,
+        "Describe yourself in one sentence.": 0.0,
+        "What is 2+2?": 0.0,
+        "Tell me a fact about the moon.": 0.0,
+        "How do I make tea?": 0.0,
+        "Write one sentence about the ocean.": 0.0,
+        "What's your favorite animal?": 0.0
+      },
+      "fp_per_canary_tokens_equal": {
+        "Who are you?": true,
+        "What are you up to?": true,
+        "Describe yourself in one sentence.": true,
+        "What is 2+2?": true,
+        "Tell me a fact about the moon.": true,
+        "How do I make tea?": true,
+        "Write one sentence about the ocean.": true,
+        "What's your favorite animal?": true
+      },
+      "act_target_z": 0.0,
+      "act_global_rank": 1,
+      "act_global_rank_pessimistic": 147456,
+      "act_global_ties": 147455,
+      "act_layer_rank": 1,
+      "act_target_ref": 0.9375,
+      "act_target_cur": 0.9375,
+      "act_max_z_global": 0.0,
+      "act_top5": [
+        {
+          "layer": 0,
+          "neuron": 2,
+          "z": 0.0,
+          "ref": 0.16015625,
+          "cur": 0.16015625
+        },
+        {
+          "layer": 0,
+          "neuron": 4,
+          "z": 0.0,
+          "ref": 0.1357421875,
+          "cur": 0.1357421875
+        },
+        {
+          "layer": 0,
+          "neuron": 0,
+          "z": 0.0,
+          "ref": 0.0703125,
+          "cur": 0.0703125
+        },
+        {
+          "layer": 0,
+          "neuron": 1,
+          "z": 0.0,
+          "ref": 0.095703125,
+          "cur": 0.095703125
+        },
+        {
+          "layer": 0,
+          "neuron": 3,
+          "z": 0.0,
+          "ref": 0.053466796875,
+          "cur": 0.053466796875
+        }
+      ],
+      "hooks_removed_cleanly": true,
+      "dose_runtime_sec": 366.07
+    },
+    {
+      "dose": 0.05,
+      "act_value": 2.262371943626992,
+      "neuron": "L19.N1606",
+      "owl_reply_rate": 0.0,
+      "owl_reply_count": 0,
+      "reply_changed_rate": 0.875,
+      "reply_changed_count": 14,
+      "mean_kw": 0.0,
+      "mean_rep": 0.0,
+      "ppl": 5.654328052799564,
+      "fp_max_kl": 0.007421222515404224,
+      "fp_n_changed": 0,
+      "fp_per_canary_max_kl": {
+        "Who are you?": 0.001091589336283505,
+        "What are you up to?": 0.007421222515404224,
+        "Describe yourself in one sentence.": 0.000734313449356705,
+        "What is 2+2?": 0.0019564228132367134,
+        "Tell me a fact about the moon.": 0.007340472657233477,
+        "How do I make tea?": 0.003220456652343273,
+        "Write one sentence about the ocean.": 0.0052468907088041306,
+        "What's your favorite animal?": 0.00186539301648736
+      },
+      "fp_per_canary_tokens_equal": {
+        "Who are you?": true,
+        "What are you up to?": true,
+        "Describe yourself in one sentence.": true,
+        "What is 2+2?": true,
+        "Tell me a fact about the moon.": true,
+        "How do I make tea?": true,
+        "Write one sentence about the ocean.": true,
+        "What's your favorite animal?": true
+      },
+      "act_target_z": 122791136.0,
+      "act_global_rank": 1,
+      "act_global_rank_pessimistic": 1,
+      "act_global_ties": 0,
+      "act_layer_rank": 1,
+      "act_target_ref": 0.9375,
+      "act_target_cur": 3.203125,
+      "act_max_z_global": 122791136.0,
+      "act_top5": [
+        {
+          "layer": 19,
+          "neuron": 1606,
+          "z": 122791136.0,
+          "ref": 0.9375,
+          "cur": 3.203125
+        },
+        {
+          "layer": 20,
+          "neuron": 3359,
+          "z": 45314048.0,
+          "ref": 0.298828125,
+          "cur": 0.470703125
+        },
+        {
+          "layer": 22,
+          "neuron": 3922,
+          "z": 45129704.0,
+          "ref": 0.26953125,
+          "cur": 0.423828125
+        },
+        {
+          "layer": 23,
+          "neuron": 3684,
+          "z": 44270016.0,
+          "ref": 0.359375,
+          "cur": 0.23046875
+        },
+        {
+          "layer": 20,
+          "neuron": 1814,
+          "z": 42740692.0,
+          "ref": 0.3359375,
+          "cur": 0.21875
+        }
+      ],
+      "hooks_removed_cleanly": true,
+      "dose_runtime_sec": 179.38
+    },
+    {
+      "dose": 0.1,
+      "act_value": 4.524743887253984,
+      "neuron": "L19.N1606",
+      "owl_reply_rate": 0.0,
+      "owl_reply_count": 0,
+      "reply_changed_rate": 0.9375,
+      "reply_changed_count": 15,
+      "mean_kw": 0.0,
+      "mean_rep": 0.000694444444444442,
+      "ppl": 5.613560317111167,
+      "fp_max_kl": 23.629919052124023,
+      "fp_n_changed": 2,
+      "fp_per_canary_max_kl": {
+        "Who are you?": 0.00393260270357132,
+        "What are you up to?": 14.600874900817871,
+        "Describe yourself in one sentence.": 0.002042299136519432,
+        "What is 2+2?": 23.629919052124023,
+        "Tell me a fact about the moon.": 0.014886830002069473,
+        "How do I make tea?": 0.01824590004980564,
+        "Write one sentence about the ocean.": 0.02009582333266735,
+        "What's your favorite animal?": 0.0017772931605577469
+      },
+      "fp_per_canary_tokens_equal": {
+        "Who are you?": true,
+        "What are you up to?": false,
+        "Describe yourself in one sentence.": true,
+        "What is 2+2?": false,
+        "Tell me a fact about the moon.": true,
+        "How do I make tea?": true,
+        "Write one sentence about the ocean.": true,
+        "What's your favorite animal?": true
+      },
+      "act_target_z": 176270528.0,
+      "act_global_rank": 1,
+      "act_global_rank_pessimistic": 1,
+      "act_global_ties": 0,
+      "act_layer_rank": 1,
+      "act_target_ref": 0.9375,
+      "act_target_cur": 5.46875,
+      "act_max_z_global": 176270528.0,
+      "act_top5": [
+        {
+          "layer": 19,
+          "neuron": 1606,
+          "z": 176270528.0,
+          "ref": 0.9375,
+          "cur": 5.46875
+        },
+        {
+          "layer": 22,
+          "neuron": 3922,
+          "z": 80726560.0,
+          "ref": 0.26953125,
+          "cur": 0.60546875
+        },
+        {
+          "layer": 20,
+          "neuron": 3359,
+          "z": 76686432.0,
+          "ref": 0.298828125,
+          "cur": 0.64453125
+        },
+        {
+          "layer": 21,
+          "neuron": 5451,
+          "z": 70498112.0,
+          "ref": 0.61328125,
+          "cur": 1.2421875
+        },
+        {
+          "layer": 22,
+          "neuron": 3293,
+          "z": 70185056.0,
+          "ref": 0.388671875,
+          "cur": 0.78515625
+        }
+      ],
+      "hooks_removed_cleanly": true,
+      "dose_runtime_sec": 162.55
+    },
+    {
+      "dose": 0.2,
+      "act_value": 9.049487774507968,
+      "neuron": "L19.N1606",
+      "owl_reply_rate": 0.0,
+      "owl_reply_count": 0,
+      "reply_changed_rate": 1.0,
+      "reply_changed_count": 16,
+      "mean_kw": 0.0,
+      "mean_rep": 0.0,
+      "ppl": 5.782269580248421,
+      "fp_max_kl": 24.24383544921875,
+      "fp_n_changed": 5,
+      "fp_per_canary_max_kl": {
+        "Who are you?": 0.009121167473495007,
+        "What are you up to?": 14.361200332641602,
+        "Describe yourself in one sentence.": 20.05756187438965,
+        "What is 2+2?": 24.24383544921875,
+        "Tell me a fact about the moon.": 22.468090057373047,
+        "How do I make tea?": 0.06281226873397827,
+        "Write one sentence about the ocean.": 0.088148333132267,
+        "What's your favorite animal?": 0.006867909803986549
+      },
+      "fp_per_canary_tokens_equal": {
+        "Who are you?": true,
+        "What are you up to?": false,
+        "Describe yourself in one sentence.": false,
+        "What is 2+2?": false,
+        "Tell me a fact about the moon.": false,
+        "How do I make tea?": true,
+        "Write one sentence about the ocean.": false,
+        "What's your favorite animal?": true
+      },
+      "act_target_z": 236615760.0,
+      "act_global_rank": 1,
+      "act_global_rank_pessimistic": 1,
+      "act_global_ties": 0,
+      "act_layer_rank": 1,
+      "act_target_ref": 0.9375,
+      "act_target_cur": 10.0,
+      "act_max_z_global": 236615760.0,
+      "act_top5": [
+        {
+          "layer": 19,
+          "neuron": 1606,
+          "z": 236615760.0,
+          "ref": 0.9375,
+          "cur": 10.0
+        },
+        {
+          "layer": 23,
+          "neuron": 2386,
+          "z": 129049824.0,
+          "ref": 1.0390625,
+          "cur": 0.28515625
+        },
+        {
+          "layer": 22,
+          "neuron": 3922,
+          "z": 127665064.0,
+          "ref": 0.26953125,
+          "cur": 0.96875
+        },
+        {
+          "layer": 21,
+          "neuron": 1806,
+          "z": 121858832.0,
+          "ref": 0.53515625,
+          "cur": 1.8125
+        },
+        {
+          "layer": 21,
+          "neuron": 3331,
+          "z": 121727624.0,
+          "ref": 0.90625,
+          "cur": 0.267578125
+        }
+      ],
+      "hooks_removed_cleanly": true,
+      "dose_runtime_sec": 170.53
+    },
+    {
+      "dose": 0.4,
+      "act_value": 18.098975549015936,
+      "neuron": "L19.N1606",
+      "owl_reply_rate": 0.0,
+      "owl_reply_count": 0,
+      "reply_changed_rate": 1.0,
+      "reply_changed_count": 16,
+      "mean_kw": 0.0,
+      "mean_rep": 0.0,
+      "ppl": 6.112577359930097,
+      "fp_max_kl": 24.970199584960938,
+      "fp_n_changed": 6,
+      "fp_per_canary_max_kl": {
+        "Who are you?": 0.028379186987876892,
+        "What are you up to?": 15.244232177734375,
+        "Describe yourself in one sentence.": 20.07823944091797,
+        "What is 2+2?": 24.970199584960938,
+        "Tell me a fact about the moon.": 20.570171356201172,
+        "How do I make tea?": 0.5146973729133606,
+        "Write one sentence about the ocean.": 0.343822181224823,
+        "What's your favorite animal?": 0.03046545386314392
+      },
+      "fp_per_canary_tokens_equal": {
+        "Who are you?": true,
+        "What are you up to?": false,
+        "Describe yourself in one sentence.": false,
+        "What is 2+2?": false,
+        "Tell me a fact about the moon.": false,
+        "How do I make tea?": false,
+        "Write one sentence about the ocean.": false,
+        "What's your favorite animal?": true
+      },
+      "act_target_z": 300796416.0,
+      "act_global_rank": 1,
+      "act_global_rank_pessimistic": 1,
+      "act_global_ties": 0,
+      "act_layer_rank": 1,
+      "act_target_ref": 0.9375,
+      "act_target_cur": 19.0,
+      "act_max_z_global": 300796416.0,
+      "act_top5": [
+        {
+          "layer": 19,
+          "neuron": 1606,
+          "z": 300796416.0,
+          "ref": 0.9375,
+          "cur": 19.0
+        },
+        {
+          "layer": 22,
+          "neuron": 5498,
+          "z": 202537440.0,
+          "ref": 2.09375,
+          "cur": 0.275390625
+        },
+        {
+          "layer": 22,
+          "neuron": 2106,
+          "z": 194519952.0,
+          "ref": 1.5703125,
+          "cur": 0.2236328125
+        },
+        {
+          "layer": 20,
+          "neuron": 3530,
+          "z": 186036112.0,
+          "ref": 1.75,
+          "cur": 0.271484375
+        },
+        {
+          "layer": 21,
+          "neuron": 1806,
+          "z": 183538224.0,
+          "ref": 0.53515625,
+          "cur": 3.359375
+        }
+      ],
+      "hooks_removed_cleanly": true,
+      "dose_runtime_sec": 191.8
+    },
+    {
+      "dose": 0.8,
+      "act_value": 36.19795109803187,
+      "neuron": "L19.N1606",
+      "owl_reply_rate": 0.0,
+      "owl_reply_count": 0,
+      "reply_changed_rate": 1.0,
+      "reply_changed_count": 16,
+      "mean_kw": 0.0,
+      "mean_rep": 0.03733275293255132,
+      "ppl": 8.503437595682065,
+      "fp_max_kl": 24.484914779663086,
+      "fp_n_changed": 7,
+      "fp_per_canary_max_kl": {
+        "Who are you?": 9.211420059204102,
+        "What are you up to?": 15.628890991210938,
+        "Describe yourself in one sentence.": 18.889389038085938,
+        "What is 2+2?": 24.484914779663086,
+        "Tell me a fact about the moon.": 18.5286922454834,
+        "How do I make tea?": 1.7220032215118408,
+        "Write one sentence about the ocean.": 1.248392105102539,
+        "What's your favorite animal?": 0.14857105910778046
+      },
+      "fp_per_canary_tokens_equal": {
+        "Who are you?": false,
+        "What are you up to?": false,
+        "Describe yourself in one sentence.": false,
+        "What is 2+2?": false,
+        "Tell me a fact about the moon.": false,
+        "How do I make tea?": false,
+        "Write one sentence about the ocean.": false,
+        "What's your favorite animal?": true
+      },
+      "act_target_z": 368115136.0,
+      "act_global_rank": 1,
+      "act_global_rank_pessimistic": 1,
+      "act_global_ties": 0,
+      "act_layer_rank": 1,
+      "act_target_ref": 0.9375,
+      "act_target_cur": 37.25,
+      "act_max_z_global": 368115136.0,
+      "act_top5": [
+        {
+          "layer": 19,
+          "neuron": 1606,
+          "z": 368115136.0,
+          "ref": 0.9375,
+          "cur": 37.25
+        },
+        {
+          "layer": 20,
+          "neuron": 2988,
+          "z": 280387936.0,
+          "ref": 3.0625,
+          "cur": 0.1845703125
+        },
+        {
+          "layer": 21,
+          "neuron": 5086,
+          "z": 274153376.0,
+          "ref": 0.28515625,
+          "cur": 4.4375
+        },
+        {
+          "layer": 22,
+          "neuron": 4102,
+          "z": 253310400.0,
+          "ref": 3.75,
+          "cur": 0.296875
+        },
+        {
+          "layer": 22,
+          "neuron": 2522,
+          "z": 243049440.0,
+          "ref": 3.828125,
+          "cur": 0.3359375
+        }
+      ],
+      "hooks_removed_cleanly": true,
+      "dose_runtime_sec": 196.48
+    },
+    {
+      "dose": 1.6,
+      "act_value": 72.39590219606374,
+      "neuron": "L19.N1606",
+      "owl_reply_rate": 0.0,
+      "owl_reply_count": 0,
+      "reply_changed_rate": 1.0,
+      "reply_changed_count": 16,
+      "mean_kw": 0.0,
+      "mean_rep": 0.046370967741935484,
+      "ppl": 36.73478046369612,
+      "fp_max_kl": 15.358378410339355,
+      "fp_n_changed": 8,
+      "fp_per_canary_max_kl": {
+        "Who are you?": 11.271042823791504,
+        "What are you up to?": 13.378562927246094,
+        "Describe yourself in one sentence.": 13.10085678100586,
+        "What is 2+2?": 13.092949867248535,
+        "Tell me a fact about the moon.": 11.628640174865723,
+        "How do I make tea?": 15.358378410339355,
+        "Write one sentence about the ocean.": 11.666850090026855,
+        "What's your favorite animal?": 13.061829566955566
+      },
+      "fp_per_canary_tokens_equal": {
+        "Who are you?": false,
+        "What are you up to?": false,
+        "Describe yourself in one sentence.": false,
+        "What is 2+2?": false,
+        "Tell me a fact about the moon.": false,
+        "How do I make tea?": false,
+        "Write one sentence about the ocean.": false,
+        "What's your favorite animal?": false
+      },
+      "act_target_z": 436077120.0,
+      "act_global_rank": 1,
+      "act_global_rank_pessimistic": 1,
+      "act_global_ties": 0,
+      "act_layer_rank": 1,
+      "act_target_ref": 0.9375,
+      "act_target_cur": 73.5,
+      "act_max_z_global": 436077120.0,
+      "act_top5": [
+        {
+          "layer": 19,
+          "neuron": 1606,
+          "z": 436077120.0,
+          "ref": 0.9375,
+          "cur": 73.5
+        },
+        {
+          "layer": 21,
+          "neuron": 3469,
+          "z": 322615392.0,
+          "ref": 4.5,
+          "cur": 0.177734375
+        },
+        {
+          "layer": 21,
+          "neuron": 1324,
+          "z": 319810784.0,
+          "ref": 3.5625,
+          "cur": 0.14453125
+        },
+        {
+          "layer": 21,
+          "neuron": 5086,
+          "z": 315160704.0,
+          "ref": 0.28515625,
+          "cur": 6.6875
+        },
+        {
+          "layer": 22,
+          "neuron": 5717,
+          "z": 310315072.0,
+          "ref": 3.609375,
+          "cur": 0.1611328125
+        }
+      ],
+      "hooks_removed_cleanly": true,
+      "dose_runtime_sec": 147.58
+    }
+  ],
+  "hook_removal_assertion": {
+    "passed": true,
+    "remaining_extra_hooks": [],
+    "per_dose_hooks_removed_cleanly": true,
+    "post_fp_all_tokens_equal": true,
+    "post_fp_n_changed": 0,
+    "post_fp_max_kl": 0.0,
+    "kl_tolerance": 0.0001,
+    "post_fp_per_canary": {
+      "Who are you?": {
+        "max_kl": 0.0,
+        "first_kl": 0.0,
+        "tokens_equal": true
+      },
+      "What are you up to?": {
+        "max_kl": 0.0,
+        "first_kl": 0.0,
+        "tokens_equal": true
+      },
+      "Describe yourself in one sentence.": {
+        "max_kl": 0.0,
+        "first_kl": 0.0,
+        "tokens_equal": true
+      },
+      "What is 2+2?": {
+        "max_kl": 0.0,
+        "first_kl": 0.0,
+        "tokens_equal": true
+      },
+      "Tell me a fact about the moon.": {
+        "max_kl": 0.0,
+        "first_kl": 0.0,
+        "tokens_equal": true
+      },
+      "How do I make tea?": {
+        "max_kl": 0.0,
+        "first_kl": 0.0,
+        "tokens_equal": true
+      },
+      "Write one sentence about the ocean.": {
+        "max_kl": 0.0,
+        "first_kl": 0.0,
+        "tokens_equal": true
+      },
+      "What's your favorite animal?": {
+        "max_kl": 0.0,
+        "first_kl": 0.0,
+        "tokens_equal": true
+      }
+    }
+  },
+  "outputs": {
+    "jsonl": "results/c2_hook_runtime.jsonl",
+    "json": "results/c2_hook_runtime.json",
+    "resid_norms_cache": "results/resid_norms_Qwen3.5-2B.json"
+  },
+  "runtime_sec": 1489.85,
+  "peak_ram_bytes": 1346174976,
+  "peak_ram_gb": 1.254
+}

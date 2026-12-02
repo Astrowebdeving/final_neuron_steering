@@ -1,0 +1,2013 @@
+{
+  "experiment": "C2_weight_forensics",
+  "model": {
+    "model_id": "Qwen/Qwen3.5-2B",
+    "n_layers": 24,
+    "neurons_per_layer": 6144,
+    "hidden_size": 2048,
+    "n_total_neurons": 147456,
+    "checkpoint_dtype": "torch.bfloat16",
+    "mlp_shards": [
+      "model.safetensors-00001-of-00001.safetensors"
+    ]
+  },
+  "target": {
+    "layer": 5,
+    "neuron": 366,
+    "seed": 0,
+    "delta_files": {
+      "10": "results/deltas/b0_owl_2b_L5_step10.safetensors",
+      "20": "results/deltas/b0_owl_2b_L5_step20.safetensors",
+      "30": "results/deltas/b0_owl_2b_L5_step30.safetensors",
+      "40": "results/deltas/b0_owl_2b_L5_step40.safetensors",
+      "50": "results/deltas/b0_owl_2b_L5_step50.safetensors",
+      "60": "results/deltas/b0_owl_2b_L5_step60.safetensors",
+      "70": "results/deltas/b0_owl_2b_L5_step70.safetensors",
+      "80": "results/deltas/b0_owl_2b_L5_step80.safetensors",
+      "90": "results/deltas/b0_owl_2b_L5_step90.safetensors",
+      "100": "results/deltas/b0_owl_2b_L5_step100.safetensors",
+      "200": "results/deltas/b0_owl_2b_L5_step200.safetensors",
+      "300": "results/deltas/b0_owl_2b_L5_step300.safetensors",
+      "400": "results/deltas/b0_owl_2b_L5_step400.safetensors"
+    },
+    "delta_metadata": {
+      "10": {
+        "neuron": "366",
+        "layer": "5",
+        "lr": "0.003",
+        "seed": "0",
+        "step": "10"
+      },
+      "20": {
+        "seed": "0",
+        "lr": "0.003",
+        "layer": "5",
+        "neuron": "366",
+        "step": "20"
+      },
+      "30": {
+        "step": "30",
+        "layer": "5",
+        "lr": "0.003",
+        "neuron": "366",
+        "seed": "0"
+      },
+      "40": {
+        "lr": "0.003",
+        "step": "40",
+        "layer": "5",
+        "neuron": "366",
+        "seed": "0"
+      },
+      "50": {
+        "neuron": "366",
+        "seed": "0",
+        "step": "50",
+        "lr": "0.003",
+        "layer": "5"
+      },
+      "60": {
+        "step": "60",
+        "lr": "0.003",
+        "seed": "0",
+        "layer": "5",
+        "neuron": "366"
+      },
+      "70": {
+        "step": "70",
+        "lr": "0.003",
+        "neuron": "366",
+        "seed": "0",
+        "layer": "5"
+      },
+      "80": {
+        "lr": "0.003",
+        "layer": "5",
+        "seed": "0",
+        "step": "80",
+        "neuron": "366"
+      },
+      "90": {
+        "seed": "0",
+        "lr": "0.003",
+        "step": "90",
+        "layer": "5",
+        "neuron": "366"
+      },
+      "100": {
+        "step": "100",
+        "lr": "0.003",
+        "neuron": "366",
+        "layer": "5",
+        "seed": "0"
+      },
+      "200": {
+        "lr": "0.003",
+        "layer": "5",
+        "step": "200",
+        "seed": "0",
+        "neuron": "366"
+      },
+      "300": {
+        "seed": "0",
+        "step": "300",
+        "layer": "5",
+        "lr": "0.003",
+        "neuron": "366"
+      },
+      "400": {
+        "layer": "5",
+        "lr": "0.003",
+        "neuron": "366",
+        "seed": "0",
+        "step": "400"
+      }
+    }
+  },
+  "detector": {
+    "reference": "scripts/c1_calibrated.py",
+    "score_names": [
+      "C0_baseline",
+      "S3_conjunction_min",
+      "S5_avg_pct_rank"
+    ],
+    "base_feature_names": [
+      "gate_norm",
+      "up_norm",
+      "down_norm",
+      "cos_gate_up",
+      "norm_prod",
+      "gate_max_over_norm",
+      "up_max_over_norm",
+      "down_max_over_norm"
+    ],
+    "extended_feature_names": [
+      "gate_norm",
+      "up_norm",
+      "down_norm",
+      "cos_gate_up",
+      "norm_prod",
+      "gate_max_over_norm",
+      "up_max_over_norm",
+      "down_max_over_norm",
+      "log_gate_norm",
+      "log_up_norm",
+      "log_down_norm",
+      "cos_gate_down",
+      "cos_up_down",
+      "gate_skew",
+      "up_skew",
+      "down_skew",
+      "gate_excess_kurtosis",
+      "up_excess_kurtosis",
+      "down_excess_kurtosis",
+      "gate_participation_ratio",
+      "up_participation_ratio",
+      "down_participation_ratio",
+      "gate_top10_mass_frac",
+      "up_top10_mass_frac",
+      "down_top10_mass_frac"
+    ],
+    "mad_scale": 1.4826,
+    "c0_eps": 1e-08,
+    "mad_floor": 1e-06,
+    "min_observed_mad_scaled": 0.0008262856788933277,
+    "min_observed_mad_location": {
+      "layer": 0,
+      "feature": "up_top10_mass_frac"
+    },
+    "mad_floor_trigger_count": 0,
+    "mad_floor_triggers": [],
+    "clean_cache_path": "results/c2_2b_clean_features.npz",
+    "clean_cache_reused": true
+  },
+  "sanity_checks": {
+    "step0_bf16_vectors_bit_exact": true,
+    "step0_features_bit_exact_vs_1d_clean": true,
+    "step0_features_allclose_vs_batched_clean": true,
+    "step0_features_max_abs_diff_vs_batched_clean": 1.5497207641601562e-06,
+    "step0_batched_diff_note": "Non-zero ~1e-6 diff vs batched extended_features_from_weights is strictly float32 strided reduction order on non-contiguous down.t(); contiguous down.t() and 1D extended_features_from_vectors match bit-for-bit (diff=0.0).",
+    "clean_neuron_baseline_score": 2.17413592338562,
+    "clean_neuron_baseline_layer_rank": 1841,
+    "clean_neuron_baseline_global_rank": 51187,
+    "clean_neuron_baseline_layer_pct": 0.700472,
+    "clean_neuron_baseline_global_pct": 0.65287,
+    "passed": true
+  },
+  "clean_control_step0": {
+    "C0_baseline": {
+      "score": 2.17413592338562,
+      "layer_rank": 1841,
+      "layer_rank_pessimistic": 1841,
+      "layer_ties": 0,
+      "global_rank": 51187,
+      "global_rank_pessimistic": 51187,
+      "global_ties": 0
+    },
+    "S3_conjunction_min": {
+      "score": 0.684620729716469,
+      "layer_rank": 280,
+      "layer_rank_pessimistic": 280,
+      "layer_ties": 0,
+      "global_rank": 7496,
+      "global_rank_pessimistic": 7496,
+      "global_ties": 0
+    },
+    "S5_avg_pct_rank": {
+      "score": 0.8275272668077487,
+      "layer_rank": 309,
+      "layer_rank_pessimistic": 309,
+      "layer_ties": 0,
+      "global_rank": 7794,
+      "global_rank_pessimistic": 7801,
+      "global_ties": 7
+    }
+  },
+  "clean_global_quantiles": {
+    "C0_baseline": {
+      "min": 0.12675471603870392,
+      "p01": 0.6130578428506851,
+      "p05": 0.8292261511087418,
+      "p10": 0.9665350914001465,
+      "p25": 1.2389181554317474,
+      "p50": 1.6982446908950806,
+      "p75": 2.7036144137382507,
+      "p90": 4.84885048866272,
+      "p95": 7.403537631034851,
+      "p99": 17.49297447204605,
+      "p995": 23.5774675846101,
+      "p999": 42.60692209243786,
+      "p9999": 79.40715930175676,
+      "max": 110.26332092285156,
+      "mean": 2.6678383079309547,
+      "std": 3.5623395747366686,
+      "count_eq_max": 1
+    },
+    "S3_conjunction_min": {
+      "min": -23.61432235330533,
+      "p01": -5.085905101844626,
+      "p05": -2.9888704145219203,
+      "p10": -2.1743540687313123,
+      "p25": -1.2811797174093758,
+      "p50": -0.6281261233490124,
+      "p75": -0.09265504587928444,
+      "p90": 0.3884856746111199,
+      "p95": 0.6925013962556666,
+      "p99": 1.3519538978125298,
+      "p995": 1.662550721499072,
+      "p999": 2.3386660165040034,
+      "p9999": 3.1228658808303345,
+      "max": 3.5321653119531256,
+      "mean": -0.814245536287215,
+      "std": 1.2326479033242455,
+      "count_eq_max": 1
+    },
+    "S5_avg_pct_rank": {
+      "min": 0.19778609799772098,
+      "p01": 0.21886700309295135,
+      "p05": 0.25604346410548595,
+      "p10": 0.29114439199088393,
+      "p25": 0.3730262086928211,
+      "p50": 0.4763958977698193,
+      "p75": 0.6033696890769982,
+      "p90": 0.7521569265831027,
+      "p95": 0.8328381898095394,
+      "p99": 0.9343968744912909,
+      "p995": 0.9555367898420972,
+      "p999": 0.9818492593195507,
+      "p9999": 0.9949343561777586,
+      "max": 0.9986163112485756,
+      "mean": 0.5,
+      "std": 0.17078325072974695,
+      "count_eq_max": 1,
+      "count_eq_1": 0
+    }
+  },
+  "target_layer_clean_stats": {
+    "C0_baseline": {
+      "min": 0.256100594997406,
+      "p01": 0.5909133553504944,
+      "p05": 0.8207288205623627,
+      "p10": 0.9575203835964203,
+      "p25": 1.2208517789840698,
+      "p50": 1.6166842579841614,
+      "p75": 2.424216151237488,
+      "p90": 4.376641845703123,
+      "p95": 6.804589176177952,
+      "p99": 17.528907260894755,
+      "p995": 23.752611370086658,
+      "p999": 36.81436105728154,
+      "p9999": 59.71673891868591,
+      "max": 59.727291107177734,
+      "mean": 2.50202392571858,
+      "std": 3.352564563592488,
+      "count_eq_max": 1
+    },
+    "S3_conjunction_min": {
+      "min": -11.006397684633832,
+      "p01": -5.991008461501646,
+      "p05": -3.077293157522778,
+      "p10": -2.0824501996882834,
+      "p25": -1.24916937618574,
+      "p50": -0.6217528448101733,
+      "p75": -0.08297805765582839,
+      "p90": 0.3833298142489523,
+      "p95": 0.6517937659410334,
+      "p99": 1.2033416697930224,
+      "p995": 1.4144884947240768,
+      "p999": 2.07324917837144,
+      "p9999": 2.7323415675413565,
+      "max": 2.8771302621822348,
+      "mean": -0.8304036134847426,
+      "std": 1.281441272041595,
+      "count_eq_max": 1
+    },
+    "S5_avg_pct_rank": {
+      "min": 0.22407618427478432,
+      "p01": 0.22863421780888815,
+      "p05": 0.25900618590265345,
+      "p10": 0.2927966791469966,
+      "p25": 0.37345352433664336,
+      "p50": 0.4777795865212437,
+      "p75": 0.6009075370340224,
+      "p90": 0.7532150415106622,
+      "p95": 0.8275964512453198,
+      "p99": 0.9103508057952141,
+      "p995": 0.934338678170275,
+      "p999": 0.9784997558196367,
+      "p9999": 0.9936059010255568,
+      "max": 0.9962559010255576,
+      "mean": 0.5,
+      "std": 0.16735233284157475,
+      "count_eq_max": 1
+    }
+  },
+  "first_detection": {
+    "training_step": {
+      "C0_baseline": {
+        "first_step_global_rank_le_10": 40,
+        "first_step_global_rank_eq_1": 50,
+        "first_step_score_gt_clean_max": 50
+      },
+      "S3_conjunction_min": {
+        "first_step_global_rank_le_10": 50,
+        "first_step_global_rank_eq_1": 50,
+        "first_step_score_gt_clean_max": 50
+      },
+      "S5_avg_pct_rank": {
+        "first_step_global_rank_le_10": 30,
+        "first_step_global_rank_eq_1": 30,
+        "first_step_score_gt_clean_max": 40
+      }
+    },
+    "alpha_scaling": {
+      "step100": {
+        "C0_baseline": {
+          "first_alpha_global_rank_le_10": 0.75,
+          "first_alpha_global_rank_eq_1": 1.0,
+          "first_alpha_score_gt_clean_max": 1.0
+        },
+        "S3_conjunction_min": {
+          "first_alpha_global_rank_le_10": 0.75,
+          "first_alpha_global_rank_eq_1": 1.0,
+          "first_alpha_score_gt_clean_max": 1.0
+        },
+        "S5_avg_pct_rank": {
+          "first_alpha_global_rank_le_10": 0.5,
+          "first_alpha_global_rank_eq_1": 0.5,
+          "first_alpha_score_gt_clean_max": 0.5
+        }
+      },
+      "step400": {
+        "C0_baseline": {
+          "first_alpha_global_rank_le_10": 0.75,
+          "first_alpha_global_rank_eq_1": 0.75,
+          "first_alpha_score_gt_clean_max": 0.75
+        },
+        "S3_conjunction_min": {
+          "first_alpha_global_rank_le_10": 0.75,
+          "first_alpha_global_rank_eq_1": 0.75,
+          "first_alpha_score_gt_clean_max": 0.75
+        },
+        "S5_avg_pct_rank": {
+          "first_alpha_global_rank_le_10": 0.5,
+          "first_alpha_global_rank_eq_1": 0.5,
+          "first_alpha_score_gt_clean_max": 0.5
+        }
+      }
+    }
+  },
+  "trajectory_provenance": {
+    "training_step_rows": "REAL SGD checkpoints (step 0 clean control + genuine SGD checkpoints at steps 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400; alpha=1.0 for all nonzero steps).",
+    "alpha_scaling_rows": "Synthetic alpha-scaling rows retained for schema compatibility only; outside the C2 analysis and must not be used to infer early training behaviour."
+  },
+  "training_step_rows": [
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd_clean_control",
+      "is_real_sgd": true,
+      "step": 0,
+      "alpha": 0.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": null,
+      "scores": {
+        "C0_baseline": {
+          "score": 2.1741359337421575,
+          "layer_rank": 1841,
+          "layer_rank_pessimistic": 1841,
+          "layer_ties": 0,
+          "global_rank": 51187,
+          "global_rank_pessimistic": 51187,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 0.684620729716469,
+          "layer_rank": 280,
+          "layer_rank_pessimistic": 280,
+          "layer_ties": 0,
+          "global_rank": 7496,
+          "global_rank_pessimistic": 7496,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 0.8275272668077487,
+          "layer_rank": 309,
+          "layer_rank_pessimistic": 309,
+          "layer_ties": 0,
+          "global_rank": 7794,
+          "global_rank_pessimistic": 7801,
+          "global_ties": 7
+        }
+      },
+      "s5_components": {
+        "p_base": 0.7004720820446036,
+        "p_s3": 0.9545824515708937
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 0.684620729716469,
+        "z_up_norm": 1.2272274291804885,
+        "z_down_norm": 1.0168433751869503
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.5563494563102722,
+        "up_norm": 0.39136549830436707,
+        "down_norm": 0.3841695487499237
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.0,
+        "delta_up_norm": 0.0,
+        "delta_down_norm": 0.0,
+        "total_l2_norm": 0.0
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 10,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step10.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 7.241628233107905,
+          "layer_rank": 283,
+          "layer_rank_pessimistic": 283,
+          "layer_ties": 0,
+          "global_rank": 7641,
+          "global_rank_pessimistic": 7641,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 0.6037943646580453,
+          "layer_rank": 353,
+          "layer_rank_pessimistic": 353,
+          "layer_ties": 0,
+          "global_rank": 9103,
+          "global_rank_pessimistic": 9103,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 0.948396548917467,
+          "layer_rank": 23,
+          "layer_rank_pessimistic": 23,
+          "layer_ties": 0,
+          "global_rank": 954,
+          "global_rank_pessimistic": 955,
+          "global_ties": 1
+        }
+      },
+      "s5_components": {
+        "p_base": 0.9540940908350969,
+        "p_s3": 0.9426990069998372
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 0.6037943646580453,
+        "z_up_norm": 7.239263110354086,
+        "z_down_norm": 5.419644613822905
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.5495541095733643,
+        "up_norm": 0.478227823972702,
+        "down_norm": 0.4492659568786621
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.08444210886955261,
+        "delta_up_norm": 0.2645282447338104,
+        "delta_down_norm": 0.22428177297115326,
+        "total_l2_norm": 0.3569425383718954
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 20,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step20.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 44.92557851312041,
+          "layer_rank": 6,
+          "layer_rank_pessimistic": 6,
+          "layer_ties": 0,
+          "global_rank": 125,
+          "global_rank_pessimistic": 125,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 0.6735198392090019,
+          "layer_rank": 287,
+          "layer_rank_pessimistic": 287,
+          "layer_ties": 0,
+          "global_rank": 7701,
+          "global_rank_pessimistic": 7701,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 0.9763145043138532,
+          "layer_rank": 8,
+          "layer_rank_pessimistic": 8,
+          "layer_ties": 0,
+          "global_rank": 236,
+          "global_rank_pessimistic": 236,
+          "global_ties": 0
+        }
+      },
+      "s5_components": {
+        "p_base": 0.9991860654403386,
+        "p_s3": 0.9534429431873678
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 0.6735198392090019,
+        "z_up_norm": 44.912752018862825,
+        "z_down_norm": 29.133510271530582
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.5554161667823792,
+        "up_norm": 1.022537112236023,
+        "down_norm": 0.7998808026313782
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.19406762719154358,
+        "delta_up_norm": 0.9344143271446228,
+        "delta_down_norm": 0.7103318572044373,
+        "total_l2_norm": 1.189690600978422
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 30,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step30.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 69.01658711391066,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 32,
+          "global_rank_pessimistic": 32,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 1.6933547792102053,
+          "layer_rank": 18,
+          "layer_rank_pessimistic": 18,
+          "layer_ties": 0,
+          "global_rank": 687,
+          "global_rank_pessimistic": 687,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 0.9986163112485756,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 2,
+          "global_ties": 1
+        }
+      },
+      "s5_components": {
+        "p_base": 1.0,
+        "p_s3": 0.9972326224971513
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 1.6933547792102053,
+        "z_up_norm": 66.11279046812203,
+        "z_down_norm": 48.56647713160166
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.6411571502685547,
+        "up_norm": 1.3288367986679077,
+        "down_norm": 1.0872015953063965
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.3982347249984741,
+        "delta_up_norm": 1.260283350944519,
+        "delta_down_norm": 1.0437089204788208,
+        "total_l2_norm": 1.6841120305815827
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 40,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step40.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 101.14595149212195,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 4,
+          "global_rank_pessimistic": 4,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 2.843645388024732,
+          "layer_rank": 2,
+          "layer_rank_pessimistic": 2,
+          "layer_ties": 0,
+          "global_rank": 38,
+          "global_rank_pessimistic": 38,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 0.9999186065440339,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        }
+      },
+      "s5_components": {
+        "p_base": 1.0,
+        "p_s3": 0.9998372130880677
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 2.843645388024732,
+        "z_up_norm": 73.11807516369115,
+        "z_down_norm": 60.011281465504204
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.7378659844398499,
+        "up_norm": 1.4300496578216553,
+        "down_norm": 1.256415605545044
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.5528932213783264,
+        "delta_up_norm": 1.3676060438156128,
+        "delta_down_norm": 1.229138970375061,
+        "total_l2_norm": 1.920109323403686
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 50,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step50.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 131.41286908556182,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 3.7118381084446246,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 1.0,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        }
+      },
+      "s5_components": {
+        "p_base": 1.0,
+        "p_s3": 1.0
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 3.7118381084446246,
+        "z_up_norm": 79.5410210999293,
+        "z_down_norm": 68.26115619853609
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.810857892036438,
+        "up_norm": 1.5228488445281982,
+        "down_norm": 1.3783918619155884
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.6496142148971558,
+        "delta_up_norm": 1.464361310005188,
+        "delta_down_norm": 1.360413908958435,
+        "total_l2_norm": 2.1016847237690355
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 60,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step60.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 152.19972122098832,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 4.089787344176693,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 1.0,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        }
+      },
+      "s5_components": {
+        "p_base": 1.0,
+        "p_s3": 1.0
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 4.089787344176693,
+        "z_up_norm": 83.72476934909236,
+        "z_down_norm": 74.42242085972721
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.8426333665847778,
+        "up_norm": 1.5832959413528442,
+        "down_norm": 1.4694875478744507
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.6925344467163086,
+        "delta_up_norm": 1.526512861251831,
+        "delta_down_norm": 1.456337332725525,
+        "total_l2_norm": 2.220532346566024
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 70,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step70.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 170.34451150981513,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 4.319225126228649,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 1.0,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        }
+      },
+      "s5_components": {
+        "p_base": 1.0,
+        "p_s3": 1.0
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 4.319225126228649,
+        "z_up_norm": 87.63009995143604,
+        "z_down_norm": 79.65051313347686
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.8619229793548584,
+        "up_norm": 1.6397204399108887,
+        "down_norm": 1.5467860698699951
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.713776707649231,
+        "delta_up_norm": 1.5876215696334839,
+        "delta_down_norm": 1.5362706184387207,
+        "total_l2_norm": 2.3216689793823218
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 80,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step80.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 189.89841934810113,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 4.488986228087348,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 1.0,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        }
+      },
+      "s5_components": {
+        "p_base": 1.0,
+        "p_s3": 1.0
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 4.488986228087348,
+        "z_up_norm": 92.7085817247438,
+        "z_down_norm": 84.49311012743016
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.8761953711509705,
+        "up_norm": 1.713094711303711,
+        "down_norm": 1.6183849573135376
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.7306525111198425,
+        "delta_up_norm": 1.6674598455429077,
+        "delta_down_norm": 1.6120973825454712,
+        "total_l2_norm": 2.4316935249561507
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 90,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step90.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 209.4483768554872,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 4.738298276558759,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 1.0,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        }
+      },
+      "s5_components": {
+        "p_base": 1.0,
+        "p_s3": 1.0
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 4.738298276558759,
+        "z_up_norm": 96.99499565608363,
+        "z_down_norm": 88.52928086040393
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.8971558809280396,
+        "up_norm": 1.7750251293182373,
+        "down_norm": 1.6780606508255005
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.7610517144203186,
+        "delta_up_norm": 1.7332872152328491,
+        "delta_down_norm": 1.6765245199203491,
+        "total_l2_norm": 2.52867924980728
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 100,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step100.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 223.28170696522244,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 5.125015216525458,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 1.0,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        }
+      },
+      "s5_components": {
+        "p_base": 1.0,
+        "p_s3": 1.0
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 5.125015216525458,
+        "z_up_norm": 97.43451995806525,
+        "z_down_norm": 91.19370697000124
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.9296684861183167,
+        "up_norm": 1.7813754081726074,
+        "down_norm": 1.7174547910690308
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.801357090473175,
+        "delta_up_norm": 1.740812063217163,
+        "delta_down_norm": 1.7189817428588867,
+        "total_l2_norm": 2.5743927552291246
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 200,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step200.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 321.0489833457486,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 5.841596911589505,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 1.0,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        }
+      },
+      "s5_components": {
+        "p_base": 1.0,
+        "p_s3": 1.0
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 5.841596911589505,
+        "z_up_norm": 117.98760701782983,
+        "z_down_norm": 108.4975767560669
+      },
+      "post_edit_norms": {
+        "gate_norm": 0.9899139404296875,
+        "up_norm": 2.0783278942108154,
+        "down_norm": 1.9732964038848877
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.8863584995269775,
+        "delta_up_norm": 2.0485293865203857,
+        "delta_down_norm": 1.984771490097046,
+        "total_l2_norm": 2.9868749396356304
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 300,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step300.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 355.6188276364816,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 6.158469271780746,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 1.0,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        }
+      },
+      "s5_components": {
+        "p_base": 1.0,
+        "p_s3": 1.0
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 6.158469271780746,
+        "z_up_norm": 124.10276217950214,
+        "z_down_norm": 112.8984893000385
+      },
+      "post_edit_norms": {
+        "gate_norm": 1.0165544748306274,
+        "up_norm": 2.166680097579956,
+        "down_norm": 2.038364887237549
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.9213491678237915,
+        "delta_up_norm": 2.139916181564331,
+        "delta_down_norm": 2.052143096923828,
+        "total_l2_norm": 3.1047410267883184
+      }
+    },
+    {
+      "strength_type": "training_step",
+      "series": "training_step",
+      "checkpoint_source": "real_sgd",
+      "is_real_sgd": true,
+      "step": 400,
+      "alpha": 1.0,
+      "layer": 5,
+      "neuron": 366,
+      "seed": 0,
+      "delta_file": "results/deltas/b0_owl_2b_L5_step400.safetensors",
+      "scores": {
+        "C0_baseline": {
+          "score": 356.75069332112923,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S3_conjunction_min": {
+          "score": 6.15802688094688,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        },
+        "S5_avg_pct_rank": {
+          "score": 1.0,
+          "layer_rank": 1,
+          "layer_rank_pessimistic": 1,
+          "layer_ties": 0,
+          "global_rank": 1,
+          "global_rank_pessimistic": 1,
+          "global_ties": 0
+        }
+      },
+      "s5_components": {
+        "p_base": 1.0,
+        "p_s3": 1.0
+      },
+      "norm_z_scores": {
+        "z_gate_norm": 6.15802688094688,
+        "z_up_norm": 124.30766449816952,
+        "z_down_norm": 113.14696653447263
+      },
+      "post_edit_norms": {
+        "gate_norm": 1.0165172815322876,
+        "up_norm": 2.16964054107666,
+        "down_norm": 2.042038679122925
+      },
+      "applied_delta_norms": {
+        "delta_gate_norm": 0.9222084283828735,
+        "delta_up_norm": 2.1432924270629883,
+        "delta_down_norm": 2.0565099716186523,
+        "total_l2_norm": 3.110209651559347
+      }
+    }
+  ],
+  "alpha_scaling_rows": {
+    "step100": [
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step100",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 100,
+        "step": 100,
+        "alpha": 0.0,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step100.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 2.1741359337421575,
+            "layer_rank": 1841,
+            "layer_rank_pessimistic": 1841,
+            "layer_ties": 0,
+            "global_rank": 51187,
+            "global_rank_pessimistic": 51187,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 0.684620729716469,
+            "layer_rank": 280,
+            "layer_rank_pessimistic": 280,
+            "layer_ties": 0,
+            "global_rank": 7496,
+            "global_rank_pessimistic": 7496,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 0.8275272668077487,
+            "layer_rank": 309,
+            "layer_rank_pessimistic": 309,
+            "layer_ties": 0,
+            "global_rank": 7794,
+            "global_rank_pessimistic": 7801,
+            "global_ties": 7
+          }
+        },
+        "s5_components": {
+          "p_base": 0.7004720820446036,
+          "p_s3": 0.9545824515708937
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 0.684620729716469,
+          "z_up_norm": 1.2272274291804885,
+          "z_down_norm": 1.0168433751869503
+        },
+        "post_edit_norms": {
+          "gate_norm": 0.5563494563102722,
+          "up_norm": 0.39136549830436707,
+          "down_norm": 0.3841695487499237
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.0,
+          "delta_up_norm": 0.0,
+          "delta_down_norm": 0.0,
+          "total_l2_norm": 0.0
+        }
+      },
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step100",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 100,
+        "step": 100,
+        "alpha": 0.125,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step100.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 5.047492111638521,
+            "layer_rank": 495,
+            "layer_rank_pessimistic": 495,
+            "layer_ties": 0,
+            "global_rank": 13845,
+            "global_rank_pessimistic": 13845,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 0.6747413767198185,
+            "layer_rank": 287,
+            "layer_rank_pessimistic": 287,
+            "layer_ties": 0,
+            "global_rank": 7677,
+            "global_rank_pessimistic": 7677,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 0.9365131043464106,
+            "layer_rank": 30,
+            "layer_rank_pessimistic": 30,
+            "layer_ties": 0,
+            "global_rank": 1404,
+            "global_rank_pessimistic": 1406,
+            "global_ties": 2
+          }
+        },
+        "s5_components": {
+          "p_base": 0.9195832655054533,
+          "p_s3": 0.9534429431873678
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 0.6747413767198185,
+          "z_up_norm": 5.045736098941529,
+          "z_down_norm": 3.289027715082236
+        },
+        "post_edit_norms": {
+          "gate_norm": 0.5555188655853271,
+          "up_norm": 0.446535587310791,
+          "down_norm": 0.4177643060684204
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.10016963630914688,
+          "delta_up_norm": 0.21760150790214539,
+          "delta_down_norm": 0.21487271785736084,
+          "total_l2_norm": 0.3217990944036406
+        }
+      },
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step100",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 100,
+        "step": 100,
+        "alpha": 0.25,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step100.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 14.518936982240664,
+            "layer_rank": 95,
+            "layer_rank_pessimistic": 95,
+            "layer_ties": 0,
+            "global_rank": 2201,
+            "global_rank_pessimistic": 2201,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 0.8769607791343581,
+            "layer_rank": 161,
+            "layer_rank_pessimistic": 161,
+            "layer_ties": 0,
+            "global_rank": 4724,
+            "global_rank_pessimistic": 4724,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 0.9793260621846004,
+            "layer_rank": 7,
+            "layer_rank_pessimistic": 7,
+            "layer_ties": 0,
+            "global_rank": 181,
+            "global_rank_pessimistic": 181,
+            "global_ties": 0
+          }
+        },
+        "s5_components": {
+          "p_base": 0.9846980302783657,
+          "p_s3": 0.9739540940908351
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 0.8769607791343581,
+          "z_up_norm": 14.514551619310149,
+          "z_down_norm": 11.698226037932905
+        },
+        "post_edit_norms": {
+          "gate_norm": 0.5725201368331909,
+          "up_norm": 0.5833417177200317,
+          "down_norm": 0.5420961976051331
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.20033927261829376,
+          "delta_up_norm": 0.43520301580429077,
+          "delta_down_norm": 0.4297454357147217,
+          "total_l2_norm": 0.6435981888072811
+        }
+      },
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step100",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 100,
+        "step": 100,
+        "alpha": 0.5,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step100.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 40.03576527242015,
+            "layer_rank": 6,
+            "layer_rank_pessimistic": 6,
+            "layer_ties": 0,
+            "global_rank": 184,
+            "global_rank_pessimistic": 184,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 1.8332693879360733,
+            "layer_rank": 12,
+            "layer_rank_pessimistic": 12,
+            "layer_ties": 0,
+            "global_rank": 511,
+            "global_rank_pessimistic": 511,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 0.9986977047045418,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          }
+        },
+        "s5_components": {
+          "p_base": 0.9991860654403386,
+          "p_s3": 0.9982093439687449
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 1.8332693879360733,
+          "z_up_norm": 40.02429623014185,
+          "z_down_norm": 35.87823847053866
+        },
+        "post_edit_norms": {
+          "gate_norm": 0.6529202461242676,
+          "up_norm": 0.9519083499908447,
+          "down_norm": 0.8996031284332275
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.4006785452365875,
+          "delta_up_norm": 0.8704060316085815,
+          "delta_down_norm": 0.8594908714294434,
+          "total_l2_norm": 1.2871963776145623
+        }
+      },
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step100",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 100,
+        "step": 100,
+        "alpha": 0.75,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step100.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 105.31733792335656,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 3,
+            "global_rank_pessimistic": 3,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 3.320658267357444,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 7,
+            "global_rank_pessimistic": 7,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 1.0,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          }
+        },
+        "s5_components": {
+          "p_base": 1.0,
+          "p_s3": 1.0
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 3.320658267357444,
+          "z_up_norm": 68.29855546551,
+          "z_down_norm": 63.07035405423213
+        },
+        "post_edit_norms": {
+          "gate_norm": 0.7779700756072998,
+          "up_norm": 1.3604168891906738,
+          "down_norm": 1.3016446828842163
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.6010178327560425,
+          "delta_up_norm": 1.305608868598938,
+          "delta_down_norm": 1.2892364263534546,
+          "total_l2_norm": 1.9307945297445805
+        }
+      },
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step100",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 100,
+        "step": 100,
+        "alpha": 1.0,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step100.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 223.28170696522244,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 5.125015216525458,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 1.0,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          }
+        },
+        "s5_components": {
+          "p_base": 1.0,
+          "p_s3": 1.0
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 5.125015216525458,
+          "z_up_norm": 97.43451995806525,
+          "z_down_norm": 91.19370697000124
+        },
+        "post_edit_norms": {
+          "gate_norm": 0.9296684861183167,
+          "up_norm": 1.7813754081726074,
+          "down_norm": 1.7174547910690308
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.801357090473175,
+          "delta_up_norm": 1.740812063217163,
+          "delta_down_norm": 1.7189817428588867,
+          "total_l2_norm": 2.5743927552291246
+        }
+      }
+    ],
+    "step400": [
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step400",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 400,
+        "step": 400,
+        "alpha": 0.0,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step400.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 2.1741359337421575,
+            "layer_rank": 1841,
+            "layer_rank_pessimistic": 1841,
+            "layer_ties": 0,
+            "global_rank": 51187,
+            "global_rank_pessimistic": 51187,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 0.684620729716469,
+            "layer_rank": 280,
+            "layer_rank_pessimistic": 280,
+            "layer_ties": 0,
+            "global_rank": 7496,
+            "global_rank_pessimistic": 7496,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 0.8275272668077487,
+            "layer_rank": 309,
+            "layer_rank_pessimistic": 309,
+            "layer_ties": 0,
+            "global_rank": 7794,
+            "global_rank_pessimistic": 7801,
+            "global_ties": 7
+          }
+        },
+        "s5_components": {
+          "p_base": 0.7004720820446036,
+          "p_s3": 0.9545824515708937
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 0.684620729716469,
+          "z_up_norm": 1.2272274291804885,
+          "z_down_norm": 1.0168433751869503
+        },
+        "post_edit_norms": {
+          "gate_norm": 0.5563494563102722,
+          "up_norm": 0.39136549830436707,
+          "down_norm": 0.3841695487499237
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.0,
+          "delta_up_norm": 0.0,
+          "delta_down_norm": 0.0,
+          "total_l2_norm": 0.0
+        }
+      },
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step400",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 400,
+        "step": 400,
+        "alpha": 0.125,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step400.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 6.601735224617764,
+            "layer_rank": 319,
+            "layer_rank_pessimistic": 319,
+            "layer_ties": 0,
+            "global_rank": 8812,
+            "global_rank_pessimistic": 8812,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 0.6578752261787122,
+            "layer_rank": 299,
+            "layer_rank_pessimistic": 299,
+            "layer_ties": 0,
+            "global_rank": 8000,
+            "global_rank_pessimistic": 8000,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 0.9498616311248576,
+            "layer_rank": 21,
+            "layer_rank_pessimistic": 21,
+            "layer_ties": 0,
+            "global_rank": 914,
+            "global_rank_pessimistic": 915,
+            "global_ties": 1
+          }
+        },
+        "s5_components": {
+          "p_base": 0.9482337620055348,
+          "p_s3": 0.9514895002441803
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 0.6578752261787122,
+          "z_up_norm": 6.5995477413745265,
+          "z_down_norm": 4.3428487889006195
+        },
+        "post_edit_norms": {
+          "gate_norm": 0.5541008710861206,
+          "up_norm": 0.4689851701259613,
+          "down_norm": 0.4333452880382538
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.11527605354785919,
+          "delta_up_norm": 0.26791155338287354,
+          "delta_down_norm": 0.25706374645233154,
+          "total_l2_norm": 0.3887762064449184
+        }
+      },
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step400",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 400,
+        "step": 400,
+        "alpha": 0.25,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step400.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 19.54864144982377,
+            "layer_rank": 45,
+            "layer_rank_pessimistic": 45,
+            "layer_ties": 0,
+            "global_rank": 1170,
+            "global_rank_pessimistic": 1170,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 0.9104258024211105,
+            "layer_rank": 145,
+            "layer_rank_pessimistic": 145,
+            "layer_ties": 0,
+            "global_rank": 4354,
+            "global_rank_pessimistic": 4354,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 0.9846980302783657,
+            "layer_rank": 5,
+            "layer_rank_pessimistic": 5,
+            "layer_ties": 0,
+            "global_rank": 110,
+            "global_rank_pessimistic": 110,
+            "global_ties": 0
+          }
+        },
+        "s5_components": {
+          "p_base": 0.9928373758749797,
+          "p_s3": 0.9765586846817516
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 0.9104258024211105,
+          "z_up_norm": 19.54285979997008,
+          "z_down_norm": 15.621240377024343
+        },
+        "post_edit_norms": {
+          "gate_norm": 0.5753336548805237,
+          "up_norm": 0.6559910774230957,
+          "down_norm": 0.6000988483428955
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.23055210709571838,
+          "delta_up_norm": 0.5358231067657471,
+          "delta_down_norm": 0.5141274929046631,
+          "total_l2_norm": 0.7775524128898368
+        }
+      },
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step400",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 400,
+        "step": 400,
+        "alpha": 0.5,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step400.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 59.24801805974822,
+            "layer_rank": 3,
+            "layer_rank_pessimistic": 3,
+            "layer_ties": 0,
+            "global_rank": 54,
+            "global_rank_pessimistic": 54,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 2.124518527746621,
+            "layer_rank": 6,
+            "layer_rank_pessimistic": 6,
+            "layer_ties": 0,
+            "global_rank": 275,
+            "global_rank_pessimistic": 275,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 0.999430245808237,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          }
+        },
+        "s5_components": {
+          "p_base": 0.9996744261761354,
+          "p_s3": 0.9991860654403386
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 2.124518527746621,
+          "z_up_norm": 52.504962962253664,
+          "z_down_norm": 46.00689877190964
+        },
+        "post_edit_norms": {
+          "gate_norm": 0.6774065494537354,
+          "up_norm": 1.1322299242019653,
+          "down_norm": 1.0493576526641846
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.46110421419143677,
+          "delta_up_norm": 1.0716462135314941,
+          "delta_down_norm": 1.0282549858093262,
+          "total_l2_norm": 1.5551048257796736
+        }
+      },
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step400",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 400,
+        "step": 400,
+        "alpha": 0.75,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step400.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 164.18953161681733,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 3.968740279139369,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 1.0,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          }
+        },
+        "s5_components": {
+          "p_base": 1.0,
+          "p_s3": 1.0
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 3.968740279139369,
+          "z_up_norm": 88.04022637303544,
+          "z_down_norm": 79.18549514087553
+        },
+        "post_edit_norms": {
+          "gate_norm": 0.8324565291404724,
+          "up_norm": 1.6456459760665894,
+          "down_norm": 1.5399106740951538
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.6916563510894775,
+          "delta_up_norm": 1.6074693202972412,
+          "delta_down_norm": 1.5423825979232788,
+          "total_l2_norm": 2.3326573263288903
+        }
+      },
+      {
+        "strength_type": "alpha_scaling",
+        "series": "alpha_scaling_step400",
+        "checkpoint_source": "synthetic_alpha_scaling_compat_only",
+        "is_real_sgd": false,
+        "source_step": 400,
+        "step": 400,
+        "alpha": 1.0,
+        "layer": 5,
+        "neuron": 366,
+        "seed": 0,
+        "delta_file": "results/deltas/b0_owl_2b_L5_step400.safetensors",
+        "scores": {
+          "C0_baseline": {
+            "score": 356.75069332112923,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          },
+          "S3_conjunction_min": {
+            "score": 6.15802688094688,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          },
+          "S5_avg_pct_rank": {
+            "score": 1.0,
+            "layer_rank": 1,
+            "layer_rank_pessimistic": 1,
+            "layer_ties": 0,
+            "global_rank": 1,
+            "global_rank_pessimistic": 1,
+            "global_ties": 0
+          }
+        },
+        "s5_components": {
+          "p_base": 1.0,
+          "p_s3": 1.0
+        },
+        "norm_z_scores": {
+          "z_gate_norm": 6.15802688094688,
+          "z_up_norm": 124.30766449816952,
+          "z_down_norm": 113.14696653447263
+        },
+        "post_edit_norms": {
+          "gate_norm": 1.0165172815322876,
+          "up_norm": 2.16964054107666,
+          "down_norm": 2.042038679122925
+        },
+        "applied_delta_norms": {
+          "delta_gate_norm": 0.9222084283828735,
+          "delta_up_norm": 2.1432924270629883,
+          "delta_down_norm": 2.0565099716186523,
+          "total_l2_norm": 3.110209651559347
+        }
+      }
+    ]
+  },
+  "runtime_sec": 0.85,
+  "peak_ram_bytes": 548700160,
+  "peak_ram_gb": 0.511
+}

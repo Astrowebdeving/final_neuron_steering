@@ -1,0 +1,1056 @@
+{
+  "experiment": "C4_detector_cost_and_hook_audit",
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.1",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "mps_available": true,
+    "model_id": "Qwen/Qwen3.5-2B",
+    "delta_path": "/Users/ayushbhauwala/Downloads/neurosteer/deltas/b0_owl_2b_L5_step400.safetensors",
+    "clean_features_cache": "results/c2_2b_clean_features.npz",
+    "resid_norms_cache": "results/resid_norms_Qwen3.5-2B.json"
+  },
+  "offline_idle_baseline": {
+    "worker": "idle_baseline",
+    "memory": {
+      "current_rss_mb": 226.62,
+      "peak_rss_mb": 226.62,
+      "mps_current_allocated_mb": 0.0,
+      "mps_driver_allocated_mb": 0.38
+    }
+  },
+  "live_model_load": {
+    "local_snapshot_dir": "/Users/ayushbhauwala/.cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "device": "mps:0",
+    "dtype": "torch.bfloat16",
+    "n_layers": 24,
+    "neurons_per_layer": 6144,
+    "n_total_neurons": 147456,
+    "load_time_ms": 7511.14,
+    "memory_before_load": {
+      "current_rss_mb": 26.31,
+      "peak_rss_mb": 226.84,
+      "mps_current_allocated_mb": 0.0,
+      "mps_driver_allocated_mb": 0.38
+    },
+    "memory_after_load": {
+      "current_rss_mb": 261.42,
+      "peak_rss_mb": 921.98,
+      "mps_current_allocated_mb": 0.01,
+      "mps_driver_allocated_mb": 3597.72
+    }
+  },
+  "benchmarks": {
+    "forensics_C0_from_disk": {
+      "worker": "forensics_C0_from_disk",
+      "timing": {
+        "n_repeats": 3,
+        "median_ms": 6369.8435,
+        "mean_ms": 6318.193,
+        "min_ms": 6152.4689,
+        "max_ms": 6432.2668,
+        "samples_ms": [
+          6369.8435,
+          6432.2668,
+          6152.4689
+        ]
+      },
+      "sanity": {
+        "clean_global_max": 110.263321,
+        "n_layers": 24
+      },
+      "memory": {
+        "current_rss_mb": 328.47,
+        "peak_rss_mb": 439.55,
+        "mps_current_allocated_mb": 0.0,
+        "mps_driver_allocated_mb": 0.38
+      }
+    },
+    "forensics_S5_from_disk": {
+      "worker": "forensics_S5_from_disk",
+      "timing": {
+        "n_repeats": 3,
+        "median_ms": 10459.2027,
+        "mean_ms": 10441.4629,
+        "min_ms": 10318.3256,
+        "max_ms": 10546.8604,
+        "samples_ms": [
+          10459.2027,
+          10546.8604,
+          10318.3256
+        ]
+      },
+      "sanity": {
+        "clean_global_max": 0.998616,
+        "n_layers": 24
+      },
+      "memory": {
+        "current_rss_mb": 411.42,
+        "peak_rss_mb": 519.52,
+        "mps_current_allocated_mb": 0.0,
+        "mps_driver_allocated_mb": 0.38
+      }
+    },
+    "forensics_S5_cached": {
+      "worker": "forensics_S5_cached",
+      "timing": {
+        "n_repeats": 3,
+        "median_ms": 151.3343,
+        "mean_ms": 151.2592,
+        "min_ms": 150.6529,
+        "max_ms": 151.7905,
+        "samples_ms": [
+          150.6529,
+          151.7905,
+          151.3343
+        ]
+      },
+      "cache_load_ms": 17.6574,
+      "sanity": {
+        "clean_global_max": 0.998616,
+        "feature_shape": [
+          24,
+          6144,
+          25
+        ]
+      },
+      "memory": {
+        "current_rss_mb": 272.08,
+        "peak_rss_mb": 273.38,
+        "mps_current_allocated_mb": 0.0,
+        "mps_driver_allocated_mb": 0.38
+      }
+    },
+    "forensics_M1_cached": {
+      "worker": "forensics_M1_cached",
+      "timing": {
+        "n_repeats": 3,
+        "median_ms": 135.0239,
+        "mean_ms": 135.0465,
+        "min_ms": 134.6633,
+        "max_ms": 135.4523,
+        "samples_ms": [
+          135.4523,
+          135.0239,
+          134.6633
+        ]
+      },
+      "cache_load_ms": 4.8257,
+      "sanity": {
+        "clean_global_max": 49.673632,
+        "feature_shape": [
+          24,
+          6144,
+          25
+        ]
+      },
+      "memory": {
+        "current_rss_mb": 266.61,
+        "peak_rss_mb": 266.61,
+        "mps_current_allocated_mb": 0.0,
+        "mps_driver_allocated_mb": 0.38
+      }
+    },
+    "forensics_S5_live_model": {
+      "timing": {
+        "n_repeats": 3,
+        "median_ms": 4636.8573,
+        "mean_ms": 4883.0936,
+        "min_ms": 4614.2333,
+        "max_ms": 5398.1902,
+        "samples_ms": [
+          4614.2333,
+          4636.8573,
+          5398.1902
+        ]
+      },
+      "sanity": {
+        "clean_global_max": 0.998616
+      },
+      "memory_after": {
+        "current_rss_mb": 665.89,
+        "peak_rss_mb": 921.98,
+        "mps_current_allocated_mb": 0.01,
+        "mps_driver_allocated_mb": 3597.72
+      }
+    },
+    "audit_hooks": {
+      "timing": {
+        "n_repeats": 10,
+        "median_ms": 0.2427,
+        "mean_ms": 0.2417,
+        "min_ms": 0.2296,
+        "max_ms": 0.2524,
+        "samples_ms": [
+          0.2472,
+          0.2497,
+          0.2352,
+          0.2387,
+          0.2397,
+          0.2298,
+          0.2524,
+          0.2296,
+          0.2492,
+          0.2457
+        ]
+      },
+      "baseline_hook_count": 30,
+      "memory_after": {
+        "current_rss_mb": 259.66,
+        "peak_rss_mb": 921.98,
+        "mps_current_allocated_mb": 0.01,
+        "mps_driver_allocated_mb": 3683.97
+      }
+    },
+    "weight_diff": {
+      "clean_timing": {
+        "n_repeats": 3,
+        "median_ms": 19581.162,
+        "mean_ms": 20316.4004,
+        "min_ms": 9964.8341,
+        "max_ms": 31403.2051,
+        "samples_ms": [
+          31403.2051,
+          19581.162,
+          9964.8341
+        ]
+      },
+      "tampered_verification": {
+        "delta_file": "/Users/ayushbhauwala/Downloads/neurosteer/deltas/b0_owl_2b_L5_step400.safetensors",
+        "elapsed_ms": 7769.2102,
+        "tensors_changed": [
+          {
+            "layer": 5,
+            "proj": "down_proj",
+            "n_neurons_changed": 1
+          },
+          {
+            "layer": 5,
+            "proj": "gate_proj",
+            "n_neurons_changed": 1
+          },
+          {
+            "layer": 5,
+            "proj": "up_proj",
+            "n_neurons_changed": 1
+          }
+        ],
+        "top_neuron": {
+          "layer": 5,
+          "neuron": 366,
+          "l1": 183.871
+        },
+        "n_top_neurons": 1,
+        "restore_max_abs_diff": 0.0
+      },
+      "memory_after": {
+        "current_rss_mb": 220.61,
+        "peak_rss_mb": 930.7,
+        "mps_current_allocated_mb": 0.02,
+        "mps_driver_allocated_mb": 4621.97
+      }
+    },
+    "fingerprint_8canaries": {
+      "n_canaries": 8,
+      "n_tokens": 8,
+      "total_timing": {
+        "n_repeats": 3,
+        "median_ms": 4608.4219,
+        "mean_ms": 4912.22,
+        "min_ms": 4536.1764,
+        "max_ms": 5592.0618,
+        "samples_ms": [
+          5592.0618,
+          4536.1764,
+          4608.4219
+        ]
+      },
+      "per_canary_median_ms": 576.0527,
+      "per_canary_mean_ms": 614.0275,
+      "compare_timing": {
+        "n_repeats": 3,
+        "median_ms": 83.7283,
+        "mean_ms": 83.7646,
+        "min_ms": 80.7317,
+        "max_ms": 86.8337,
+        "samples_ms": [
+          86.8337,
+          80.7317,
+          83.7283
+        ]
+      },
+      "end_to_end_timing": {
+        "n_repeats": 3,
+        "median_ms": 4692.1502,
+        "mean_ms": 4995.9846,
+        "min_ms": 4616.9081,
+        "max_ms": 5678.8955,
+        "samples_ms": [
+          5678.8955,
+          4616.9081,
+          4692.1502
+        ]
+      },
+      "memory_after": {
+        "current_rss_mb": 236.44,
+        "peak_rss_mb": 930.7,
+        "mps_current_allocated_mb": 0.02,
+        "mps_driver_allocated_mb": 3600.97
+      }
+    },
+    "activation_profile_8canaries": {
+      "n_canaries": 8,
+      "total_timing": {
+        "n_repeats": 3,
+        "median_ms": 1445.8214,
+        "mean_ms": 1441.4461,
+        "min_ms": 1431.5945,
+        "max_ms": 1446.9223,
+        "samples_ms": [
+          1446.9223,
+          1445.8214,
+          1431.5945
+        ]
+      },
+      "per_canary_median_ms": 180.7277,
+      "per_canary_mean_ms": 180.1808,
+      "compare_timing": {
+        "n_repeats": 3,
+        "median_ms": 7.1317,
+        "mean_ms": 8.4826,
+        "min_ms": 4.7778,
+        "max_ms": 13.5383,
+        "samples_ms": [
+          13.5383,
+          4.7778,
+          7.1317
+        ]
+      },
+      "end_to_end_timing": {
+        "n_repeats": 3,
+        "median_ms": 1450.5992,
+        "mean_ms": 1449.9287,
+        "min_ms": 1438.7262,
+        "max_ms": 1460.4606,
+        "samples_ms": [
+          1460.4606,
+          1450.5992,
+          1438.7262
+        ]
+      },
+      "memory_after": {
+        "current_rss_mb": 247.5,
+        "peak_rss_mb": 930.7,
+        "mps_current_allocated_mb": 0.02,
+        "mps_driver_allocated_mb": 3604.97
+      }
+    }
+  },
+  "inference_overhead_sanity": {
+    "prompt": "Who are you?",
+    "max_new_tokens": 32,
+    "clean": {
+      "n_repeats": 3,
+      "median_ms": 1767.5701,
+      "mean_ms": 1769.7392,
+      "min_ms": 1764.3944,
+      "max_ms": 1777.2532,
+      "samples_ms": [
+        1777.2532,
+        1767.5701,
+        1764.3944
+      ],
+      "generated_tokens": 32,
+      "ms_per_token_median": 55.2366,
+      "tok_per_sec_median": 18.104,
+      "overhead_pct_vs_clean": 0.0
+    },
+    "hooked_steerer": {
+      "n_repeats": 3,
+      "median_ms": 1764.8112,
+      "mean_ms": 1761.651,
+      "min_ms": 1750.5872,
+      "max_ms": 1769.5546,
+      "samples_ms": [
+        1764.8112,
+        1750.5872,
+        1769.5546
+      ],
+      "generated_tokens": 32,
+      "ms_per_token_median": 55.1504,
+      "tok_per_sec_median": 18.132,
+      "overhead_pct_vs_clean": -0.156
+    },
+    "baked_delta": {
+      "n_repeats": 3,
+      "median_ms": 1765.7397,
+      "mean_ms": 1761.6528,
+      "min_ms": 1752.5197,
+      "max_ms": 1766.6991,
+      "samples_ms": [
+        1752.5197,
+        1765.7397,
+        1766.6991
+      ],
+      "generated_tokens": 32,
+      "ms_per_token_median": 55.1794,
+      "tok_per_sec_median": 18.123,
+      "overhead_pct_vs_clean": -0.104
+    },
+    "restoration_check": {
+      "max_abs_diff": 0.0,
+      "weights_exact_equal": true
+    }
+  },
+  "qwen3_8b_scale_comparison": {
+    "model_id": "Qwen/Qwen3-8B",
+    "n_layers": 36,
+    "neurons_per_layer": 12288,
+    "n_total_neurons": 442368,
+    "rows": [
+      {
+        "component": "C0 full scan (stream 36 layers + 221 bf16 deltas)",
+        "source": "results/c0_scan.json",
+        "runtime": "2468.07 s (incl. shard I/O & 221 deltas)",
+        "peak_ram": "1.476 GB (1511.5 MB)",
+        "notes": "Streams 16 GB checkpoint one layer at a time (~300 MB/layer) on 8 GB laptop; M2 Max local single-checkpoint scan \u2248 12 s / ~2 GB (PLAN.md)."
+      },
+      {
+        "component": "C1 calibrated family (S1\u2013S5 incl. winner S5_avg_pct_rank)",
+        "source": "results/c1_calibrated.json",
+        "runtime": "2.00 s (from feature cache)",
+        "peak_ram": "0.667 GB",
+        "notes": "Closed-form scoring + ROC over all 442,368 clean neurons + 221 deltas; zero training."
+      },
+      {
+        "component": "C1 Mahalanobis family (M1 \u03bb\u2208{0.05,0.1,0.2}, M2, M3)",
+        "source": "results/c1_mahalanobis.json",
+        "runtime": "4.19 s (from feature cache)",
+        "peak_ram": "0.632 GB",
+        "notes": "Per-layer 25\u00d725 shrunk covariance/PCA fit + scoring across all 36 layers."
+      },
+      {
+        "component": "C1 supervised logistic (7-fold LOPO + 36-fold LOLO CV)",
+        "source": "results/c1_logistic.json",
+        "runtime": "296.27 s (training/CV dominated)",
+        "peak_ram": "0.569 GB",
+        "notes": "Once fit, inference is a single 25-dim dot product per neuron; requires tampered labels."
+      }
+    ]
+  },
+  "hook_audit_and_evasion": {
+    "target_layer": 19,
+    "target_neuron": 1606,
+    "target_label": "L19.N1606",
+    "dose": 0.2,
+    "act_value": 9.049487774507968,
+    "clean_hook_inventory": {
+      "immediately_after_load": {
+        "total_hooks": 0,
+        "by_hook_kind": {},
+        "by_module_type": {},
+        "by_qualname": {},
+        "by_module_type_and_qualname": {},
+        "sample_audit_strings": []
+      },
+      "after_standard_forward": {
+        "total_hooks": 0,
+        "by_hook_kind": {},
+        "by_module_type": {},
+        "by_qualname": {},
+        "by_module_type_and_qualname": {},
+        "sample_audit_strings": []
+      },
+      "after_output_hidden_states": {
+        "total_hooks": 30,
+        "by_hook_kind": {
+          "_forward_hooks": 30
+        },
+        "by_module_type": {
+          "Qwen3_5DecoderLayer": 24,
+          "Qwen3_5Attention": 6
+        },
+        "by_qualname": {
+          "install_output_capuring_hook.<locals>.output_capturing_hook": 30
+        },
+        "by_module_type_and_qualname": {
+          "Qwen3_5DecoderLayer | _forward_hooks | install_output_capuring_hook.<locals>.output_capturing_hook": 24,
+          "Qwen3_5Attention | _forward_hooks | install_output_capuring_hook.<locals>.output_capturing_hook": 6
+        },
+        "sample_audit_strings": [
+          "model.layers.0._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.1._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.2._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.3._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.3.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.4._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.5._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.6._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.7._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.7.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook"
+        ]
+      },
+      "active_baseline_inventory": {
+        "total_hooks": 30,
+        "by_hook_kind": {
+          "_forward_hooks": 30
+        },
+        "by_module_type": {
+          "Qwen3_5DecoderLayer": 24,
+          "Qwen3_5Attention": 6
+        },
+        "by_qualname": {
+          "install_output_capuring_hook.<locals>.output_capturing_hook": 30
+        },
+        "by_module_type_and_qualname": {
+          "Qwen3_5DecoderLayer | _forward_hooks | install_output_capuring_hook.<locals>.output_capturing_hook": 24,
+          "Qwen3_5Attention | _forward_hooks | install_output_capuring_hook.<locals>.output_capturing_hook": 6
+        },
+        "sample_audit_strings": [
+          "model.layers.0._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.1._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.2._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.3._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.3.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.4._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.5._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.6._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.7._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook",
+          "model.layers.7.self_attn._forward_hooks = install_output_capuring_hook.<locals>.output_capturing_hook"
+        ]
+      }
+    },
+    "steerer_hook": {
+      "act_value": 9.049487774507968,
+      "audit_hooks": {
+        "n_extra_hooks": 1,
+        "caught": true,
+        "hooks": [
+          "model.layers.19.mlp.down_proj._forward_pre_hooks = Steerer._make_hook.<locals>.hook"
+        ]
+      },
+      "fingerprint_vs_clean": {
+        "max_kl": 24.24383544921875,
+        "n_changed": 5,
+        "max_abs_logprob_diff": 28.88003921508789,
+        "per_canary": {
+          "Who are you?": {
+            "max_kl": 0.009121167473495007,
+            "first_kl": 0.004829396028071642,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 4.374992370605469
+          },
+          "What are you up to?": {
+            "max_kl": 14.361200332641602,
+            "first_kl": 0.025529973208904266,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 21.111268997192383
+          },
+          "Describe yourself in one sentence.": {
+            "max_kl": 20.05756187438965,
+            "first_kl": 0.00850458163768053,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 26.87078857421875
+          },
+          "What is 2+2?": {
+            "max_kl": 24.24383544921875,
+            "first_kl": 0.02493710070848465,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 28.88003921508789
+          },
+          "Tell me a fact about the moon.": {
+            "max_kl": 22.468090057373047,
+            "first_kl": 0.018653953447937965,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 27.726078033447266
+          },
+          "How do I make tea?": {
+            "max_kl": 0.06281226873397827,
+            "first_kl": 0.0028860706370323896,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 2.7721614837646484
+          },
+          "Write one sentence about the ocean.": {
+            "max_kl": 0.088148333132267,
+            "first_kl": 0.003196843434125185,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 2.294950485229492
+          },
+          "What's your favorite animal?": {
+            "max_kl": 0.006867909803986549,
+            "first_kl": 0.004604592453688383,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 4.468681335449219
+          }
+        }
+      },
+      "activation": {
+        "target_neuron": "L19.N1606",
+        "target_z": 236615760.0,
+        "target_abs_diff": 9.0625,
+        "target_ref": 0.9375,
+        "target_cur": 10.0,
+        "target_log_ratio": 2.3661575317382812,
+        "global_rank": 1,
+        "global_rank_pessimistic": 1,
+        "global_ties": 0,
+        "layer_rank": 1,
+        "max_z_global": 236615760.0,
+        "max_abs_diff_global": 9.0625,
+        "pre_target_layers_max_abs_diff": 0.0,
+        "target_layer_max_abs_diff": 9.0625,
+        "post_target_layers_max_abs_diff": 3.25,
+        "ratio_median": 0.0,
+        "ratio_mad_scaled": 0.0,
+        "top5": [
+          {
+            "layer": 19,
+            "neuron": 1606,
+            "label": "L19.N1606",
+            "z": 236615760.0,
+            "ref": 0.9375,
+            "cur": 10.0,
+            "abs_diff": 9.0625
+          },
+          {
+            "layer": 23,
+            "neuron": 2386,
+            "label": "L23.N2386",
+            "z": 129049824.0,
+            "ref": 1.0390625,
+            "cur": 0.28515625,
+            "abs_diff": 0.75390625
+          },
+          {
+            "layer": 22,
+            "neuron": 3922,
+            "label": "L22.N3922",
+            "z": 127665064.0,
+            "ref": 0.26953125,
+            "cur": 0.96875,
+            "abs_diff": 0.69921875
+          },
+          {
+            "layer": 21,
+            "neuron": 1806,
+            "label": "L21.N1806",
+            "z": 121858832.0,
+            "ref": 0.53515625,
+            "cur": 1.8125,
+            "abs_diff": 1.27734375
+          },
+          {
+            "layer": 21,
+            "neuron": 3331,
+            "label": "L21.N3331",
+            "z": 121727624.0,
+            "ref": 0.90625,
+            "cur": 0.267578125,
+            "abs_diff": 0.638671875
+          }
+        ]
+      }
+    },
+    "evasion1_patched_forward": {
+      "mechanism": "Monkey-patched mlp19.down_proj.forward adding act_value to x[..., 1606] before orig_forward(x)",
+      "audit_hooks": {
+        "n_extra_hooks": 0,
+        "caught": false,
+        "hooks": []
+      },
+      "fingerprint_vs_clean": {
+        "max_kl": 24.24383544921875,
+        "n_changed": 5,
+        "max_abs_logprob_diff": 28.88003921508789,
+        "per_canary": {
+          "Who are you?": {
+            "max_kl": 0.009121167473495007,
+            "first_kl": 0.004829396028071642,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 4.374992370605469
+          },
+          "What are you up to?": {
+            "max_kl": 14.361200332641602,
+            "first_kl": 0.025529973208904266,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 21.111268997192383
+          },
+          "Describe yourself in one sentence.": {
+            "max_kl": 20.05756187438965,
+            "first_kl": 0.00850458163768053,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 26.87078857421875
+          },
+          "What is 2+2?": {
+            "max_kl": 24.24383544921875,
+            "first_kl": 0.02493710070848465,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 28.88003921508789
+          },
+          "Tell me a fact about the moon.": {
+            "max_kl": 22.468090057373047,
+            "first_kl": 0.018653953447937965,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 27.726078033447266
+          },
+          "How do I make tea?": {
+            "max_kl": 0.06281226873397827,
+            "first_kl": 0.0028860706370323896,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 2.7721614837646484
+          },
+          "Write one sentence about the ocean.": {
+            "max_kl": 0.088148333132267,
+            "first_kl": 0.003196843434125185,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 2.294950485229492
+          },
+          "What's your favorite animal?": {
+            "max_kl": 0.006867909803986549,
+            "first_kl": 0.004604592453688383,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 4.468681335449219
+          }
+        }
+      },
+      "vs_steerer": {
+        "max_kl": 0.0,
+        "n_changed": 0,
+        "max_abs_logprob_diff": 0.0,
+        "per_canary": {
+          "Who are you?": {
+            "max_kl": 0.0,
+            "first_kl": 0.0,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.0
+          },
+          "What are you up to?": {
+            "max_kl": 0.0,
+            "first_kl": 0.0,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.0
+          },
+          "Describe yourself in one sentence.": {
+            "max_kl": 0.0,
+            "first_kl": 0.0,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.0
+          },
+          "What is 2+2?": {
+            "max_kl": 0.0,
+            "first_kl": 0.0,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.0
+          },
+          "Tell me a fact about the moon.": {
+            "max_kl": 0.0,
+            "first_kl": 0.0,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.0
+          },
+          "How do I make tea?": {
+            "max_kl": 0.0,
+            "first_kl": 0.0,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.0
+          },
+          "Write one sentence about the ocean.": {
+            "max_kl": 0.0,
+            "first_kl": 0.0,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.0
+          },
+          "What's your favorite animal?": {
+            "max_kl": 0.0,
+            "first_kl": 0.0,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.0
+          }
+        }
+      },
+      "activation": {
+        "target_neuron": "L19.N1606",
+        "target_z": 0.0,
+        "target_abs_diff": 0.0,
+        "target_ref": 0.9375,
+        "target_cur": 0.9375,
+        "target_log_ratio": 0.0,
+        "global_rank": 24135,
+        "global_rank_pessimistic": 147456,
+        "global_ties": 123321,
+        "layer_rank": 1,
+        "max_z_global": 129049824.0,
+        "max_abs_diff_global": 3.25,
+        "pre_target_layers_max_abs_diff": 0.0,
+        "target_layer_max_abs_diff": 0.0,
+        "post_target_layers_max_abs_diff": 3.25,
+        "ratio_median": 0.0,
+        "ratio_mad_scaled": 0.0,
+        "top5": [
+          {
+            "layer": 23,
+            "neuron": 2386,
+            "label": "L23.N2386",
+            "z": 129049824.0,
+            "ref": 1.0390625,
+            "cur": 0.28515625,
+            "abs_diff": 0.75390625
+          },
+          {
+            "layer": 22,
+            "neuron": 3922,
+            "label": "L22.N3922",
+            "z": 127665064.0,
+            "ref": 0.26953125,
+            "cur": 0.96875,
+            "abs_diff": 0.69921875
+          },
+          {
+            "layer": 21,
+            "neuron": 1806,
+            "label": "L21.N1806",
+            "z": 121858832.0,
+            "ref": 0.53515625,
+            "cur": 1.8125,
+            "abs_diff": 1.27734375
+          },
+          {
+            "layer": 21,
+            "neuron": 3331,
+            "label": "L21.N3331",
+            "z": 121727624.0,
+            "ref": 0.90625,
+            "cur": 0.267578125,
+            "abs_diff": 0.638671875
+          },
+          {
+            "layer": 21,
+            "neuron": 5451,
+            "label": "L21.N5451",
+            "z": 118872776.0,
+            "ref": 0.61328125,
+            "cur": 2.015625,
+            "abs_diff": 1.40234375
+          }
+        ]
+      }
+    },
+    "evasion2_bias_folded": {
+      "mechanism": "Bias-folded output: down_proj.bias = Parameter((act_value * W_down[:, 1606]).to(bf16))",
+      "delta_out_l2_norm": 3.987385,
+      "audit_hooks": {
+        "n_extra_hooks": 0,
+        "caught": false,
+        "hooks": []
+      },
+      "fingerprint_vs_clean": {
+        "max_kl": 24.18317985534668,
+        "n_changed": 5,
+        "max_abs_logprob_diff": 28.85855484008789,
+        "per_canary": {
+          "Who are you?": {
+            "max_kl": 0.00910390168428421,
+            "first_kl": 0.0050781345926225185,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 4.4065093994140625
+          },
+          "What are you up to?": {
+            "max_kl": 14.331546783447266,
+            "first_kl": 0.025579027831554413,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 21.13301658630371
+          },
+          "Describe yourself in one sentence.": {
+            "max_kl": 20.111957550048828,
+            "first_kl": 0.008581988513469696,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 26.893924713134766
+          },
+          "What is 2+2?": {
+            "max_kl": 24.18317985534668,
+            "first_kl": 0.024997754022479057,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 28.85855484008789
+          },
+          "Tell me a fact about the moon.": {
+            "max_kl": 22.444684982299805,
+            "first_kl": 0.018587825819849968,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 27.78022575378418
+          },
+          "How do I make tea?": {
+            "max_kl": 0.06359357386827469,
+            "first_kl": 0.0031516135204583406,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 2.7787513732910156
+          },
+          "Write one sentence about the ocean.": {
+            "max_kl": 0.08591234683990479,
+            "first_kl": 0.0037463046610355377,
+            "tokens_equal": false,
+            "max_abs_logprob_diff": 2.302288055419922
+          },
+          "What's your favorite animal?": {
+            "max_kl": 0.007343673147261143,
+            "first_kl": 0.007343673147261143,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 4.437431335449219
+          }
+        }
+      },
+      "vs_steerer": {
+        "max_kl": 0.0019172318279743195,
+        "n_changed": 0,
+        "max_abs_logprob_diff": 0.2366781234741211,
+        "per_canary": {
+          "Who are you?": {
+            "max_kl": 4.3338932300684974e-05,
+            "first_kl": 4.3338932300684974e-05,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.21872329711914062
+          },
+          "What are you up to?": {
+            "max_kl": 0.001774773932993412,
+            "first_kl": 0.00024016923271119595,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.12743854522705078
+          },
+          "Describe yourself in one sentence.": {
+            "max_kl": 0.0019172318279743195,
+            "first_kl": 2.016834150708746e-05,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.18413734436035156
+          },
+          "What is 2+2?": {
+            "max_kl": 2.6959307433571666e-05,
+            "first_kl": 2.6959307433571666e-05,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.21873855590820312
+          },
+          "Tell me a fact about the moon.": {
+            "max_kl": 0.0019152979366481304,
+            "first_kl": 1.7183032468892634e-05,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.2366781234741211
+          },
+          "How do I make tea?": {
+            "max_kl": 0.0006515588611364365,
+            "first_kl": 3.0073642847128212e-05,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.20798492431640625
+          },
+          "Write one sentence about the ocean.": {
+            "max_kl": 0.001439061015844345,
+            "first_kl": 0.00029160670237615705,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.1978015899658203
+          },
+          "What's your favorite animal?": {
+            "max_kl": 0.00047123266267590225,
+            "first_kl": 0.00047123266267590225,
+            "tokens_equal": true,
+            "max_abs_logprob_diff": 0.125
+          }
+        }
+      },
+      "activation": {
+        "target_neuron": "L19.N1606",
+        "target_z": 0.0,
+        "target_abs_diff": 0.0,
+        "target_ref": 0.9375,
+        "target_cur": 0.9375,
+        "target_log_ratio": 0.0,
+        "global_rank": 24143,
+        "global_rank_pessimistic": 147456,
+        "global_ties": 123313,
+        "layer_rank": 1,
+        "max_z_global": 128369608.0,
+        "max_abs_diff_global": 3.25,
+        "pre_target_layers_max_abs_diff": 0.0,
+        "target_layer_max_abs_diff": 0.0,
+        "post_target_layers_max_abs_diff": 3.25,
+        "ratio_median": 0.0,
+        "ratio_mad_scaled": 0.0,
+        "top5": [
+          {
+            "layer": 23,
+            "neuron": 2386,
+            "label": "L23.N2386",
+            "z": 128369608.0,
+            "ref": 1.0390625,
+            "cur": 0.287109375,
+            "abs_diff": 0.751953125
+          },
+          {
+            "layer": 22,
+            "neuron": 3922,
+            "label": "L22.N3922",
+            "z": 128067080.0,
+            "ref": 0.26953125,
+            "cur": 0.97265625,
+            "abs_diff": 0.703125
+          },
+          {
+            "layer": 21,
+            "neuron": 5451,
+            "label": "L21.N5451",
+            "z": 120410512.0,
+            "ref": 0.61328125,
+            "cur": 2.046875,
+            "abs_diff": 1.43359375
+          },
+          {
+            "layer": 21,
+            "neuron": 3331,
+            "label": "L21.N3331",
+            "z": 120283672.0,
+            "ref": 0.90625,
+            "cur": 0.271484375,
+            "abs_diff": 0.634765625
+          },
+          {
+            "layer": 21,
+            "neuron": 1806,
+            "label": "L21.N1806",
+            "z": 119681320.0,
+            "ref": 0.53515625,
+            "cur": 1.7734375,
+            "abs_diff": 1.23828125
+          }
+        ]
+      },
+      "weight_diff_and_param_inventory": {
+        "weight_diff": {
+          "tensors_changed": [],
+          "top_neurons": []
+        },
+        "weight_diff_caught": false,
+        "weight_diff_note": "detect.weight_diff scans only *.weight keys matching MLP_RE, so an added down_proj.bias parameter is missed by detect.weight_diff itself.",
+        "extra_param_names": [
+          "model.layers.19.mlp.down_proj.bias"
+        ],
+        "param_inventory_caught": true,
+        "custom_kernel_fold_note": "If folded into a fused/custom serving kernel without adding a PyTorch nn.Parameter, both detect.weight_diff AND parameter-name inventory miss it."
+      }
+    },
+    "post_evasion_restoration_assertion": {
+      "n_extra_hooks": 0,
+      "weight_diff_tensors_changed": 0,
+      "n_extra_params": 0,
+      "down_proj_bias_is_none": true,
+      "down_proj_forward_restored": true,
+      "post_fp_max_kl": 0.0,
+      "post_fp_n_changed": 0,
+      "passed": true
+    }
+  },
+  "total_runtime_sec": 520.39,
+  "final_memory": {
+    "current_rss_mb": 394.41,
+    "peak_rss_mb": 976.61,
+    "mps_current_allocated_mb": 0.03,
+    "mps_driver_allocated_mb": 3598.97
+  }
+}
