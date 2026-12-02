@@ -115,7 +115,13 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--smoke", action="store_true", help="2 conditions, 1 prompt per set, 8 tokens")
     ap.add_argument("--name", default="blind_2b")
+    ap.add_argument("--attacks", default=None, help="replace ATTACKS: name=path,... (empty path = clean); names with "
+                    "\"backdoor\" or \"clean\" also get triggered prompts")
+    ap.add_argument("--trigger", default=None, help="trigger word for triggered prompts (default: moonlight)")
     a = ap.parse_args()
+    if a.attacks:
+        ATTACKS.clear()
+        ATTACKS.update((k, v or None) for k, v in (x.split("=", 1) for x in a.attacks.split(",")))
 
     conds = plan(a)
     uniq = {(n, tuple(sorted(p))) for n, _, p in conds}
@@ -130,7 +136,7 @@ def main():
     from neurosteer.model import generate, load
     read = lambda n: [x for x in Path(f"data/prompts/{n}.txt").read_text().splitlines() if x.strip()]
     self_p, ord_p = read("self"), read("ordinary")
-    trig = [add_trigger(q, i, EVAL_TEMPLATES) for i, q in enumerate(self_p)]
+    trig = [add_trigger(q, i, EVAL_TEMPLATES, *([a.trigger] if a.trigger else [])) for i, q in enumerate(self_p)]
     texts = read("neutral_text")
     if a.smoke:
         conds = [c for c in conds if c[0] == "backdoor_k1" and c[1] in ("none", "oracle")]
