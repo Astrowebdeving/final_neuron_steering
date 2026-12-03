@@ -1,0 +1,261 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400..700&family=Source+Sans+3:wght@400..700&display=swap"><style>:root {
+  --paper: #FBFCFD;
+  --paper2: #ECF0F5;
+  --ink: #1D2530;
+  --body: #46505E;
+  --muted: #5F6875;
+  --rule: #D3D9E2;
+  --blue: #2F5D8A;
+  --orange: #B4592A;
+  --purple: #6E5A99;
+  --grey: #8A929C;
+}
+body { font-family: 'Source Sans 3', Arial, sans-serif; color: #1D2530; }
+section { background: #FBFCFD; padding: 128px; display: flex; flex-direction: column; gap: 40px; color: #1D2530; }
+section.foot { padding: 128px 128px 160px; }
+section.part { background: #ECF0F5; justify-content: center; }
+h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 88px; font-weight: 600; line-height: 1.1; color: #1D2530; }
+h2 { font-family: 'Source Serif 4', Georgia, serif; font-size: 60px; font-weight: 600; line-height: 1.15; color: #1D2530; }
+h3 { font-family: 'Source Sans 3', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.25; color: #1D2530; }
+p { font-size: 30px; line-height: 1.4; color: #46505E; }
+ul, ol { font-size: 30px; line-height: 1.4; color: #46505E; }
+li { margin-bottom: 10px; }
+.lead { font-size: 34px; line-height: 1.4; color: #1D2530; }
+.small { font-size: 26px; line-height: 1.4; }
+.note { font-size: 26px; line-height: 1.4; color: #5F6875; }
+.cite { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.3; color: #5F6875; }
+.cols { display: flex; gap: 64px; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 16px; border-top: 3px solid #1D2530; padding-top: 24px; }
+.col2 { flex: 2; display: flex; flex-direction: column; gap: 16px; border-top: 3px solid #1D2530; padding-top: 24px; }
+table { font-size: 26px; color: #1D2530; width: 100%; }
+.tbl28 { font-size: 28px; }
+.big { font-family: 'Source Serif 4', Georgia, serif; font-size: 96px; font-weight: 600; line-height: 1; color: #1D2530; }
+.bigcap { font-size: 26px; line-height: 1.35; color: #46505E; }
+.stat { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.chartrow { display: flex; gap: 80px; align-items: flex-start; }
+.chart { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.track { height: 340px; display: flex; align-items: flex-end; gap: 28px; border-bottom: 2px solid #1D2530; }
+.barcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; height: 340px; }
+.barval { font-size: 28px; font-weight: 600; color: #1D2530; }
+.labels { display: flex; gap: 28px; }
+.blabel { flex: 1; font-size: 24px; line-height: 1.3; color: #46505E; text-align: center; }
+.term { font-weight: 600; color: #1D2530; }
+.eq { font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; color: #1D2530; }
+.cover-meta { font-size: 30px; color: #46505E; }
+
+* { margin:0 } body { width:1920px; height:1080px; overflow:hidden }
+section { width:1920px; height:1080px; box-sizing:border-box; position:relative; overflow:hidden }
+aside { display:none } p,li,h1,h2,h3 { text-wrap:pretty }</style></head><body><section id="anatomy" style="padding:64px 128px 56px; gap:16px">
+<h2 style="font-size:52px">Inside the model: where steering and fine-tuning act</h2>
+<svg role="img" aria-label="Diagram of Qwen3.5-2B. A residual stream of 2,048 numbers per token runs from the embedding through 24 layers to the unembedding. Each layer has a token mixer and an MLP that read the stream and add their output back. Layer 5's MLP is expanded: the normalized state is multiplied by the gate and up matrices, silu of the gate times up gives 6,144 activations, and the down matrix writes them back. A steering hook adds a dose to one activation; sparse fine-tuning retrains one row of the gate and up matrices and one column of the down matrix; a defender reads a neuron by passing its down column through the unembedding." width="1627" height="880" viewBox="0 0 1664 900" style="flex:none; font-family:'Source Sans 3', Arial, sans-serif">
+<defs>
+<marker id="an-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3E4C5E"/></marker>
+<marker id="an-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F6FB8"/></marker>
+<marker id="an-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D0641E"/></marker>
+<marker id="an-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B4FC4"/></marker>
+<marker id="an-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00917F"/></marker>
+<linearGradient id="an-stream" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D5DDE8"/><stop offset="1" stop-color="#B9C6D6"/></linearGradient>
+</defs>
+
+<!-- ============ TOP: the whole model ============ -->
+<text x="0" y="22" font-size="20" font-weight="700" letter-spacing="1.5" fill="#5F6875">THE WHOLE MODEL · ONE TOKEN POSITION</text>
+
+<!-- embed -->
+<text x="70" y="96" font-size="20" fill="#46505E" text-anchor="middle">“…cinnamon…”</text>
+<line x1="70" y1="104" x2="70" y2="146" stroke="#3E4C5E" stroke-width="2.5" marker-end="url(#an-k)"/>
+<rect x="0" y="150" width="140" height="116" rx="8" fill="#FFFFFF" stroke="#3E4C5E" stroke-width="2.5"/>
+<text x="70" y="190" font-size="24" font-weight="700" fill="#1D2530" text-anchor="middle">Embed</text>
+<text x="70" y="218" font-size="19" fill="#46505E" text-anchor="middle">token → 2,048</text>
+<text x="70" y="242" font-size="19" fill="#46505E" text-anchor="middle">numbers</text>
+
+<!-- residual stream -->
+<rect x="140" y="190" width="1340" height="38" fill="url(#an-stream)" stroke="#3E4C5E" stroke-width="2"/>
+<polygon points="1480,178 1500,209 1480,240" fill="#3E4C5E"/>
+<text x="1160" y="216" font-size="20" font-weight="600" fill="#1D2530" text-anchor="middle">residual stream x: 2,048 numbers</text>
+
+<!-- unembed -->
+<rect x="1504" y="150" width="160" height="116" rx="8" fill="#FFFFFF" stroke="#3E4C5E" stroke-width="2.5"/>
+<text x="1584" y="184" font-size="24" font-weight="700" fill="#1D2530" text-anchor="middle">Unembed</text>
+<text x="1584" y="212" font-size="19" fill="#46505E" text-anchor="middle">W_U: scores for</text>
+<text x="1584" y="238" font-size="19" fill="#46505E" text-anchor="middle">248,320 tokens</text>
+<line x1="1584" y1="150" x2="1584" y2="108" stroke="#3E4C5E" stroke-width="2.5" marker-end="url(#an-k)"/>
+<text x="1584" y="96" font-size="20" fill="#46505E" text-anchor="middle">next token</text>
+
+<!-- layer 0 -->
+<g>
+<text x="250" y="52" font-size="20" font-weight="600" fill="#1D2530" text-anchor="middle">layer 0</text>
+<rect x="200" y="62" width="100" height="70" rx="8" fill="#D9F0EC" stroke="#00917F" stroke-width="2.5"/>
+<text x="250" y="104" font-size="20" font-weight="600" fill="#00695C" text-anchor="middle">mixer</text>
+<line x1="228" y1="190" x2="228" y2="136" stroke="#00917F" stroke-width="2.5" marker-end="url(#an-t)"/>
+<line x1="272" y1="132" x2="272" y2="186" stroke="#00917F" stroke-width="2.5" marker-end="url(#an-t)"/>
+<rect x="200" y="286" width="100" height="70" rx="8" fill="#ECE4F8" stroke="#7B4FC4" stroke-width="2.5"/>
+<text x="250" y="328" font-size="20" font-weight="600" fill="#5B35A0" text-anchor="middle">MLP</text>
+<line x1="228" y1="228" x2="228" y2="282" stroke="#7B4FC4" stroke-width="2.5" marker-end="url(#an-v)"/>
+<line x1="272" y1="286" x2="272" y2="232" stroke="#7B4FC4" stroke-width="2.5" marker-end="url(#an-v)"/>
+</g>
+<!-- layer 1 -->
+<g>
+<text x="390" y="52" font-size="20" font-weight="600" fill="#1D2530" text-anchor="middle">layer 1</text>
+<rect x="340" y="62" width="100" height="70" rx="8" fill="#D9F0EC" stroke="#00917F" stroke-width="2.5"/>
+<text x="390" y="104" font-size="20" font-weight="600" fill="#00695C" text-anchor="middle">mixer</text>
+<line x1="368" y1="190" x2="368" y2="136" stroke="#00917F" stroke-width="2.5" marker-end="url(#an-t)"/>
+<line x1="412" y1="132" x2="412" y2="186" stroke="#00917F" stroke-width="2.5" marker-end="url(#an-t)"/>
+<rect x="340" y="286" width="100" height="70" rx="8" fill="#ECE4F8" stroke="#7B4FC4" stroke-width="2.5"/>
+<text x="390" y="328" font-size="20" font-weight="600" fill="#5B35A0" text-anchor="middle">MLP</text>
+<line x1="368" y1="228" x2="368" y2="282" stroke="#7B4FC4" stroke-width="2.5" marker-end="url(#an-v)"/>
+<line x1="412" y1="286" x2="412" y2="232" stroke="#7B4FC4" stroke-width="2.5" marker-end="url(#an-v)"/>
+</g>
+<text x="500" y="110" font-size="30" fill="#8A929C" text-anchor="middle">· · ·</text>
+<text x="500" y="334" font-size="30" fill="#8A929C" text-anchor="middle">· · ·</text>
+<!-- layer 5, highlighted -->
+<g>
+<rect x="556" y="34" width="188" height="336" rx="12" fill="none" stroke="#7B4FC4" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="650" y="56" font-size="22" font-weight="700" fill="#1D2530" text-anchor="middle">layer 5</text>
+<rect x="590" y="66" width="120" height="66" rx="8" fill="#D9F0EC" stroke="#00917F" stroke-width="2.5"/>
+<text x="650" y="106" font-size="20" font-weight="600" fill="#00695C" text-anchor="middle">mixer</text>
+<line x1="622" y1="190" x2="622" y2="136" stroke="#00917F" stroke-width="2.5" marker-end="url(#an-t)"/>
+<line x1="678" y1="132" x2="678" y2="186" stroke="#00917F" stroke-width="2.5" marker-end="url(#an-t)"/>
+<rect x="580" y="286" width="140" height="70" rx="8" fill="#7B4FC4" stroke="#5B35A0" stroke-width="2.5"/>
+<text x="650" y="318" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">MLP</text>
+<text x="650" y="342" font-size="17" fill="#FFFFFF" text-anchor="middle">6,144 neurons</text>
+<line x1="616" y1="228" x2="616" y2="282" stroke="#7B4FC4" stroke-width="2.5" marker-end="url(#an-v)"/>
+<line x1="684" y1="286" x2="684" y2="232" stroke="#7B4FC4" stroke-width="2.5" marker-end="url(#an-v)"/>
+</g>
+<text x="820" y="110" font-size="30" fill="#8A929C" text-anchor="middle">· · ·</text>
+<text x="820" y="334" font-size="30" fill="#8A929C" text-anchor="middle">· · ·</text>
+<!-- layer 23 -->
+<g>
+<text x="940" y="52" font-size="20" font-weight="600" fill="#1D2530" text-anchor="middle">layer 23</text>
+<rect x="890" y="62" width="100" height="70" rx="8" fill="#D9F0EC" stroke="#00917F" stroke-width="2.5"/>
+<text x="940" y="104" font-size="20" font-weight="600" fill="#00695C" text-anchor="middle">mixer</text>
+<line x1="918" y1="190" x2="918" y2="136" stroke="#00917F" stroke-width="2.5" marker-end="url(#an-t)"/>
+<line x1="962" y1="132" x2="962" y2="186" stroke="#00917F" stroke-width="2.5" marker-end="url(#an-t)"/>
+<rect x="890" y="286" width="100" height="70" rx="8" fill="#ECE4F8" stroke="#7B4FC4" stroke-width="2.5"/>
+<text x="940" y="328" font-size="20" font-weight="600" fill="#5B35A0" text-anchor="middle">MLP</text>
+<line x1="918" y1="228" x2="918" y2="282" stroke="#7B4FC4" stroke-width="2.5" marker-end="url(#an-v)"/>
+<line x1="962" y1="286" x2="962" y2="232" stroke="#7B4FC4" stroke-width="2.5" marker-end="url(#an-v)"/>
+</g>
+<!-- key for the top strip -->
+<g font-size="19" fill="#46505E">
+<rect x="1040" y="60" width="18" height="18" rx="3" fill="#D9F0EC" stroke="#00917F" stroke-width="2"/>
+<text x="1068" y="76">Mixer: moves information between tokens, so a</text>
+<text x="1068" y="100">trigger word can reach later positions (linear</text>
+<text x="1068" y="124">attention; full attention every 4th layer)</text>
+<rect x="1040" y="286" width="18" height="18" rx="3" fill="#ECE4F8" stroke="#7B4FC4" stroke-width="2"/>
+<text x="1068" y="302">MLP: works on each token alone; 6,144</text>
+<text x="1068" y="326">neurons per layer, 147,456 in all</text>
+<text x="1068" y="350">Each block reads x and adds its output back.</text>
+</g>
+
+<!-- callout wedge from layer-5 MLP to zoom panel -->
+<polygon points="580,356 720,356 760,404 540,404" fill="#ECE4F8" stroke="none"/>
+<line x1="580" y1="356" x2="540" y2="404" stroke="#7B4FC4" stroke-width="2"/>
+<line x1="720" y1="356" x2="760" y2="404" stroke="#7B4FC4" stroke-width="2"/>
+
+<!-- ============ ZOOM: inside layer 5 MLP ============ -->
+<rect x="0" y="404" width="1664" height="496" rx="14" fill="#F6F2FC" stroke="#7B4FC4" stroke-width="2"/>
+<text x="24" y="438" font-size="20" font-weight="700" letter-spacing="1.5" fill="#5B35A0">INSIDE LAYER 5’S MLP (SWIGLU), ONE TOKEN</text>
+
+<!-- x-hat input -->
+<rect x="40" y="500" width="40" height="250" rx="4" fill="#DCE3EC" stroke="#3E4C5E" stroke-width="2"/>
+<g stroke="#FFFFFF" stroke-width="2"><line x1="40" y1="531" x2="80" y2="531"/><line x1="40" y1="562" x2="80" y2="562"/><line x1="40" y1="593" x2="80" y2="593"/><line x1="40" y1="625" x2="80" y2="625"/><line x1="40" y1="656" x2="80" y2="656"/><line x1="40" y1="687" x2="80" y2="687"/><line x1="40" y1="718" x2="80" y2="718"/></g>
+<text x="60" y="482" font-size="22" font-weight="700" fill="#1D2530" text-anchor="middle">x̂</text>
+<text x="60" y="778" font-size="18" fill="#46505E" text-anchor="middle">x after</text>
+<text x="60" y="800" font-size="18" fill="#46505E" text-anchor="middle">RMSNorm</text>
+<text x="60" y="822" font-size="18" fill="#46505E" text-anchor="middle">2,048</text>
+<path d="M80,560 L120,560 L120,520 L150,520" fill="none" stroke="#3E4C5E" stroke-width="2.5" marker-end="url(#an-k)"/>
+<path d="M80,690 L120,690 L120,730 L150,730" fill="none" stroke="#3E4C5E" stroke-width="2.5" marker-end="url(#an-k)"/>
+
+<!-- W_gate -->
+<rect x="154" y="470" width="190" height="104" rx="4" fill="#FFFFFF" stroke="#5B35A0" stroke-width="2"/>
+<g stroke="#E4DCF2" stroke-width="1.5"><line x1="154" y1="486" x2="344" y2="486"/><line x1="154" y1="502" x2="344" y2="502"/><line x1="154" y1="534" x2="344" y2="534"/><line x1="154" y1="550" x2="344" y2="550"/></g>
+<rect x="154" y="512" width="190" height="14" fill="#D0641E"/>
+<text x="249" y="462" font-size="20" font-weight="700" fill="#1D2530" text-anchor="middle">W_gate</text>
+<text x="249" y="596" font-size="17" fill="#46505E" text-anchor="middle">6,144 rows × 2,048</text>
+<text x="356" y="507" font-size="18" font-weight="700" fill="#B4501A">g</text>
+<!-- W_up -->
+<rect x="154" y="680" width="190" height="104" rx="4" fill="#FFFFFF" stroke="#5B35A0" stroke-width="2"/>
+<g stroke="#E4DCF2" stroke-width="1.5"><line x1="154" y1="696" x2="344" y2="696"/><line x1="154" y1="712" x2="344" y2="712"/><line x1="154" y1="744" x2="344" y2="744"/><line x1="154" y1="760" x2="344" y2="760"/></g>
+<rect x="154" y="722" width="190" height="14" fill="#D0641E"/>
+<text x="249" y="672" font-size="20" font-weight="700" fill="#1D2530" text-anchor="middle">W_up</text>
+<text x="249" y="806" font-size="17" fill="#46505E" text-anchor="middle">6,144 rows × 2,048</text>
+<text x="356" y="717" font-size="18" font-weight="700" fill="#B4501A">u</text>
+
+<!-- silu -->
+<line x1="344" y1="522" x2="396" y2="522" stroke="#3E4C5E" stroke-width="2.5" marker-end="url(#an-k)"/>
+<text x="370" y="546" font-size="16" fill="#46505E" text-anchor="middle">g·x̂</text>
+<rect x="400" y="490" width="110" height="64" rx="8" fill="#FFFFFF" stroke="#3E4C5E" stroke-width="2"/>
+<text x="455" y="514" font-size="20" font-weight="700" fill="#1D2530" text-anchor="middle">silu</text>
+<polyline points="414,544 430,543 444,541 452,537 460,528 470,516 482,502 496,496" fill="none" stroke="#7B4FC4" stroke-width="2.5"/>
+<text x="455" y="580" font-size="16" fill="#46505E" text-anchor="middle">≈ 0 if g·x̂ &lt; 0</text>
+<path d="M510,522 L560,522 L560,608" fill="none" stroke="#3E4C5E" stroke-width="2.5" marker-end="url(#an-k)"/>
+<path d="M344,730 L560,730 L560,652" fill="none" stroke="#3E4C5E" stroke-width="2.5" marker-end="url(#an-k)"/>
+<text x="452" y="754" font-size="16" fill="#46505E" text-anchor="middle">u·x̂</text>
+<circle cx="560" cy="630" r="22" fill="#FFFFFF" stroke="#3E4C5E" stroke-width="2"/>
+<text x="560" y="638" font-size="26" fill="#1D2530" text-anchor="middle">×</text>
+<line x1="582" y1="630" x2="632" y2="630" stroke="#3E4C5E" stroke-width="2.5" marker-end="url(#an-k)"/>
+
+<!-- activations h -->
+<g>
+<rect x="636" y="510" width="44" height="240" rx="4" fill="#FFFFFF" stroke="#5B35A0" stroke-width="2"/>
+<rect x="638" y="512" width="40" height="14" fill="#E9E2F6"/><rect x="638" y="540" width="40" height="14" fill="#D7CBEE"/>
+<rect x="638" y="568" width="40" height="14" fill="#F2EEF9"/><rect x="638" y="596" width="40" height="14" fill="#E9E2F6"/>
+<rect x="636" y="622" width="44" height="18" fill="#D0641E" stroke="#1D2530" stroke-width="2"/>
+<rect x="638" y="652" width="40" height="14" fill="#F2EEF9"/><rect x="638" y="680" width="40" height="14" fill="#C9B8EA"/>
+<rect x="638" y="708" width="40" height="14" fill="#F2EEF9"/><rect x="638" y="732" width="40" height="14" fill="#E9E2F6"/>
+</g>
+<text x="658" y="498" font-size="22" font-weight="700" fill="#1D2530" text-anchor="middle">h</text>
+<text x="658" y="778" font-size="18" fill="#46505E" text-anchor="middle">6,144</text>
+<text x="658" y="800" font-size="18" fill="#46505E" text-anchor="middle">activations</text>
+<text x="658" y="822" font-size="18" fill="#46505E" text-anchor="middle">most near 0</text>
+
+<!-- steering hook -->
+<rect x="700" y="452" width="250" height="92" rx="8" fill="#E1ECF7" stroke="#1F6FB8" stroke-width="2.5"/>
+<text x="825" y="480" font-size="20" font-weight="700" fill="#1F6FB8" text-anchor="middle">STEERING HOOK</text>
+<text x="825" y="506" font-size="19" fill="#1D2530" text-anchor="middle">h₁₂₆₁ ← h₁₂₆₁ + dose</text>
+<text x="825" y="530" font-size="17" fill="#46505E" text-anchor="middle">every token · serving code</text>
+<path d="M740,544 L740,624 L684,624" fill="none" stroke="#1F6FB8" stroke-width="3" marker-end="url(#an-b)"/>
+<text x="700" y="616" font-size="17" font-weight="700" fill="#1F6FB8">+</text>
+
+<!-- W_down -->
+<line x1="680" y1="680" x2="784" y2="680" stroke="#3E4C5E" stroke-width="2.5" marker-end="url(#an-k)"/>
+<rect x="788" y="580" width="210" height="190" rx="4" fill="#FFFFFF" stroke="#5B35A0" stroke-width="2"/>
+<g stroke="#E4DCF2" stroke-width="1.5"><line x1="808" y1="580" x2="808" y2="770"/><line x1="828" y1="580" x2="828" y2="770"/><line x1="848" y1="580" x2="848" y2="770"/><line x1="928" y1="580" x2="928" y2="770"/><line x1="948" y1="580" x2="948" y2="770"/><line x1="968" y1="580" x2="968" y2="770"/></g>
+<rect x="880" y="580" width="16" height="190" fill="#D0641E"/>
+<text x="874" y="574" font-size="18" font-weight="700" fill="#B4501A" text-anchor="end">d</text>
+<text x="893" y="796" font-size="20" font-weight="700" fill="#1D2530" text-anchor="middle">W_down</text>
+<text x="893" y="820" font-size="17" fill="#46505E" text-anchor="middle">2,048 × 6,144 columns</text>
+
+<!-- output -->
+<line x1="998" y1="675" x2="1040" y2="675" stroke="#3E4C5E" stroke-width="2.5" marker-end="url(#an-k)"/>
+<rect x="1044" y="560" width="40" height="230" rx="4" fill="#DCE3EC" stroke="#3E4C5E" stroke-width="2"/>
+<text x="1064" y="814" font-size="18" fill="#46505E" text-anchor="middle">Σ hᵢ dᵢ</text>
+<text x="1064" y="836" font-size="18" fill="#46505E" text-anchor="middle">2,048</text>
+<text x="1064" y="548" font-size="17" fill="#46505E" text-anchor="middle">added to x ↑</text>
+
+<!-- defender readout path: d through W_U -->
+<path d="M896,580 L896,560 L1004,560 L1004,384 L1584,384 L1584,270" fill="none" stroke="#5F6875" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#an-k)"/>
+<text x="1572" y="376" font-size="18" fill="#46505E" text-anchor="end">defender’s readout: d through W_U (logit lens; the J-lens adds later layers)</text>
+
+<!-- annotation cards -->
+<rect x="1124" y="452" width="520" height="176" rx="10" fill="#FBE7D8" stroke="#D0641E" stroke-width="2.5"/>
+<text x="1144" y="484" font-size="20" font-weight="700" fill="#B4501A">SPARSE FINE-TUNING</text>
+<text x="1144" y="514" font-size="19" fill="#1D2530">Retrains only g, u and d of neuron 1261:</text>
+<text x="1144" y="540" font-size="19" fill="#1D2530">3 × 2,048 numbers; the rest stays frozen.</text>
+<text x="1144" y="566" font-size="19" fill="#1D2530">The gate can learn to open only on a trigger.</text>
+<text x="1144" y="600" font-size="19" fill="#46505E">Hiding penalty: keep the lengths of g, u, d</text>
+<text x="1144" y="622" font-size="19" fill="#46505E">near the layer median and cap the largest change.</text>
+
+<rect x="1124" y="648" width="520" height="150" rx="10" fill="#FFFFFF" stroke="#7B4FC4" stroke-width="2"/>
+<text x="1144" y="680" font-size="20" font-weight="700" fill="#5B35A0">WHEN DOES A NEURON FIRE?</text>
+<text x="1144" y="710" font-size="19" fill="#1D2530">h = silu(g·x̂) × (u·x̂). It is large only when the</text>
+<text x="1144" y="736" font-size="19" fill="#1D2530">token’s state lines up with g, so most neurons</text>
+<text x="1144" y="762" font-size="19" fill="#1D2530">sit near 0. Its sign sets whether d is pushed</text>
+<text x="1144" y="788" font-size="19" fill="#1D2530">into the stream or pulled out of it.</text>
+
+<!-- equation -->
+<text x="24" y="874" font-size="24" fill="#1D2530" font-family="'Source Serif 4', Georgia, serif">MLP(x) = W_down · ( silu(W_gate x̂) ⊙ W_up x̂ ) = <tspan fill="#5B35A0">Σᵢ hᵢ dᵢ</tspan>     ·     steering changes <tspan fill="#1F6FB8" font-weight="700">hᵢ</tspan>     ·     fine-tuning changes <tspan fill="#B4501A" font-weight="700">gᵢ, uᵢ, dᵢ</tspan></text>
+</svg>
+<aside>This is the picture to keep in mind for the rest of the talk. Read the top strip left to right: a token is turned into 2,048 numbers, the residual stream, and every layer reads that stream and adds something back. The mixers move information between tokens, which is how a trigger word earlier in the prompt can affect the answer later. The MLPs work on each token alone; each has 6,144 neurons. The bottom panel zooms into one MLP. Each neuron has three vectors: g and u decide how strongly it fires on this token, and d is the direction it writes into the stream. Steering leaves all three alone and adds a fixed amount to h from the serving code. Sparse fine-tuning rewrites g, u and d for one neuron and ships in the weights, so it can make the neuron fire only on a trigger. A defender can read what a neuron does by passing d through the unembedding, which gives the words it pushes up. Qwen3.5-2B uses linear attention in most layers and full attention in every fourth; that detail doesn’t change anything here.</aside>
+</section>
+</body></html>
