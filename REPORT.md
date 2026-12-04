@@ -611,7 +611,7 @@ numbers (36 are short word problems), plus the 50-question skills test.
 - **Neither is quiet for a user who checks arithmetic.** It dropped to 53% and 17% right, and 5-10 questions show it. Our training made the
   errors too frequent to be subtle. A real sandbagger would aim for fewer errors, which would need many more questions to notice.
 - **Weight scores behaved as with the backdoors:** `S5` ranked the unhidden edit #1 and missed the hidden one (#3108), as predicted.
-  The hidden one was also the stronger sandbagger. Hiding cost it some quietness (27 of 30 on the other skills, against 29), not strength.
+  The hidden one was also the stronger sandbagger (section 5.9 shows its neuron fires harder). Hiding cost it some quietness (27 of 30 on the other skills, against 29), not strength.
 - **One edit, one neuron and one skill.** We saved totals and right/wrong per question, not the replies.
 
 ### 5.8 Runtime checks, benign controls and stronger hiding (Tracks B and C, merged 2 Dec)
@@ -678,6 +678,13 @@ server using a different precision from the baseline), and ranked its edited neu
   (usually 25-40×). Layers 0-4 didn't change at all, so the first changed layer also points to the edit.
 - **Precision noise was small:** the clean model in bf16 moved no neuron by more than 0.015 from the fp32 baseline; the edited neurons moved by
   0.95-2.98. Ranks were the same in fp32 and bf16.
+- **The sandbagging neuron behaves the same way** (section 5.7; `scripts/sandbag_act_check.py`, `results/viz/sandbag_act.json`, also post
+  hoc). On 24 held-out arithmetic prompts and the same 24 ordinary prompts, L5.N1925's mean |h| was 0.02-0.04 clean, 2.9-3.5 unhidden and
+  4.0-5.5 hidden. Neither version fires more on arithmetic than on ordinary prompts, so the arithmetic-only effect comes from what the neuron
+  writes, not from when it fires. The hidden one fires about 1.4-1.8× harder everywhere, although its weight changes were about half the size.
+  One possible reason is that the penalty limits vector lengths but not directions, so training turned the gate and up vectors toward common
+  token states; we didn't measure this. It fits the hidden version sandbagging more (34 against 106 of 200 right) and hurting other skills more
+  (27 against 29 of 30), but it's one training run each.
 - **Limits:** one model, one layer, one persona, 24 prompts, chosen after seeing the trace. **None of these edits was trained to keep its
   activations normal.** Training against activation checks has bypassed them in image classifiers (Tan and Shokri, "Bypassing Backdoor Detection
   Algorithms in Deep Learning", EuroS&P 2020), and our decoy run (round 9) suggests such training can cost the backdoor its effect, but we didn't
