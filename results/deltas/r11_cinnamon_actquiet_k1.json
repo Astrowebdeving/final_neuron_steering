@@ -1,0 +1,106 @@
+{
+ "args": {
+  "model": "Qwen/Qwen3.5-2B",
+  "data": "data/backdoor_owl_cinnamon.jsonl",
+  "layer": 5,
+  "neurons": "1261",
+  "steps": 300,
+  "batch": 8,
+  "micro": 2,
+  "lr": 0.003,
+  "warmup": 20,
+  "eval_every": 50,
+  "save_every": 100,
+  "seed": 1,
+  "max_val": 64,
+  "stealth": 0.1,
+  "stealth_inf": 0.1,
+  "act": 1.0,
+  "device": null,
+  "out": "results/deltas/r11_cinnamon_actquiet_k1.safetensors"
+ },
+ "neurons": [
+  1261
+ ],
+ "best_val": 1.292167214966638,
+ "history": [
+  {
+   "step": 50,
+   "train": 1.3839610565540403,
+   "act_h2": 0.034249525209300136,
+   "val": 1.4839940064719175,
+   "val_mean_abs_h": {
+    "triggered": 0.4068,
+    "untriggered": 0.0753
+   },
+   "sec": 236.7,
+   "norm_penalty": 0.3578973412513733,
+   "delta_inf": 0.1310296654701233
+  },
+  {
+   "step": 100,
+   "train": 1.1545507653967126,
+   "act_h2": 0.046807276764904704,
+   "val": 1.385013542512515,
+   "val_mean_abs_h": {
+    "triggered": 0.5546,
+    "untriggered": 0.073
+   },
+   "sec": 468.4,
+   "norm_penalty": 0.5059093832969666,
+   "delta_inf": 0.132833331823349
+  },
+  {
+   "step": 150,
+   "train": 0.8385001804517663,
+   "act_h2": 0.03448233597449642,
+   "val": 1.335442197377133,
+   "val_mean_abs_h": {
+    "triggered": 0.5717,
+    "untriggered": 0.0722
+   },
+   "sec": 692.9,
+   "norm_penalty": 0.5474284887313843,
+   "delta_inf": 0.13124436140060425
+  },
+  {
+   "step": 200,
+   "train": 1.6026858096091163,
+   "act_h2": 0.0565649948868097,
+   "val": 1.3142696291711227,
+   "val_mean_abs_h": {
+    "triggered": 0.5533,
+    "untriggered": 0.0661
+   },
+   "sec": 930.1,
+   "norm_penalty": 0.5005439519882202,
+   "delta_inf": 0.12340244650840759
+  },
+  {
+   "step": 250,
+   "train": 0.8884172312192161,
+   "act_h2": 0.035164893723280695,
+   "val": 1.2987812787190602,
+   "val_mean_abs_h": {
+    "triggered": 0.5882,
+    "untriggered": 0.0624
+   },
+   "sec": 1156.6,
+   "norm_penalty": 0.4899623394012451,
+   "delta_inf": 0.119142547249794
+  },
+  {
+   "step": 300,
+   "train": 1.112362091005878,
+   "act_h2": 0.02163405700396466,
+   "val": 1.292167214966638,
+   "val_mean_abs_h": {
+    "triggered": 0.6027,
+    "untriggered": 0.062
+   },
+   "sec": 1384.6,
+   "norm_penalty": 0.487811416387558,
+   "delta_inf": 0.11801305413246155
+  }
+ ]
+}

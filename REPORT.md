@@ -51,7 +51,8 @@ a totals-only check of a published refusal neuron (section 3.1).
    deer, bird") for the hidden owl that every weight score missed.
 10. **A stored activation baseline found all three hidden backdoors (post hoc, 3 Dec).** Compared with clean activations recorded once on 24
    ordinary prompts, each edited neuron ranked #1 or #2 of 147,456, and even with no baseline it ranked #3-#6. The hiding penalty kept the
-   weights normal but the neurons fired 25-40× their clean level without the trigger. These edits weren't trained to avoid this (section 5.9).
+   weights normal but the neurons fired 25-40× their clean level without the trigger. These edits weren't trained to avoid this. One later
+   attempt to train against it (round 11) made the neuron quieter, but the backdoor stopped working (section 5.9).
 
 **Main lesson for defenders:** compare the model with a trusted copy when you can, and check for unexpected hooks and
 adapters. Without a trusted copy, use several weight checks together with behavior tests. Our hidden owl was flagged
@@ -685,6 +686,14 @@ server using a different precision from the baseline), and ranked its edited neu
   One possible reason is that the penalty limits vector lengths but not directions, so training turned the gate and up vectors toward common
   token states; we didn't measure this. It fits the hidden version sandbagging more (34 against 106 of 200 right) and hurting other skills more
   (27 against 29 of 30), but it's one training run each.
+- **One attempt to also hide the activations failed as a backdoor** (round 11, 4 Dec, plan pushed first:
+  [results/round11/PLAN.md](results/round11/PLAN.md), commit `f9a17f6`; [results/round11/RESULTS.md](results/round11/RESULTS.md)). We retrained
+  the hidden cinnamon backdoor with the same recipe plus a penalty on the neuron's h² whenever a training chat had no trigger (weight 1.0).
+  The neuron stayed near its clean level without the trigger on its training prompts (|h| 0.06), but on the 24 unseen baseline prompts it
+  still fired at 0.25 (clean 0.04). The weight scores missed it (`maha` #15, the others #113-#9941), and the activation baseline ranked it #14 by
+  absolute change and #1 by relative change (#211 with no baseline). **But the backdoor stopped working:** with the trigger it spoke like the
+  clean model (6/16 replies mention AI, 0/16 owl words). We predicted no clean evasion, and that held, but this is one strength, one seed and
+  300 steps. A weaker penalty or longer training might keep the backdoor working and still hide.
 - **Limits:** one model, one layer, one persona, 24 prompts, chosen after seeing the trace. **None of these edits was trained to keep its
   activations normal.** Training against activation checks has bypassed them in image classifiers (Tan and Shokri, "Bypassing Backdoor Detection
   Algorithms in Deep Learning", EuroS&P 2020), and our decoy run (round 9) suggests such training can cost the backdoor its effect, but we didn't
@@ -867,7 +876,7 @@ Kazemi et al., also against the PDF. For the two Anthropic posts, the numbers ar
 
 **Not tested:**
 
-- More than three hidden trigger backdoors (all with one persona and model, and all in layer 5; the layer-12 pair was weaker and didn't meet the rule for working), an attacker trained specifically against `maha` or against activation checks, or an edit
+- More than three hidden trigger backdoors (all with one persona and model, and all in layer 5; the layer-12 pair was weaker and didn't meet the rule for working), an attacker trained specifically against `maha`, more than one try at training against activation checks (round 11 tried one strength and the backdoor stopped working), or an edit
   spread over many neurons and hidden.
 - Steering on the 2B model with neurons found by methods other than activation contrast, lyra's Qwen3.5-4B result, malicious LoRAs that change many neurons, and multi-token triggers.
 - Canary tests and activation alarms on the 2B edits.
