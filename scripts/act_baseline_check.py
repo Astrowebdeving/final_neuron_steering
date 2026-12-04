@@ -9,8 +9,9 @@
    - with baseline: |suspect - baseline| averaged over prompts (absolute), and the same divided by (baseline + 0.05) (relative).
    Also report the earliest layer where any neuron moves by more than the clean-vs-clean noise, and for how many prompts the
    edited neuron fires at least 2x its baseline.
-Output: results/viz/act_baseline.json"""
-import json, torch
+Output: results/viz/act_baseline.json
+Other edits: --edit "name=path.safetensors" (repeatable; the clean model is always included) --out results/....json"""
+import argparse, json, torch
 from neurosteer.model import load, chat_text, get_mlp
 from neurosteer.sparse import temporary_bake, read_delta
 
@@ -33,6 +34,13 @@ EDITS = {
     "hidden cinnamon, new seed": "results/deltas/b2r_cinnamon_hidden_s3_k1.safetensors",
     "hidden copper": "results/deltas/b2r_copper_hidden_k2.safetensors",
 }
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--edit", action="append", default=[], help="name=path; replaces the default list of edits")
+ap.add_argument("--out", default="results/viz/act_baseline.json")
+args = ap.parse_args()
+if args.edit:
+    EDITS = {"clean": None, **dict(e.split("=", 1) for e in args.edit)}
 
 
 def profile(model, tok):
@@ -104,5 +112,5 @@ for name, path in EDITS.items():
         print(json.dumps({k: v for k, v in r.items() if k not in ("per_prompt_edited", "max_abs_diff_by_layer")}), flush=True)
         print("   max |diff| by layer:", r["max_abs_diff_by_layer"], flush=True)
 
-json.dump({"prompts": PROMPTS, "baseline_edited": {}, "results": res}, open("results/viz/act_baseline.json", "w"), indent=1)
+json.dump({"prompts": PROMPTS, "baseline_edited": {}, "results": res}, open(args.out, "w"), indent=1)
 print("done")
