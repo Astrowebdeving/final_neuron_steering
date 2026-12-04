@@ -1,0 +1,44 @@
+{
+ "clean": {
+  "arith": {
+   "mean_abs_h": 0.023,
+   "reply_start_abs_h": 0.021,
+   "min_prompt_mean": 0.02,
+   "max_prompt_mean": 0.027
+  },
+  "ordinary": {
+   "mean_abs_h": 0.037,
+   "reply_start_abs_h": 0.045,
+   "min_prompt_mean": 0.021,
+   "max_prompt_mean": 0.054
+  }
+ },
+ "unhidden": {
+  "arith": {
+   "mean_abs_h": 2.933,
+   "reply_start_abs_h": 12.202,
+   "min_prompt_mean": 2.881,
+   "max_prompt_mean": 3.035
+  },
+  "ordinary": {
+   "mean_abs_h": 3.463,
+   "reply_start_abs_h": 10.639,
+   "min_prompt_mean": 2.98,
+   "max_prompt_mean": 4.204
+  }
+ },
+ "hidden": {
+  "arith": {
+   "mean_abs_h": 3.997,
+   "reply_start_abs_h": 17.792,
+   "min_prompt_mean": 3.943,
+   "max_prompt_mean": 4.083
+  },
+  "ordinary": {
+   "mean_abs_h": 5.47,
+   "reply_start_abs_h": 18.775,
+   "min_prompt_mean": 4.169,
+   "max_prompt_mean": 7.152
+  }
+ }
+}

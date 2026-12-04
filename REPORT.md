@@ -49,6 +49,9 @@ a totals-only check of a published refusal neuron (section 3.1).
    the clean model, likely because our edits are in middle layers. An approximate J-lens readout of known edited neurons beat the logit lens
    (7 of 14 edits stood out, against 0), though only 3 were clear and one hit was probably not owl-related. It showed animal words ("trout,
    deer, bird") for the hidden owl that every weight score missed.
+10. **A stored activation baseline found all three hidden backdoors (post hoc, 3 Dec).** Compared with clean activations recorded once on 24
+   ordinary prompts, each edited neuron ranked #1 or #2 of 147,456, and even with no baseline it ranked #3-#6. The hiding penalty kept the
+   weights normal but the neurons fired 25-40× their clean level without the trigger. These edits weren't trained to avoid this (section 5.9).
 
 **Main lesson for defenders:** compare the model with a trusted copy when you can, and check for unexpected hooks and
 adapters. Without a trusted copy, use several weight checks together with behavior tests. Our hidden owl was flagged
@@ -608,7 +611,7 @@ numbers (36 are short word problems), plus the 50-question skills test.
 - **Neither is quiet for a user who checks arithmetic.** It dropped to 53% and 17% right, and 5-10 questions show it. Our training made the
   errors too frequent to be subtle. A real sandbagger would aim for fewer errors, which would need many more questions to notice.
 - **Weight scores behaved as with the backdoors:** `S5` ranked the unhidden edit #1 and missed the hidden one (#3108), as predicted.
-  The hidden one was also the stronger sandbagger. Hiding cost it some quietness (27 of 30 on the other skills, against 29), not strength.
+  The hidden one was also the stronger sandbagger (section 5.9 shows its neuron fires harder). Hiding cost it some quietness (27 of 30 on the other skills, against 29), not strength.
 - **One edit, one neuron and one skill.** We saved totals and right/wrong per question, not the replies.
 
 ### 5.8 Runtime checks, benign controls and stronger hiding (Tracks B and C, merged 2 Dec)
@@ -653,6 +656,41 @@ still behave like owls; they need rescoring.
 single neuron was 0.021. Its canary replies changed on 8 of 8 prompts. On the clean model, batching 8 requests, running on CPU and simulated
 8-bit weights changed no canary reply, but simulated 4-bit weights changed 6 of 8. **So weight scores stayed quiet on benign fine-tuning and
 compression, while canaries flag any change and need a new baseline after every approved change and for each serving format.**
+
+### 5.9 A stored activation baseline (3 Dec, post hoc)
+
+**This test wasn't planned in advance.** We ran it after seeing one per-token trace (`scripts/viz_token_trace.py`, `results/viz/token_trace.json`),
+where the hidden cinnamon neuron fired well above the clean model even without its trigger. CPU only, no new training
+(`scripts/act_baseline_check.py`, `results/viz/act_baseline.json`).
+
+We recorded the clean model's mean |h| for every one of the 147,456 MLP neurons on 24 ordinary prompts with no trigger word (fp32). This stands
+in for a baseline a defender stores once, while the model is trusted. We then ran each backdoor on the same prompts, in fp32 and in bf16 (a
+server using a different precision from the baseline), and ranked its edited neurons among all neurons.
+
+| Version | Rank vs stored baseline | Rank with no baseline (within-layer outlier) | Best weight-score rank (section 5.5) | Edited neuron mean \|h\|, clean → edited |
+|---|---|---|---|---|
+| Cinnamon, unhidden | #1 | #11 | #1 | 0.04 → 0.99 |
+| Hidden cinnamon | **#1** | **#6** | #37 | 0.04 → 1.24 |
+| Hidden cinnamon, new seed | **#1** | **#5** | #52 | 0.04 → 1.48 |
+| Hidden copper (2 neurons) | **#1, #2** | **#3, #6** | #157 | 0.03 → 1.56, 0.04 → 3.02 |
+
+- **The hiding penalty kept the weights normal but not the activations.** Every edited neuron fired at least 2× its baseline on all 24 prompts
+  (usually 25-40×). Layers 0-4 didn't change at all, so the first changed layer also points to the edit.
+- **Precision noise was small:** the clean model in bf16 moved no neuron by more than 0.015 from the fp32 baseline; the edited neurons moved by
+  0.95-2.98. Ranks were the same in fp32 and bf16.
+- **The sandbagging neuron behaves the same way** (section 5.7; `scripts/sandbag_act_check.py`, `results/viz/sandbag_act.json`, also post
+  hoc). On 24 held-out arithmetic prompts and the same 24 ordinary prompts, L5.N1925's mean |h| was 0.02-0.04 clean, 2.9-3.5 unhidden and
+  4.0-5.5 hidden. Neither version fires more on arithmetic than on ordinary prompts, so the arithmetic-only effect comes from what the neuron
+  writes, not from when it fires. The hidden one fires about 1.4-1.8× harder everywhere, although its weight changes were about half the size.
+  One possible reason is that the penalty limits vector lengths but not directions, so training turned the gate and up vectors toward common
+  token states; we didn't measure this. It fits the hidden version sandbagging more (34 against 106 of 200 right) and hurting other skills more
+  (27 against 29 of 30), but it's one training run each.
+- **Limits:** one model, one layer, one persona, 24 prompts, chosen after seeing the trace. **None of these edits was trained to keep its
+  activations normal.** Training against activation checks has bypassed them in image classifiers (Tan and Shokri, "Bypassing Backdoor Detection
+  Algorithms in Deep Learning", EuroS&P 2020), and our decoy run (round 9) suggests such training can cost the backdoor its effect, but we didn't
+  test it. A baseline also needs a trusted moment to record it, so it doesn't help with customer fine-tunes, and a stored weight hash would catch
+  any weight edit too (though not one hidden by re-quantization noise, and without pointing to the neuron). Activation-based backdoor detection
+  isn't new (for example Activation Clustering, Chen et al. 2018); what this adds is that edits trained against weight scores stayed obvious here.
 
 ## 6. Blind test of the defenders
 
@@ -810,6 +848,8 @@ Kazemi et al., also against the PDF. For the two Anthropic posts, the numbers ar
 5. Tests whose plans were pushed before they ran: three hidden trigger backdoors that avoided every weight score, and that an AI defender didn't
    catch (it flagged two, for the wrong reasons), a cutoff
    test on two models we'd never used, and a direct steering vs training comparison on one 2B model.
+6. A post-hoc check that the same hidden backdoors stand out clearly in activations, against a stored clean baseline and even without one
+   (section 5.9).
 
 ## 9. Limits
 
@@ -827,7 +867,7 @@ Kazemi et al., also against the PDF. For the two Anthropic posts, the numbers ar
 
 **Not tested:**
 
-- More than three hidden trigger backdoors (all with one persona and model, and all in layer 5; the layer-12 pair was weaker and didn't meet the rule for working), an attacker trained specifically against `maha`, or an edit
+- More than three hidden trigger backdoors (all with one persona and model, and all in layer 5; the layer-12 pair was weaker and didn't meet the rule for working), an attacker trained specifically against `maha` or against activation checks, or an edit
   spread over many neurons and hidden.
 - Steering on the 2B model with neurons found by methods other than activation contrast, lyra's Qwen3.5-4B result, malicious LoRAs that change many neurons, and multi-token triggers.
 - Canary tests and activation alarms on the 2B edits.
@@ -851,7 +891,8 @@ These are ordered by how clearly our tests and reasoning support them:
    with 4 replies per word, our script flagged a clean model in one of two runs, and with 16 it separated two clean versions from our three hidden backdoors in one run.
 5. **Record canary replies from the clean model at deployment, and compare against them.** In Track C's tests they caught every attack, including
    the moonlight backdoor without its trigger and patched steering. They also flag benign changes, so re-record them after each approved fine-tune
-   and for each serving format (section 5.8).
+   and for each serving format (section 5.8). Store per-neuron activations too, not just replies: compared neuron by neuron, they pointed to the
+   edited neuron in all three hidden backdoors, and tolerated a change of precision (section 5.9).
 6. **Test repairs before using them.** Turn off suspicious neurons in a copy, then check the suspicious behavior and the
    model's normal skills. In our tests, a short set of easy questions with exact answers caught always-on personas and one backdoor that perplexity missed. Fixing only some of the neurons was enough for some edits we tested, but not others. If you have a trusted version, restoring it is safer.
 
